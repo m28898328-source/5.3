@@ -232,7 +232,7 @@ button.pri:hover,.seg button.on:hover{filter:brightness(1.07)}
 /* الشريط السفلي العائم (مرتبط بحساب المستخدم) */
 #hm.scrn{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
 .bnav{position:fixed;z-index:25;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
- width:min(calc(100vw - 24px),440px);display:grid;grid-template-columns:1fr 70px 1fr 1fr;align-items:center;gap:2px;
+ width:min(calc(100vw - 24px),520px);display:grid;grid-template-columns:1fr 1fr 70px 1fr 1fr;align-items:center;gap:2px;
  padding:7px 10px;background:var(--pn);border:1px solid var(--ln);border-radius:30px;box-shadow:0 10px 34px rgba(0,0,0,.16)}
 .bni{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;color:var(--mu);
  font-size:12px;font-weight:600;cursor:pointer;padding:2px 0;position:relative;min-width:0}
@@ -249,7 +249,7 @@ button.pri:hover,.seg button.on:hover{filter:brightness(1.07)}
 .libcard{display:flex;flex-direction:column;gap:6px;background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:10px}
 .libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
 .libgrid button{padding:3px;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background-size:cover;background-position:center}
-@media(max-width:390px){.bnav{padding:6px 6px;grid-template-columns:1fr 62px 1fr 1fr}.bni{font-size:11px}.bni .ic{width:38px;height:38px}.bnap{width:54px;height:54px}}
+@media(max-width:390px){.bnav{padding:6px 6px;grid-template-columns:1fr 1fr 62px 1fr 1fr}.bni{font-size:11px}.bni .ic{width:38px;height:38px}.bnap{width:54px;height:54px}}
 @media(max-width:390px){.hh h2{font-size:18px}.top{padding:5px 6px}.topr .sm{padding:4px 7px;font-size:11px}.topr h1 input{font-size:13px}.bar #pl{padding:5px 18px}.dhd-t small{display:none}}
 </style>
 </head>
@@ -310,7 +310,6 @@ button.pri:hover,.seg button.on:hover{filter:brightness(1.07)}
 <div class="sec"><b>بيانات الحساب</b><p id="accinfo" style="grid-column:1/-1;margin:0"></p><p id="accdetail" style="grid-column:1/-1;margin:0;font-size:12px"></p></div>
 <div class="card" id="reqc" hidden><b>اشتراك التعديل التلقائي</b><button class="pri" id="reqw">اطلب الاشتراك على واتساب</button><input type="text" id="reqi" placeholder="كود التفعيل" dir="ltr"><button id="reqa">تفعيل</button></div><div class="card" id="subc" hidden><b>اشتراكات التعديل التلقائي</b><input type="password" id="subk" placeholder="مفتاحك السري (مرة واحدة على جهازك)" dir="ltr"><button id="subks">حفظ المفتاح</button><button id="subkv" type="button">👁 عرض المفتاح المحفوظ على الجهاز ده</button><input type="text" id="subn" placeholder="اسم العضو"><input type="text" id="subr" placeholder="الرمز اللي بعته العضو" dir="ltr"><button class="pri" id="subg">إنشاء كود التفعيل</button><p id="subo" dir="ltr" style="margin:0;font-size:12px;word-break:break-all;user-select:all"></p></div><div id="mcpw" style="grid-column:1/-1;display:none;flex-direction:column;gap:6px;border:1px solid var(--ln);border-radius:10px;padding:8px"><b>تغيير الباسورد</b><input type="password" id="cpold" placeholder="الباسورد الحالي"><input type="password" id="cpnew" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="cpnew2" placeholder="تأكيد الباسورد الجديد"><button class="sm pri" id="cpsave">حفظ الباسورد الجديد</button></div>
 <button type="button" class="sm" id="setcp"><i data-ic="lock" data-s="15"></i>تغيير الباسورد</button><button type="button" class="sm" id="setlo" style="color:var(--rd)"><i data-ic="logout" data-s="15"></i>خروج</button>
-<button type="button" class="sm" id="accquran" style="width:100%"><i data-ic="text" data-s="15"></i>المصحف · استخراج ونسخ الآيات</button>
 <button type="button" class="sm" id="settotheme" style="width:100%"><i data-ic="gear" data-s="15"></i>الثيمات والإعدادات</button>
 </div></div>
 <div class="sheet" id="sh6"><div id="shc6">
@@ -322,6 +321,7 @@ button.pri:hover,.seg button.on:hover{filter:brightness(1.07)}
 </div></div>
 <nav class="bnav" id="bnav" hidden>
 <button type="button" class="bni on" data-bn="home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span>الرئيسية</span></button>
+<button type="button" class="bni" data-bn="lib"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg></span><span>مكتبتي</span></button>
 <button type="button" class="bnap" id="bnadd" aria-label="إنشاء مشروع"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <button type="button" class="bni" data-bn="proj"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>مشاريعي</span></button>
 <button type="button" class="bni" data-bn="acc"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>حسابي</span></button>
@@ -843,8 +843,8 @@ function home(){const ix=(LS("mf_idx:"+U)||[]).sort((a,b)=>b.opened-a.opened);$(
  $("#setcp").hidden=S.role==="owner";
  $("#accdetail").innerHTML="المشروعات: <b>"+ix.length+"</b>"+(S.role==="owner"?" (مفتوحة بدون حد)":" / "+MAXM)+" · الثيم الحالي: <b>"+pal().name.replace(" (الافتراضي)","")+"</b> · "+(S.role==="owner"?"صلاحيات المالك الكاملة":"حساب عضو مسجّل على الجهاز");
  renderAccountExtras();
-  $("#hsum").innerHTML=`<button type="button" data-hs="theme">🎨 ${pal().name.replace(" (الافتراضي)","")}</button><button type="button" data-hs="quran">${ic("text",13)} المصحف · نسخ</button><button type="button" data-hs="acc">👤 ${S.role==="owner"?"حساب المالك":"حساب عضو"}</button>`;
- $("#hsum").onclick=e=>{const b=e.target.closest("[data-hs]");if(!b)return;if(b.dataset.hs==="quran")librarySheet();else if(b.dataset.hs==="theme")openSettings();else openAccount()};
+  $("#hsum").innerHTML=`<button type="button" data-hs="theme">🎨 ${pal().name.replace(" (الافتراضي)","")}</button><button type="button" data-hs="acc">👤 ${S.role==="owner"?"حساب المالك":"حساب عضو"}</button><button type="button" data-hs="sub">${subOK()?"✅ اشتراك مفعّل":"🔒 اشتراك غير مفعّل"}</button>`;
+ $("#hsum").onclick=e=>{const b=e.target.closest("[data-hs]");if(!b)return;if(b.dataset.hs==="theme")openSettings();else openAccount()};
  if(!$("#sh6").hidden&&typeof renderProjects==="function")renderProjects();
  paintThumbs();
   $("#pls").innerHTML=ix.length?ix.map(p=>`<div class="pc"><img class="pcth" data-thumb="${p.id}" alt=""><div class="pcmeta"><b>${p.name.replace(/</g,"&lt;")}</b><small>${RAT[p.ri][0]} · ${RAT[p.ri][1].replace("/",":")}</small><small>آخر دخول: ${fd(p.opened)}</small></div><button class="pri sm" data-o="${p.id}">${ic("open",15)} فتح</button><button class="sm" data-x="${p.id}" style="color:var(--rd)">${ic("trash",15)}</button></div>`).join(""):`<p style="color:var(--mu)">لسه مفيش مشروعات. اضغط «إنشاء مشروع».</p>`}
@@ -1292,7 +1292,6 @@ $("#prnew").onclick=()=>{$("#sh6").classList.remove("on");$("#np").click()};
 $("#sh6").onclick=e=>{if(e.target.id==="sh6")$("#sh6").classList.remove("on")};
 $("#sh7").onclick=e=>{if(e.target.id==="sh7")$("#sh7").classList.remove("on")};
 $("#setaccbtn").onclick=()=>{$("#sh4").classList.remove("on");openAccount()};
- $("#accquran").onclick=()=>{$("#sh7").classList.remove("on");librarySheet()};
 $("#settotheme").onclick=()=>{$("#sh7").classList.remove("on");openSettings()};
 function setMode(m){LS("mf_theme",m);document.documentElement.dataset.theme=m==="system"?(sysDark()?"dark":"light"):m;nmU();applyPal(pal().id);try{renderAccountExtras()}catch{}}
 {const th=LS("mf_theme");document.documentElement.dataset.theme=(th==="system"||!th)?(sysDark()?"dark":"light"):th;
@@ -1338,7 +1337,7 @@ function setMode(m){LS("mf_theme",m);document.documentElement.dataset.theme=m===
 let LIB_AYAHS=[];
 function librarySheet(){
   const fonts=(LS("mf_fonts:"+U)||[]),styles=LS("mf_styles")||[];
-  const h=`<div class="shhd"><h3>${ic("text",16)} المصحف · نسخ الآيات</h3><button type="button" class="sm" data-close="sh5" aria-label="إغلاق">${ic("close",15)}</button></div>
+  const h=`<div class="shhd"><h3>${ic("folder",16)} مكتبتي</h3><button type="button" class="sm" data-close="sh5" aria-label="إغلاق">${ic("close",15)}</button></div>
   <div class="sec"><b>المصحف الشريف · استخراج ونسخ</b><label>السورة<select id="lbs"><option value="0">— اختار السورة —</option>${SN.map((n,i)=>`<option value="${i+1}">${i+1}. ${n}</option>`).join("")}</select></label><label>من آية<input type="number" id="lba" min="1" placeholder="1"></label><label>إلى آية<input type="number" id="lbb" min="1" placeholder="اختياري"></label><button class="sm pri" id="lbget" style="grid-column:1/-1">استخراج الآيات</button><textarea id="lbout" rows="3" dir="rtl" readonly placeholder="الآيات المختارة هتظهر هنا للنسخ..." style="grid-column:1/-1"></textarea><div style="grid-column:1/-1;display:flex;gap:6px"><button class="sm" id="lbcopy" style="flex:1">${ic("save",14)} نسخ النص</button><button class="sm" id="lbuse" hidden style="flex:1">${ic("plus",14)} مشروع بهذه الآيات</button></div></div>
   <div class="sec"><b>🔤 خطوطي وستايلاتي</b><p>الخطوط والستايلات المحفوظة على حسابك.</p><div class="chips" style="grid-column:1/-1">${fonts.map(f=>`<button type="button" class="sm" data-fn="${f.replace(/"/g,"&quot;")}">${f.replace(/</g,"&lt;")}</button>`).join("")}${(!fonts.length)?"<small>لسه ما ضفتش خطوط</small>":""}</div><div style="grid-column:1/-1;display:flex;gap:6px;align-items:center"><select id="lbstyle"><option value="">ستايلاتي المحفوظة…</option>${styles.map((x,i)=>`<option value="${i}">${String(x.n).replace(/</g,"&lt;")}</option>`).join("")}</select><button class="sm" id="lbstdel"${styles.length?"":" disabled"}>🗑 حذف</button></div><button class="sm" id="lbfont" style="grid-column:1/-1">📱 إضافة خط من الجهاز</button></div>
   <div class="sec"><b>🖼 خلفياتي الجاهزة</b><p>اضغط على أي خلفية لاستخدامها في مشروع تلقائي جديد.</p><div id="lbbg" class="libgrid" style="grid-column:1/-1"></div></div>
@@ -1377,6 +1376,7 @@ $("#bnav").onclick=e=>{const b=e.target.closest("[data-bn]");if(!b)return;const 
   if(k==="home")$("#hm").scrollTo({top:0,behavior:"smooth"});
   else if(k==="proj")openProjects();
   else if(k==="acc")openAccount();
+  else if(k==="lib")librarySheet();
 };
 async function openP(id){const ix=LS("mf_idx:"+U)||[],m=ix.find(x=>x.id===id);if(!m)return;const body=await kget("p:"+U+":"+id).catch(()=>null);P={...m};P.aw=body&&body.aw;S.vdur=(body&&body.vd)||0;S.c=(body&&body.c)||[];nid=Math.max(0,...S.c.map(c=>c.id))+1;P.opened=Date.now();m.opened=P.opened;LS("mf_idx:"+U,ix);enter()}
 function enter(){S.ratio=RAT[P.ri];S.t=0;S.sel=null;S.play=false;$("#pl").textContent="▶";A.forEach(a=>a.pause());A.clear();$("#pnm").value=P.name;$("#rbt").textContent=S.ratio[0]+" "+S.ratio[1].replace("/",":");$("#rerun").hidden=!P.aw;syncVds();S.fs=false;$("#ed").classList.remove("fsl");show("ed");tl();dock();frame();HS=[];hi=-1;hk="";hpush()}
