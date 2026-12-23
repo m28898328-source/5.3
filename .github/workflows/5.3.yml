@@ -15,6 +15,11 @@ jobs:
 
       - name: Locate project
         run: |
+          if [ -f m-fayed-studio-apk/package.json ]; then
+            echo "PROJECT_DIR=m-fayed-studio-apk" >> $GITHUB_ENV
+            exit 0
+          fi
+
           if [ ! -f package.json ]; then
             ZIP=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
             if [ -n "$ZIP" ]; then
@@ -23,7 +28,7 @@ jobs:
             fi
           fi
 
-          PKG=$(find . -name package.json -not -path '*/node_modules/*' | head -n 1)
+          PKG=$(find . -name package.json -not -path '*/node_modules/*' -not -path './extracted/*' | head -n 1)
 
           if [ -z "$PKG" ]; then
             echo "ERROR: package.json not found"
