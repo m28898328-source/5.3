@@ -161,6 +161,27 @@ details.det>.secg{padding:0 8px 8px;display:grid;grid-template-columns:repeat(au
 .chips{display:flex;flex-wrap:wrap;gap:5px}.chips button{flex:none;padding:3px 10px;font-size:12px;border-radius:99px}
 .chips button.on{background:var(--em);border-color:var(--em);color:#fff}
 .tools button{border-radius:12px;background:var(--pn2)}
+/* الشريط السفلي العائم (مرتبط بحساب المستخدم) */
+#hm.scrn{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;z-index:25;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:min(calc(100vw - 24px),520px);display:grid;grid-template-columns:1fr 1fr 70px 1fr 1fr;align-items:center;gap:2px;
+ padding:7px 10px;background:var(--pn);border:1px solid var(--ln);border-radius:30px;box-shadow:0 10px 34px rgba(0,0,0,.16)}
+.bni{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;color:var(--mu);
+ font-size:12px;font-weight:600;cursor:pointer;padding:2px 0;position:relative;min-width:0}
+.bni .ic{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:var(--mu);transition:background .15s,color .15s}
+.bni svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bni.on{color:var(--em)}
+.bni.on .ic{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.bni.on::after{content:"";position:absolute;bottom:-3px;width:20px;height:3px;border-radius:99px;background:var(--au)}
+.bnap{width:60px;height:60px;border-radius:50%;border:none;justify-self:center;transform:translateY(-5px);
+ background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;display:grid;place-items:center;
+ box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;transition:transform .12s}
+.bnap:active{transform:translateY(-5px) scale(.94)}
+.bnap svg{width:30px;height:30px;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.libcard{display:flex;flex-direction:column;gap:6px;background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:10px}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.libgrid button{padding:3px;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background-size:cover;background-position:center}
+@media(max-width:390px){.bnav{padding:6px 6px;grid-template-columns:1fr 1fr 62px 1fr 1fr}.bni{font-size:11px}.bni .ic{width:38px;height:38px}.bnap{width:54px;height:54px}}
 @media(max-width:390px){.hh h2{font-size:18px}.top{padding:5px 6px}.topr .sm{padding:4px 7px;font-size:11px}.topr h1 input{font-size:13px}.bar #pl{padding:5px 18px}.dhd-t small{display:none}}
 </style>
 </head>
@@ -187,12 +208,20 @@ details.det>.secg{padding:0 8px 8px;display:grid;grid-template-columns:repeat(au
 <div class="shhd"><h3>⚙️ الإعدادات</h3><button class="sm" id="setx" aria-label="إغلاق">✕</button></div>
 <div class="sec"><b>🎨 ثيمات الألوان السبع</b><div id="setpal" class="pal" style="grid-column:1/-1"></div><p style="grid-column:1/-1;margin:0">تغيير الألوان فقط مع الحفاظ على هوية وتصميم التطبيق وتوزيع العناصر.</p></div>
 <div class="sec"><b>🌗 المظهر</b><div class="seg" style="grid-column:1/-1"><button type="button" id="setlight">☀️ فاتح</button><button type="button" id="setdark">🌙 داكن</button></div></div>
-<div class="sec"><b>👤 الحساب والاشتراك</b><p id="accinfo" style="grid-column:1/-1;margin:0"></p>
+<div class="sec" id="setacc"><b>👤 الحساب والاشتراك</b><p id="accinfo" style="grid-column:1/-1;margin:0"></p>
 <div class="card" id="reqc" hidden><b>اشتراك التعديل التلقائي</b><button class="pri" id="reqw">اطلب الاشتراك على واتساب</button><input type="text" id="reqi" placeholder="كود التفعيل" dir="ltr"><button id="reqa">تفعيل</button></div><div class="card" id="subc" hidden><b>اشتراكات التعديل التلقائي</b><input type="password" id="subk" placeholder="مفتاحك السري (مرة واحدة على جهازك)" dir="ltr"><button id="subks">حفظ المفتاح</button><button id="subkv" type="button">👁 عرض المفتاح المحفوظ على الجهاز ده</button><input type="text" id="subn" placeholder="اسم العضو"><input type="text" id="subr" placeholder="الرمز اللي بعته العضو" dir="ltr"><button class="pri" id="subg">إنشاء كود التفعيل</button><p id="subo" dir="ltr" style="margin:0;font-size:12px;word-break:break-all;user-select:all"></p></div><div id="mcpw" style="grid-column:1/-1;display:none;flex-direction:column;gap:6px;border:1px solid var(--ln);border-radius:10px;padding:8px"><b>تغيير الباسورد</b><input type="password" id="cpold" placeholder="الباسورد الحالي"><input type="password" id="cpnew" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="cpnew2" placeholder="تأكيد الباسورد الجديد"><button class="sm pri" id="cpsave">حفظ الباسورد الجديد</button></div>
 <button type="button" class="sm" id="setcp">🔑 تغيير الباسورد</button><button type="button" class="sm" id="setlo" style="color:var(--rd)">🚪 خروج</button></div>
 <div class="sec"><b>🤖 التعرف على الصوت والمزامنة</b><label>دقة النموذج<select id="setasr"><option value="Xenova/whisper-base">سريعة (مناسبة للموبايل)</option><option value="Xenova/whisper-small">أدق للآيات (تحميل أكبر)</option></select></label><button type="button" class="sm" id="setclrq" style="grid-column:1/-1">مسح نص المصحف المحفوظ</button><p style="grid-column:1/-1;margin:0">نموذج التعرف يحتاج إنترنت أول مرة، وبعدها يتحفظ على الجهاز. مزامنة الآيات بتستخدم كلام القارئ لتوقيت كل كلمة بدقة.</p></div>
 <p style="text-align:center;color:var(--mu);font-size:11px;margin:4px 0 0">M-Fayed Studio 5.3</p>
 </div></div>
+<nav class="bnav" id="bnav" hidden>
+<button type="button" class="bni on" data-bn="home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span>الرئيسية</span></button>
+<button type="button" class="bni" data-bn="lib"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg></span><span>مكتبتي</span></button>
+<button type="button" class="bnap" id="bnadd" aria-label="إنشاء مشروع"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" class="bni" data-bn="proj"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>مشاريعي</span></button>
+<button type="button" class="bni" data-bn="acc"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>حسابي</span></button>
+</nav>
+<div class="sheet" id="sh5"><div id="shc5"></div></div>
 <div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),E=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
@@ -624,7 +653,7 @@ const kv=(m,f)=>DB.then(d=>new Promise((ok,no)=>{const q=f(d.transaction("kv",m)
 const kget=k=>kv("readonly",s=>s.get(k)),kset=(k,v)=>kv("readwrite",s=>s.put(v,k)),kdel=k=>kv("readwrite",s=>s.delete(k));
 const LS=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||"null"):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const OWNH_DEFAULT="091ec20d68d8f0019fa1430d61f5851b06a93c1d23d0962b259780250c00fbac";const SECQ="اسم أول مشروع عملته إيه؟";const SECH="ec5c58a922b7c8545261024192c55c17a11ce9c2b5825563f47df3f2c2fd2214";function ownh(){return LS("mf_ownh")||OWNH_DEFAULT}let U=null,P=null,sv,NR=1;
-const show=n=>{["au","hm","ed"].forEach(x=>$("#"+x).hidden=x!==n);$("#nm").hidden=n==="ed"};
+const show=n=>{["au","hm","ed"].forEach(x=>$("#"+x).hidden=x!==n);$("#nm").hidden=n==="ed";$("#bnav").hidden=n!=="hm";const ts=$("#toast");if(ts)ts.style.bottom=n==="hm"?"calc(100px + env(safe-area-inset-bottom))":"90px"};
 const fd=t=>new Date(t).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"});
 function touch(){clearTimeout(sv);sv=setTimeout(saveNow,700);clearTimeout(touch.h);touch.h=setTimeout(()=>{if(P)hpush()},450)}
 async function saveNow(){if(!P)return;try{await kset("p:"+U+":"+P.id,{c:S.c,vd:S.vdur,aw:P.aw});const ix=LS("mf_idx:"+U)||[],m=ix.find(x=>x.id===P.id);if(m){m.name=P.name;m.ri=P.ri;m.opened=P.opened;LS("mf_idx:"+U,ix)}}catch{toast("تعذّر الحفظ")}}
@@ -632,7 +661,7 @@ async function saveNow(){if(!P)return;try{await kset("p:"+U+":"+P.id,{c:S.c,vd:S
 async function addFont(f){const buf=await f.arrayBuffer();let n=f.name.replace(/\.(ttf|otf|woff2?)$/i,"").replace(/[^\w\u0600-\u06FF -]/g," ").trim()||"خط";if(n.toLowerCase()!=="danielbd")while(FONTS.includes(n))n+="+";
   try{const ff=new FontFace(n,buf);await ff.load();document.fonts.add(ff)}catch{toast("الملف ده مش خط صالح");return null}
   if(!FONTS.includes(n))FONTS.unshift(n);try{await kset("font:"+U+":"+n,buf);const l=LS("mf_fonts:"+U)||[];l.push(n);LS("mf_fonts:"+U,l)}catch{}toast("تمت إضافة الخط: "+n);return n}
-$("#ff").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const n=await addFont(f);if(!n)return;if(S.fft==="wm"){S.wm.font=n;if(S.role==="owner")LS("mf_wm",S.wm)}else if(S.fft==="wiz"){const w=$("#wzf");if(w){w.innerHTML='<option value="__dev">📱 اختيار خط من الهاتف…</option>'+FONTS.map(f=>`<option>${f}</option>`).join("");w.value=n}return}else{const c=cur();if(c&&c.k==="t")c.font=n}tl();dock();frame()};
+$("#ff").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const n=await addFont(f);if(!n)return;if(S.fft==="wm"){S.wm.font=n;if(S.role==="owner")LS("mf_wm",S.wm)}else if(S.fft==="lib"){toast("تمت إضافة الخط: "+n);if(!$("#sh5").hidden)librarySheet();return}else if(S.fft==="wiz"){const w=$("#wzf");if(w){w.innerHTML='<option value="__dev">📱 اختيار خط من الهاتف…</option>'+FONTS.map(f=>`<option>${f}</option>`).join("");w.value=n}return}else{const c=cur();if(c&&c.k==="t")c.font=n}tl();dock();frame()};
 // ---- الحسابات
 const amsg=m=>$("#am").textContent=m;
 $("#to").onclick=()=>{$("#to").className="on";$("#tm2").className="";$("#fo").style.display="flex";$("#fm").style.display="none";amsg("")};
@@ -711,8 +740,9 @@ async function bgInit(){BGSEL=[];const el=$("#wzbg");if(!el)return;const F=await
   const apply=async()=>{$("#wzn").textContent="جاري تجهيز الخلفيات…";AW.imgs=[];for(const j of BGSEL)AW.imgs.push({src:await bgData(items[j],j),name:items[j].n});bgUI();$("#wzn").textContent=BGSEL.length?"✔ تم اختيار "+BGSEL.length+" خلفية جاهزة":""};
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,k=BGSEL.indexOf(i);if(k>=0)BGSEL.splice(k,1);else BGSEL.push(i);bgUI();apply()};
   const rb=$("#wzrnd");if(rb)rb.onclick=()=>{const ix=items.map((_,i)=>i).sort(()=>Math.random()-.5);BGSEL=ix.slice(0,Math.min(5,ix.length));bgUI();apply()}}
+let PREFBG=null;
 function autoWizard(){
-  AW={imgs:[]};
+  AW={imgs:PREFBG?[PREFBG]:[]};PREFBG=null;
   const fo='<option value="__dev">📱 اختيار خط من الهاتف…</option>'+FONTS.map(f=>`<option>${f}</option>`).join("");
   const h=`<div class="shhd"><h3>مونتاج تلقائي</h3><button type="button" class="sm" data-close="sh3" aria-label="إغلاق">✕</button></div>
   <div class="sec"><b>🎨 خلفيات جاهزة (اختار واحدة أو أكتر)</b><div id="wzbg" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div><button type="button" class="sm" id="wzrnd" style="grid-column:1/-1">🎲 اختيار عشوائي (5 خلفيات من فولدر backgrounds)</button><label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="wzshuf" style="width:auto"> ترتيب عشوائي للصور في الفيديو</label><p>صورك الخاصة: حطها في فولدر <b>www/backgrounds</b> قبل البناء وهتظهر هنا لوحدها.</p></div>
@@ -739,7 +769,7 @@ function autoWizard(){
   <div class="sec"><b>الصور</b><label>التكبير (٪)<input type="number" id="wziz" min="10" value="100"></label><label>الشفافية (٪)<input type="number" id="wzio" min="0" max="100" value="100"></label><label>ظهور/اختفاء (ث)<input type="number" id="wzif" min="0" step=".1" value=".4"></label><label>الحركة<select id="wzia"><option value="zoomin">تقريب</option><option value="zoomout">تبعيد</option><option value="pan">تحريك</option><option value="none">بدون</option></select></label></div>
   <label>مدة الفيديو<select id="wzd">${DUR_OPT}</select></label>
   <button class="pri big" id="wzgo" style="width:100%;margin-top:12px">إنشاء المشروع</button>`;
-  $("#shc3").innerHTML=h;bgInit();{const z=$("#wzd");if(![...z.options].some(o=>o.value==="0"))z.insertAdjacentHTML("afterbegin",'<option value="0">تلقائي (بطول الصوت)</option>');z.value=String(AWvd);if(!z.value)z.value="0"}$("#wzf").value=FONTS[0];$("#wzf").onchange=e=>{if(e.target.value==="__dev"){S.fft="wiz";e.target.value=FONTS[0];$("#ff").click()}};$("#sh3").classList.add("on");qinit("wq");
+  $("#shc3").innerHTML=h;bgInit();if(AW.imgs.length){const z=$("#wzn");if(z)z.textContent="✔ تم اختيار "+AW.imgs.length+" صورة من مكتبتي"}{const z=$("#wzd");if(![...z.options].some(o=>o.value==="0"))z.insertAdjacentHTML("afterbegin",'<option value="0">تلقائي (بطول الصوت)</option>');z.value=String(AWvd);if(!z.value)z.value="0"}$("#wzf").value=FONTS[0];$("#wzf").onchange=e=>{if(e.target.value==="__dev"){S.fft="wiz";e.target.value=FONTS[0];$("#ff").click()}};$("#sh3").classList.add("on");qinit("wq");
   const fill=async()=>{if(!+$("#wqs").value)return;const l=await qget("wq");if(l)$("#wzay").innerHTML=l.map(ayBox).join("")};
   $("#wqgo").onclick=()=>{if(!+$("#wqs").value)return toast("اختار السورة الأول");fill()};["wqs","wqa","wqb"].forEach(i=>$("#"+i).addEventListener("change",fill));
   $("#wqs").onchange=e=>{if(+e.target.value)$("#wzlock").checked=true};
@@ -1038,6 +1068,7 @@ function applyPal(id){
   LS("mf_pal",p.id);$$("#setpal button").forEach(b=>b.classList.toggle("on",b.dataset.p===p.id));
   try{tl()}catch{}
 }
+function openSettings(){try{home()}catch{}$("#mcpw").style.display="none";$("#sh4").classList.add("on")}
 function setMode(m){document.documentElement.dataset.theme=m;LS("mf_theme",m);nmU();applyPal(pal().id)}
 {const th=LS("mf_theme");document.documentElement.dataset.theme=th||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
  $("#setpal").innerHTML=PAL.map(p=>`<button type="button" data-p="${p.id}"><span class="sw"><i style="background:${p.p}"></i><i style="background:${p.pd}"></i><i style="background:${p.pl}"></i><i style="background:${p.pb}"></i></span><b>${p.name}</b><small>${p.p} · ${p.pd} · ${p.pl} · ${p.pb}</small></button>`).join("");
@@ -1045,8 +1076,7 @@ function setMode(m){document.documentElement.dataset.theme=m;LS("mf_theme",m);nm
  applyPal(LS("mf_pal")||"indigo");nmU();
  $$(".nmb").forEach(b=>b.onclick=()=>setMode(isD()?"light":"dark"));
  $("#setlight").onclick=()=>setMode("light");$("#setdark").onclick=()=>setMode("dark");
- const openSet=()=>{if(typeof home==="function"){try{home()}catch{}}$("#mcpw").style.display="none";$("#sh4").classList.add("on")};
- $("#setb").onclick=openSet;$("#setb2").onclick=openSet;$("#setx").onclick=()=>$("#sh4").classList.remove("on");
+ $("#setb").onclick=openSettings;$("#setb2").onclick=openSettings;$("#setx").onclick=()=>$("#sh4").classList.remove("on");
  $("#sh4").onclick=e=>{if(e.target.id==="sh4")$("#sh4").classList.remove("on")};
  document.addEventListener("click",e=>{const x=e.target.closest("[data-close]");if(x){const sh=$("#"+x.dataset.close);if(sh)sh.classList.remove("on")}});
  $("#setlo").onclick=()=>{localStorage.removeItem("mf_sess");location.reload()};
@@ -1060,6 +1090,37 @@ function setMode(m){document.documentElement.dataset.theme=m;LS("mf_theme",m);nm
  $("#setasr").onchange=e=>{LS("mf_asr",e.target.value);ASRM=null;toast("هيتستخدم النموذج الجديد عند التعرف القادم")};
  $("#setclrq").onclick=()=>{QI=null;TRANS.clear();kdel("quran-simple").catch(()=>{});toast("تم مسح نص المصحف المحفوظ")};
 }
+// ---- مكتبتي + الشريط السفلي المرتبط بالحساب
+function librarySheet(){
+  const fonts=(LS("mf_fonts:"+U)||[]),styles=LS("mf_styles")||[];
+  const h=`<div class="shhd"><h3>📚 مكتبتي</h3><button type="button" class="sm" data-close="sh5" aria-label="إغلاق">✕</button></div>
+  <div class="sec"><b>📖 المصحف الشريف</b><label>السورة<select id="lbs"><option value="0">— اختار السورة —</option>${SN.map((n,i)=>`<option value="${i+1}">${i+1}. ${n}</option>`).join("")}</select></label><label>من آية<input type="number" id="lba" min="1" placeholder="1"></label><label>إلى آية<input type="number" id="lbb" min="1" placeholder="اختياري"></label><button class="sm pri" id="lbget" style="grid-column:1/-1">📋 استخراج الآيات</button><textarea id="lbout" rows="3" dir="rtl" readonly placeholder="الآيات المختارة هتظهر هنا للنسخ..." style="grid-column:1/-1"></textarea></div>
+  <div class="sec"><b>🔤 خطوطي وستايلاتي</b><p>الخطوط والستايلات المحفوظة على حسابك.</p><div class="chips" style="grid-column:1/-1">${fonts.map(f=>`<button type="button" class="sm">${f.replace(/</g,"&lt;")}</button>`).join("")}${styles.map(x=>`<button type="button" class="sm">★ ${String(x.n).replace(/</g,"&lt;")}</button>`).join("")}${(!fonts.length&&!styles.length)?"<small>لسه ما حفظتش خطوط أو ستايلات</small>":""}</div><button class="sm" id="lbfont" style="grid-column:1/-1">📱 إضافة خط من الجهاز</button></div>
+  <div class="sec"><b>🖼 خلفياتي الجاهزة</b><p>اضغط على أي خلفية لاستخدامها في مشروع تلقائي جديد.</p><div id="lbbg" class="libgrid" style="grid-column:1/-1"></div></div>
+  <div class="sec"><b>⬇️ استيراد نص قرآني (JSON)</b><label class="w">ملف JSON<input type="file" id="lbimp" accept="application/json"></label><p>عشان تضيف سور للمصحف جوه التطبيق من غير إنترنت.</p></div>`;
+  $("#shc5").innerHTML=h;$("#sh5").classList.add("on");
+  $("#lbget").onclick=async()=>{const n=+$("#lbs").value;if(!n)return toast("اختار السورة الأول");
+    const a=Math.max(1,+$("#lba").value||1),b=Math.min(SC[n-1],Math.max(a,+$("#lbb").value||a));const ay=await getSurah(n);if(!ay)return;
+    const txt=ay.slice(a-1,b).join(" ");$("#lbout").value=txt;
+    try{await navigator.clipboard.writeText(txt);toast("اتنسخت "+SN[n-1]+" آية "+a+"–"+b)}catch{toast("الآيات جاهزة في الصندوق للنسخ")}};
+  $("#lbfont").onclick=()=>{S.fft="lib";$("#ff").click()};
+  $("#lbimp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const j=JSON.parse(await f.text());LS("mf_quran",Object.assign(LS("mf_quran")||{},j));toast("تم استيراد النص القرآني")}catch{toast("ملف JSON غير صالح")}};
+  (async()=>{try{const items=await bgFolder(),el=$("#lbbg");if(!el||!items.length)return;
+    el.innerHTML=items.map((it,i)=>`<button type="button" data-i="${i}" title="${(it.n||it.u||"خلفية "+(i+1)).replace(/"/g,"")}"></button>`).join("");
+    for(let i=0;i<items.length;i++){const src=await bgData(items[i],i),b=el.querySelector(`button[data-i="${i}"]`);if(src&&b)b.style.backgroundImage=`url(${src})`}
+    el.onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;const it=items[+b.dataset.i];bgData(it,+b.dataset.i).then(src=>{
+      PREFBG={src,name:it.n||it.u||"خلفية"};$("#sh5").classList.remove("on");$("#np").click();toast("تم اختيار الخلفية — اختار «تلقائي» لاستخدامها")})}
+  }catch{}})();
+}
+const setBN=n=>$$("#bnav .bni").forEach(b=>b.classList.toggle("on",b.dataset.bn===n));
+$("#sh5").onclick=e=>{if(e.target.id==="sh5")$("#sh5").classList.remove("on")};
+$("#bnadd").onclick=()=>{setBN("home");$("#np").click()};
+$("#bnav").onclick=e=>{const b=e.target.closest("[data-bn]");if(!b)return;const k=b.dataset.bn;setBN(k);
+  if(k==="home")$("#hm").scrollTo({top:0,behavior:"smooth"});
+  else if(k==="proj")$("#pls").scrollIntoView({behavior:"smooth",block:"start"});
+  else if(k==="acc"){openSettings();setTimeout(()=>{const a=$("#setacc");if(a)a.scrollIntoView({behavior:"smooth",block:"start"})},80)}
+  else if(k==="lib")librarySheet();
+};
 async function openP(id){const ix=LS("mf_idx:"+U)||[],m=ix.find(x=>x.id===id);if(!m)return;const body=await kget("p:"+U+":"+id).catch(()=>null);P={...m};P.aw=body&&body.aw;S.vdur=(body&&body.vd)||0;S.c=(body&&body.c)||[];nid=Math.max(0,...S.c.map(c=>c.id))+1;P.opened=Date.now();m.opened=P.opened;LS("mf_idx:"+U,ix);enter()}
 function enter(){S.ratio=RAT[P.ri];S.t=0;S.sel=null;S.play=false;$("#pl").textContent="▶";A.forEach(a=>a.pause());A.clear();$("#pnm").value=P.name;$("#rbt").textContent=S.ratio[0]+" "+S.ratio[1].replace("/",":");$("#rerun").hidden=!P.aw;syncVds();S.fs=false;$("#ed").classList.remove("fsl");show("ed");tl();dock();frame();HS=[];hi=-1;hk="";hpush()}
 $("#pnm").oninput=e=>{if(P){P.name=e.target.value||"مشروع";touch()}};
