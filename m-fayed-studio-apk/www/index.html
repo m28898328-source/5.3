@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#F0EAFB">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0d1513"><title>M-Fayed Studio — محرر فيديو قرآني</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Amiri+Quran&family=Reem+Kufi&family=Aref+Ruqaa&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic&family=Cairo:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700&family=Tajawal:wght@400;700&family=Amiri+Quran&family=Reem+Kufi&family=Aref+Ruqaa&display=swap">
 <style>
 /* لوحات الألوان السبع — تغيير الألوان فقط مع الحفاظ على تصميم التطبيق */
 :root{--p:#763FD5;--pd:#192F6A;--pl:#A585E0;--pb:#F0EAFB;--pm:#5363B8;--pg:#C49A45;--pgl:#E5C982;
@@ -22,7 +22,7 @@
 :root[data-theme=dark]{--bg:#0D1434;--pn:#152052;--pn2:#1B2857;--tx:#F5F1FF;--mu:#A7A8D3;--ln:#4B568E;--em:#9A73EA;--au:#E5C982;color-scheme:dark}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow-x:hidden;overscroll-behavior:none}
 :root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-body{background:var(--bg);color:var(--tx);font:14px/1.45 Cairo,Tajawal,system-ui,sans-serif;overflow:hidden}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 var(--ui,"Cairo"),Tajawal,system-ui,sans-serif;overflow:hidden}
 .app{height:100%;max-width:100vw;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;background:var(--orn)}
 .top{background:var(--pn);background-image:var(--orn);border-bottom:2px solid var(--au)}
 .top h1{font-size:15px}
@@ -163,6 +163,47 @@ details.det>.secg{padding:0 8px 8px;display:grid;grid-template-columns:repeat(au
 .tools button{border-radius:12px;background:var(--pn2)}
 .hsum{display:flex;flex-wrap:wrap;gap:6px}
 .hsum button{font-size:11px;padding:4px 11px;border-radius:99px;background:var(--pn2)}
+/* لمسة بريميوم: بطاقة الحساب، الإحصائيات، الثيمات والخطوط */
+button.pri,.seg button.on{background:linear-gradient(135deg,var(--p),var(--pd));border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+button.pri:hover,.seg button.on:hover{filter:brightness(1.07)}
+.card,.pc,.bnav,.sheet>div,.dock{box-shadow:0 8px 28px rgba(0,0,0,.09)}
+.card{border-radius:18px}.sec{border-radius:14px}
+.prof{border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:var(--pn);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.profcov{position:relative;min-height:146px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;
+ background-size:cover;background-position:center;background-image:linear-gradient(135deg,var(--p),var(--pd));color:#fff}
+.profcov::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.58),transparent 68%);pointer-events:none}
+.profcov>*{position:relative;z-index:1}
+.profcov h3{margin:0;font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.profcov small{opacity:.92;font-size:12px}
+.profbadge{align-self:flex-start;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:3px 12px;border-radius:99px;font-size:11px;font-weight:700}
+.profav{position:absolute;top:12px;left:12px;width:62px;height:62px;border-radius:50%;border:3px solid #fff;overflow:hidden;
+ background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
+.profav img{width:100%;height:100%;object-fit:cover}
+.profav button{position:absolute;bottom:-2px;left:-2px;width:24px;height:24px;border-radius:50%;padding:0;font-size:11px;border:2px solid #fff;background:var(--p);color:#fff}
+.profedit{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:15px;z-index:2}
+.profacts{display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+.profacts button{flex:1 1 auto;font-size:11px;padding:5px 8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--p),var(--au))}
+.stat b{font-size:18px;color:var(--em);line-height:1.2}.stat small{font-size:11px;color:var(--mu)}
+.themerow{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;scrollbar-width:none}
+.themerow::-webkit-scrollbar{display:none}
+.themerow button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:99px;font-size:12px;white-space:nowrap;background:var(--pn)}
+.themerow button.on{outline:2px solid var(--p);background:var(--pn2)}
+.themerow .dots{display:flex}.themerow .dots i{width:14px;height:14px;border-radius:50%;margin-inline-start:-4px;border:2px solid var(--pn)}
+.covrow{grid-column:1/-1;display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.covrow::-webkit-scrollbar{display:none}
+.covrow button{flex:none;width:52px;height:34px;border-radius:10px;border:2px solid var(--ln);font-size:14px;display:grid;place-items:center;color:#fff}
+.covrow button.on{outline:2px solid var(--p);outline-offset:2px}
+.fontlist{grid-column:1/-1;display:flex;flex-direction:column;gap:7px}
+.fontopt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--ln);border-radius:14px;background:var(--pn);cursor:pointer;text-align:start}
+.fontopt.on{border:2px solid var(--p);background:var(--pn2)}
+.fontopt strong{font-size:14px;color:var(--tx)}.fontopt small{color:var(--mu);font-size:11px}
+.fontopt .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
+.fontopt.on .ck{background:linear-gradient(135deg,var(--p),var(--pd));border-color:transparent}
+.seg3{grid-column:1/-1;display:flex;gap:6px}.seg3 button{flex:1;font-size:12px;padding:7px 6px;border-radius:99px}
+.seg3 button.on{background:linear-gradient(135deg,var(--p),var(--pd));border-color:transparent;color:#fff}
 /* الشريط السفلي العائم (مرتبط بحساب المستخدم) */
 #hm.scrn{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
 .bnav{position:fixed;z-index:25;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
@@ -206,6 +247,7 @@ details.det>.secg{padding:0 8px 8px;display:grid;grid-template-columns:repeat(au
 <div class="sheet" id="sh2"><div id="shc2"></div></div>
 <div class="sheet" id="sh3"><div id="shc3"></div></div>
 <input type="file" id="ff" accept=".ttf,.otf,.woff,.woff2,font/*" hidden>
+<input type="file" id="profimg" accept="image/*" hidden>
 <div class="sheet" id="sh4"><div id="shc4">
 <div class="shhd"><h3>⚙️ الإعدادات</h3><button class="sm" id="setx" aria-label="إغلاق">✕</button></div>
 <div class="sec"><b>🎨 ثيمات الألوان السبع</b><div id="setpal" class="pal" style="grid-column:1/-1"></div><p style="grid-column:1/-1;margin:0">تغيير الألوان فقط مع الحفاظ على هوية وتصميم التطبيق وتوزيع العناصر.</p></div>
@@ -216,6 +258,28 @@ details.det>.secg{padding:0 8px 8px;display:grid;grid-template-columns:repeat(au
 </div></div>
 <div class="sheet" id="sh7"><div id="shc7">
 <div class="shhd"><h3>👤 حسابي</h3><button type="button" class="sm" data-close="sh7" aria-label="إغلاق">✕</button></div>
+<div class="prof" id="profcard">
+ <div class="profcov" id="profcov">
+  <button type="button" class="profedit" id="profedit" title="تعديل الغلاف">✎</button>
+  <div class="profav"><img id="profavimg" alt="" hidden><span id="profavtxt">M</span><button type="button" id="profavset" title="تغيير الصورة">📷</button></div>
+  <h3 id="profname"></h3><small id="profmail"></small><span class="profbadge" id="profbadge"></span>
+ </div>
+ <div class="profacts"><button type="button" class="sm" id="profcovset">📷 تغيير الغلاف</button><button type="button" class="sm" id="profcovrm">🗑 إزالة الغلاف</button><button type="button" class="sm" id="profcovrst">↺ استعادة الافتراضي</button><button type="button" class="sm" id="profavrm" hidden>🗑 إزالة الصورة</button></div>
+</div>
+<div class="stats" id="accstats"></div>
+<div class="sec"><b>🎨 المظهر والخط</b><p style="grid-column:1/-1;margin:0;font-size:12px">السمات ولوحات الألوان</p>
+ <div class="themerow" id="accthemes"></div>
+ <button type="button" class="sm" id="accshowall" style="grid-column:1/-1">✨ عرض كل الثيمات</button>
+ <p style="grid-column:1/-1;margin:4px 0 0;font-size:12px">خط واجهة التطبيق</p>
+ <div class="fontlist" id="accfonts"></div>
+ <p style="grid-column:1/-1;margin:4px 0 0;font-size:12px">خلفية بطاقة الحساب</p>
+ <div class="covrow" id="covrow"></div>
+ <p style="grid-column:1/-1;margin:4px 0 0;font-size:12px">وضع المظهر</p>
+ <div class="seg3" id="accmode"><button type="button" data-m="system">النظام</button><button type="button" data-m="light">☀️ فاتح</button><button type="button" data-m="dark">🌙 داكن</button></div>
+ <p style="grid-column:1/-1;margin:4px 0 0;font-size:12px">لغة / اتجاه النصوص في المونتاج</p>
+ <div class="seg3" id="accdir"><button type="button" data-d="auto">النظام (تلقائي)</button><button type="button" data-d="rtl">العربية</button><button type="button" data-d="ltr">الإنجليزية</button></div>
+ <button type="button" class="pri big" id="accapply" style="grid-column:1/-1;width:100%">تطبيق المظهر والخط</button>
+</div>
 <div class="sec"><b>بيانات الحساب</b><p id="accinfo" style="grid-column:1/-1;margin:0"></p><p id="accdetail" style="grid-column:1/-1;margin:0;font-size:12px"></p></div>
 <div class="card" id="reqc" hidden><b>اشتراك التعديل التلقائي</b><button class="pri" id="reqw">اطلب الاشتراك على واتساب</button><input type="text" id="reqi" placeholder="كود التفعيل" dir="ltr"><button id="reqa">تفعيل</button></div><div class="card" id="subc" hidden><b>اشتراكات التعديل التلقائي</b><input type="password" id="subk" placeholder="مفتاحك السري (مرة واحدة على جهازك)" dir="ltr"><button id="subks">حفظ المفتاح</button><button id="subkv" type="button">👁 عرض المفتاح المحفوظ على الجهاز ده</button><input type="text" id="subn" placeholder="اسم العضو"><input type="text" id="subr" placeholder="الرمز اللي بعته العضو" dir="ltr"><button class="pri" id="subg">إنشاء كود التفعيل</button><p id="subo" dir="ltr" style="margin:0;font-size:12px;word-break:break-all;user-select:all"></p></div><div id="mcpw" style="grid-column:1/-1;display:none;flex-direction:column;gap:6px;border:1px solid var(--ln);border-radius:10px;padding:8px"><b>تغيير الباسورد</b><input type="password" id="cpold" placeholder="الباسورد الحالي"><input type="password" id="cpnew" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="cpnew2" placeholder="تأكيد الباسورد الجديد"><button class="sm pri" id="cpsave">حفظ الباسورد الجديد</button></div>
 <button type="button" class="sm" id="setcp">🔑 تغيير الباسورد</button><button type="button" class="sm" id="setlo" style="color:var(--rd)">🚪 خروج</button>
@@ -245,7 +309,7 @@ const RAT=[["يوتيوب","16/9","فيديو عادي 1920×1080"],["يوتيو
 const S={c:[],sel:null,t:0,play:false,pps:40,r:1,ratio:RAT[1],wm:{font:"Amiri",text:"M-Fayed",size:14,color:"#d4af37",op:85,on:true},unl:false,vdur:0};let nid=1,AW={},AWname="";
 const QD0={1:{name:"الفاتحة",ayat:["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","الرَّحْمَٰنِ الرَّحِيمِ","مَالِكِ يَوْمِ الدِّينِ","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"]}};
 function QD(){return Object.assign({},QD0,LS("mf_quran")||{})}
-const BASM="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",ISTA="أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَانِ ٱلرَّجِيمِ";const T0=()=>({id:nid++,k:'t',s:S.t,d:5,text:"",font:"Amiri",size:20,color:"#ffffff",op:100,anim:"fade",pos:"c",bold:false});
+const BASM="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",ISTA="أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَانِ ٱلرَّجِيمِ";const T0=()=>({id:nid++,k:'t',s:S.t,d:5,text:"",font:"Amiri",size:20,color:"#ffffff",op:100,anim:"fade",pos:"c",bold:false,dir:LS("mf_textdir:"+U)||"auto"});
 const tpl=k=>k==="e"?[]:[{id:nid++,k:'v',type:'grad',src:GR[0],s:0,d:8,op:100,zoom:100,anim:"zoomin",name:"خلفية"},{...T0(),s:0,d:8,text:BASM,size:40}];
 const dur=()=>{if(S.vdur>0)return S.vdur;const au=S.c.filter(c=>c.k==='a');return au.length?Math.max(1,...au.map(c=>c.s+c.d)):Math.max(5,...S.c.map(c=>c.s+c.d))},fm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),$$=s=>[...document.querySelectorAll(s)];
 const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)};
@@ -294,7 +358,7 @@ function frame(){
     if(V){tx=V.toks.map((w,i)=>`<span style="${wst(c,V,i)}">${w}</span>`).join(" ")}
     else if(c.anim==="type")tx=[...c.text].slice(0,Math.ceil(c.text.length*Math.min(1,(S.t-c.s)/Math.min(c.d*.6,3)))).join("");
     if(!tx&&c.id===S.sel&&!S.play&&!S.exp)tx='<span style="opacity:.4">اكتب النص…</span>';const outl=c.id===S.sel&&!S.play&&!S.exp?"outline:1px dashed rgba(255,255,255,.75);outline-offset:4px;":"";
-    return`<div dir="rtl" style="position:absolute;inset:0;transform:translate(${c.px||0}%,${c.py||0}%);padding:0 6%;display:flex;align-items:${c.pos==='t'?'flex-start':c.pos==='b'?'flex-end':'center'};justify-content:center;padding-top:${c.pos==='t'?'12%':0};padding-bottom:${c.pos==='b'?'14%':0}"><div data-id="${c.id}" style="${outl}opacity:${op};transform:${tr};font-family:'${c.font}',serif;font-size:${c.size/3.6}cqw;line-height:1.9;font-weight:${c.bold?700:400};color:${c.color}">${tx}</div></div>`}).join("");
+    return`<div dir="${c.dir==="ltr"?"ltr":c.dir==="auto"?(/[\u0600-\u06FF]/.test(c.text||"")?"rtl":"ltr"):"rtl"}" style="position:absolute;inset:0;transform:translate(${c.px||0}%,${c.py||0}%);padding:0 6%;display:flex;align-items:${c.pos==='t'?'flex-start':c.pos==='b'?'flex-end':'center'};justify-content:center;padding-top:${c.pos==='t'?'12%':0};padding-bottom:${c.pos==='b'?'14%':0}"><div data-id="${c.id}" style="${outl}opacity:${op};transform:${tr};font-family:'${c.font}',serif;font-size:${c.size/3.6}cqw;line-height:1.9;font-weight:${c.bold?700:400};color:${c.color}">${tx}</div></div>`}).join("");
   const w2=$("#wm"),m=S.wm;w2.style.display=wmOn()?"flex":"none";w2.style.bottom="3%";w2.style.cssText+=`;font-family:'${m.font||"Amiri"}',serif;font-size:${m.size/1.8}cqw;color:${m.color};opacity:${m.op/100}`;w2.textContent=m.text;
   // صوت
   S.c.filter(c=>c.k==='a').forEach(c=>{let a=A.get(c.id);if(!a){a=new Audio(c.src);A.set(c.id,a)}const ins=S.t>=c.s&&S.t<c.s+c.d;
@@ -476,7 +540,7 @@ function dock(){
     +(c.k==='a'?`<button class="sm" id="rpl">تبديل الملف</button>`:"")
     +`<button class="sm" id="sp">✂ قص</button><button class="sm" id="du">⧉ تكرار</button><button class="sm danger" id="de">🗑 حذف</button></div></div><div class="g">`;
   if(c.k==='t'){
-    h+=`<label class="w">النص<textarea data-k="text" rows="2" dir="rtl">${c.text}</textarea></label>`+O("الخط","font",[["__dev","📱 اختيار خط من الهاتف…"],...FONTS.map(f=>[f,f])],c.font)+`<label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="aall" style="width:auto" ${S.aall?"checked":""}> ✔ طبّق إعدادات الخط دي على كل النصوص في الفيديو</label><span style="grid-column:1/-1;display:flex;gap:6px"><button class="sm" id="stsv">💾 حفظ كستايل</button><select id="stsl"><option value="">ستايلاتي…</option>${(LS("mf_styles")||[]).map((x,i)=>`<option value="${i}">${x.n}</option>`).join("")}</select></span>`+SZ(c.size)+`<label>اللون<input type="color" data-k="color" value="${c.color}"></label>`+N("الشفافية (٪)","op",0,100,c.op)+O("الحركة","anim",[["none","بدون"],["fade","ظهور تدريجي"],["slide","انزلاق"],["zoom","تكبير"],["pop","قفزة"],["type","كتابة"]],c.anim)+O("المكان","pos",[["t","أعلى"],["c","وسط"],["b","أسفل"]],c.pos)
+    h+=`<label class="w">النص<textarea data-k="text" rows="2" dir="${c.dir==="ltr"?"ltr":"rtl"}">${c.text}</textarea></label>`+O("الخط","font",[["__dev","📱 اختيار خط من الهاتف…"],...FONTS.map(f=>[f,f])],c.font)+`<label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="aall" style="width:auto" ${S.aall?"checked":""}> ✔ طبّق إعدادات الخط دي على كل النصوص في الفيديو</label><span style="grid-column:1/-1;display:flex;gap:6px"><button class="sm" id="stsv">💾 حفظ كستايل</button><select id="stsl"><option value="">ستايلاتي…</option>${(LS("mf_styles")||[]).map((x,i)=>`<option value="${i}">${x.n}</option>`).join("")}</select></span>`+SZ(c.size)+`<label>اللون<input type="color" data-k="color" value="${c.color}"></label>`+N("الشفافية (٪)","op",0,100,c.op)+O("الحركة","anim",[["none","بدون"],["fade","ظهور تدريجي"],["slide","انزلاق"],["zoom","تكبير"],["pop","قفزة"],["type","كتابة"]],c.anim)+O("المكان","pos",[["t","أعلى"],["c","وسط"],["b","أسفل"]],c.pos)
       +`<label>مدة العرض (ثانية)<input type="number" id="dur" data-k="d" min=".5" step=".1" value="${c.d}"></label><button class="sm" id="autod" style="grid-column:1/-1">⚡ مدة العرض تلقائي (بطول الصوت / الكلمات)</button><button class="sm" id="ctr" style="grid-column:1/-1">↺ توسيط النص (اسحبه على المعاينة لتحريكه)</button><button class="sm" data-ff="txt" style="grid-column:1/-1">إضافة خط من الجهاز (TTF / OTF) — بيتحفظ في قائمة الخط</button><label class="w">خط من Google Fonts<span style="display:flex;gap:6px"><input type="text" id="gf" placeholder="مثال: Harmattan" dir="ltr"><button class="sm" id="gfb">إضافة</button></span></label>`
       +qsec("q")+`<p style="grid-column:1/-1;margin:0;font-size:12px"><a href="https://din.hk/quran" target="_blank" rel="noopener">أو انسخ آية من din.hk/quran</a> والصقها في النص.</p>`;
     if(c.ayah)h+=DET("إعدادات الآية ومزامنة القارئ",`<b>إعدادات الآية</b><label>طريقة الظهور<select id="aystyle">${(()=>{const cv=(P&&P.aw&&P.aw.style&&["hl","hl1","wordA","wordM"].includes(P.aw.style))?P.aw.style:(c.style==="word"?"wordA":"hl");return[["hl","الآية كاملة (مقطع لكل آية)"],["hl1","الآية كاملة (الآيات كلها تايم لاين واحد وأنا أزامن)"],["wordA","كلمة كلمة (مقطع لكل آية)"],["wordM","كلمة كلمة يدوي (الآيات تايم لاين واحد وأنا أزامن)"]].map(o=>`<option value="${o[0]}"${o[0]===cv?" selected":""}>${o[1]}</option>`).join("")})()}</select></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hlon" style="width:auto" ${c.hcolor?"checked":""}> تفعيل الهايلايت</label><label>لون الهايلايت<input type="color" data-k="hcolor" value="${c.hcolor||c.hc||"#d4af37"}"></label><button class="sm" id="resync" style="grid-column:1/-1">إعادة ضبط التوقيت حسب صوت القارئ</button><button class="sm" id="tapsync" style="grid-column:1/-1">🎧 مزامنة يدوية (اضغط مع كل كلمة)</button><button class="sm" id="wb1">◀ الكلمات أبكر 0.1ث</button><button class="sm" id="wb2">الكلمات أتأخر 0.1ث ▶</button><label>عدد الكلمات في كل ظهور (لطريقة كلمة كلمة)<input type="number" data-k="wpg" min="1" value="${c.wpg||1}"></label><label>أقصى كلمات في الشاشة (0 = الآية كاملة)<input type="number" data-k="maxw" min="0" value="${c.maxw||0}"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdim" style="width:auto" ${c.hdim?"checked":""}> تعتيم الكلمات اللي لسه ما اتقالتش</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdoneon" style="width:auto" ${c.hdone?"checked":""}> تلوين الكلمات اللي اتقالت</label><label>لونها<input type="color" data-k="hdone" value="${c.hdone||c.hdc||'#f1d98a'}"></label>`);
@@ -596,7 +660,7 @@ function drawVis(ctx,W,H,v,t,el){const p=(t-v.s)/v.d,z=v.zoom/100*(v.anim==="zoo
 function drawText(ctx,W,H,c,t){let toks,idx=-1,V=null;if(c.ayah&&c.words&&c.words.length)V=ayahView(c,t-c.s);const{op,tr,e}=textAnim(c,t,V?V.ts:0,V?V.td:0,V?V.te:undefined),px=c.size/3.6/100*W,lh=px*1.9;
   if(V){if(c.style==="word"&&!V.toks.length)return;toks=V.toks;idx=V.idx}
   else{let tx=c.text;if(c.anim==="type")tx=[...tx].slice(0,Math.ceil(tx.length*Math.min(1,(t-c.s)/Math.min(c.d*.6,3)))).join("");toks=tx.split(/\s+/).filter(Boolean)}
-  ctx.save();ctx.font=`${c.bold?700:400} ${px}px "${c.font}",serif`;ctx.direction="rtl";ctx.textBaseline="middle";ctx.textAlign="left";
+  ctx.save();ctx.font=`${c.bold?700:400} ${px}px "${c.font}",serif`;ctx.direction=c.dir==="ltr"?"ltr":c.dir==="auto"?(/[\u0600-\u06FF]/.test(c.text||"")?"rtl":"ltr"):"rtl";ctx.textBaseline="middle";ctx.textAlign="left";
   const maxW=W*.88,sp=ctx.measureText(" ").width,ws=toks.map(w=>ctx.measureText(w).width),lines=[];let cur=[],cw=0;
   toks.forEach((w,i)=>{const nw=cw+(cur.length?sp:0)+ws[i];if(cur.length&&nw>maxW){lines.push({it:cur,w:cw});cur=[];cw=0}cw+=(cur.length?sp:0)+ws[i];cur.push(i)});if(cur.length)lines.push({it:cur,w:cw});
   const bh=lines.length*lh;let y0=c.pos==='t'?H*.12:c.pos==='b'?H*(1-.14)-bh:(H-bh)/2;
@@ -651,7 +715,7 @@ async function doExport(){
     await new Promise(ok=>{const step=()=>{const t=Math.max(0,ac.currentTime-t0);if(cancel||t>=D){ok();return}
       S.t=t;S.play=true;frame();drawFrame(ctx,W,H,t);$("#xb").style.width=(t/D*100)+"%";$("#xt").textContent="جاري التصدير… "+Math.round(t/D*100)+"%";requestAnimationFrame(step)};step()});
     await new Promise(r=>setTimeout(r,300));rec.stop();await done;ac.close();
-    if(!cancel){const blob=new Blob(ch,{type:mt||"video/webm"});await saveOut(blob,(P&&P.name||"m-fayed")+"."+ext,mt.split(";")[0]||"video/webm")}else toast("تم إلغاء التصدير");if(hid&&!cancel)toast("⚠ خرجت من الشاشة أثناء التصدير، لو الفيديو ناقص أعد التصدير وسيب الشاشة مفتوحة")
+    if(!cancel){const blob=new Blob(ch,{type:mt||"video/webm"});await saveOut(blob,(P&&P.name||"m-fayed")+"."+ext,mt.split(";")[0]||"video/webm");const st=LS("mf_stats:"+U)||{exports:0,sec:0};st.exports++;st.sec=Math.round((st.sec+D)/60);LS("mf_stats:"+U,st);try{home()}catch{}}else toast("تم إلغاء التصدير");if(hid&&!cancel)toast("⚠ خرجت من الشاشة أثناء التصدير، لو الفيديو ناقص أعد التصدير وسيب الشاشة مفتوحة")
   }catch(err){toast("فشل التصدير: "+(err&&err.message||err))}
   document.removeEventListener("visibilitychange",vh);S.exp=false;S.play=false;S.t=0;XC=null;ov.remove();try{wl&&wl.release()}catch{}frame()}
 $("#exp").onclick=doExport;
@@ -670,7 +734,7 @@ const OWNH_DEFAULT="091ec20d68d8f0019fa1430d61f5851b06a93c1d23d0962b259780250c00
 const show=n=>{["au","hm","ed"].forEach(x=>$("#"+x).hidden=x!==n);$("#nm").hidden=n==="ed";$("#bnav").hidden=n!=="hm";const ts=$("#toast");if(ts)ts.style.bottom=n==="hm"?"calc(100px + env(safe-area-inset-bottom))":"90px"};
 const fd=t=>new Date(t).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"});
 function touch(){clearTimeout(sv);sv=setTimeout(saveNow,700);clearTimeout(touch.h);touch.h=setTimeout(()=>{if(P)hpush()},450)}
-async function saveNow(){if(!P)return;try{await kset("p:"+U+":"+P.id,{c:S.c,vd:S.vdur,aw:P.aw});const ix=LS("mf_idx:"+U)||[],m=ix.find(x=>x.id===P.id);if(m){m.name=P.name;m.ri=P.ri;m.opened=P.opened;LS("mf_idx:"+U,ix)}}catch{toast("تعذّر الحفظ")}}
+async function saveNow(){if(!P)return;try{await kset("p:"+U+":"+P.id,{c:S.c,vd:S.vdur,aw:P.aw});const ix=LS("mf_idx:"+U)||[],m=ix.find(x=>x.id===P.id);if(m){m.name=P.name;m.ri=P.ri;m.opened=P.opened;m.d=Math.round(dur()*10)/10;LS("mf_idx:"+U,ix)}}catch{toast("تعذّر الحفظ")}}
 // ---- الخطوط من الجهاز
 async function addFont(f){const buf=await f.arrayBuffer();let n=f.name.replace(/\.(ttf|otf|woff2?)$/i,"").replace(/[^\w\u0600-\u06FF -]/g," ").trim()||"خط";if(n.toLowerCase()!=="danielbd")while(FONTS.includes(n))n+="+";
   try{const ff=new FontFace(n,buf);await ff.load();document.fonts.add(ff)}catch{toast("الملف ده مش خط صالح");return null}
@@ -690,13 +754,16 @@ $("#mr").onclick=async()=>{const u=mn(),p=$("#mp").value,us=LS("mf_users")||{};i
 async function login(u,role){U=u;S.role=role;S.unl=false;S.sub=false;verSub(u).then(v=>{S.sub=v;try{frame()}catch{}if(v&&!$("#hm").hidden)home()});LS("mf_sess",{u,role});if(role==="owner")Object.assign(S.wm,LS("mf_wm")||{});else S.wm={font:"Amiri",text:"M-Fayed",size:5,color:"#ffffff",op:100,on:true};
   for(const n of LS("mf_gfonts:"+u)||[])loadGF(n);
   for(const n of LS("mf_fonts:"+u)||[]){try{const b=await kget("font:"+u+":"+n);if(b){const ff=new FontFace(n,b);await ff.load();document.fonts.add(ff);if(!FONTS.includes(n))FONTS.unshift(n)}}catch{}}
+  kget("prof:"+u).then(p=>{PROFILE=p||{cov:null,av:null};try{renderAccountExtras()}catch{}}).catch(()=>{PROFILE={cov:null,av:null}});
+  applyUIFont(LS("mf_uifont:"+u)||"Cairo",false);
   show("hm");home()}
 $("#lo").onclick=()=>{localStorage.removeItem("mf_sess");location.reload()};
 // ---- الرئيسية والمشروعات
 function home(){const ix=(LS("mf_idx:"+U)||[]).sort((a,b)=>b.opened-a.opened);$("#hu").textContent=U;$("#subc").hidden=S.role!=="owner";$("#reqc").hidden=S.role==="owner"||subOK();$("#hs").textContent=S.role==="owner"?"حساب المالك":"حساب عضو — حتى "+MAXM+" مشروعات ("+ix.length+"/"+MAXM+")"+(subOK()?" — اشتراك مفعّل":"");
- $("#accinfo").innerHTML="الاسم: <b>"+U.replace(/</g,"&lt;")+"</b> · "+(S.role==="owner"?"حساب المالك":"حساب عضو")+" · "+(subOK()?"✅ اشتراك مفعّل":"اشتراك غير مفعّل")+(S.role==="owner"?"":" ("+ix.length+"/"+MAXM+" مشروعات)");
+  $("#accinfo").innerHTML="الاسم: <b>"+((PROFILE&&PROFILE.name)||U).replace(/</g,"&lt;")+"</b>"+((PROFILE&&PROFILE.email)?(PROFILE.email.indexOf("@")>0?" · ✉ <a href='mailto:"+PROFILE.email.replace(/'/g,"")+"'>"+PROFILE.email.replace(/</g,"&lt;")+"</a>":" · "+PROFILE.email.replace(/</g,"&lt;")):"")+" · "+(S.role==="owner"?"حساب المالك":"حساب عضو")+" · "+(subOK()?"✅ اشتراك مفعّل":"اشتراك غير مفعّل")+(S.role==="owner"?"":" ("+ix.length+"/"+MAXM+" مشروعات)");
  $("#setcp").hidden=S.role==="owner";
  $("#accdetail").innerHTML="المشروعات: <b>"+ix.length+"</b>"+(S.role==="owner"?" (مفتوحة بدون حد)":" / "+MAXM)+" · الثيم الحالي: <b>"+pal().name.replace(" (الافتراضي)","")+"</b> · "+(S.role==="owner"?"صلاحيات المالك الكاملة":"حساب عضو مسجّل على الجهاز");
+ renderAccountExtras();
  $("#hsum").innerHTML=`<button type="button" data-hs="theme">🎨 ${pal().name.replace(" (الافتراضي)","")}</button><button type="button" data-hs="acc">👤 ${S.role==="owner"?"حساب المالك":"حساب عضو"}</button><button type="button" data-hs="sub">${subOK()?"✅ اشتراك مفعّل":"🔒 اشتراك غير مفعّل"}</button>`;
  $("#hsum").onclick=e=>{const b=e.target.closest("[data-hs]");if(!b)return;if(b.dataset.hs==="theme")openSettings();else openAccount()};
  if(!$("#sh6").hidden&&typeof renderProjects==="function")renderProjects();
@@ -1065,11 +1132,35 @@ const PAL=[
  {id:"blue",name:"الأزرق",p:"#0983C2",pd:"#193266",pl:"#48A8DA",pb:"#E8F4FB",pg:"#C49A45",pgl:"#E5C982",pm:"#2A7FB0"},
  {id:"amber",name:"غروب العنبر",p:"#E8590E",pd:"#7B2F14",pl:"#F59A50",pb:"#FFF1E6",pg:"#C49A45",pgl:"#E5C982",pm:"#C2511C"}
 ];
+const COVS=[["✦","linear-gradient(135deg,#763FD5,#192F6A)"],["◆","linear-gradient(135deg,#771D37,#C49A45)"],["✧","linear-gradient(135deg,#181E5D,#848DF3)"],["♥","linear-gradient(135deg,#D52B77,#F08BB8)"],["✿","linear-gradient(135deg,#0C956A,#39B995)"],["☀","linear-gradient(135deg,#E8590E,#F59A50)"]];
+const UIFONTS=[["Cairo","Cairo · عربي عصري"],["Tajawal","Tajawal · خفيف وواضح"],["IBM Plex Sans Arabic","IBM Plex Sans · احترافي"],["Noto Kufi Arabic","Noto Kufi · هندسي"],["Amiri","Amiri · تراثي"],["Plus Jakarta Sans","Plus Jakarta · لاتيني"]];
+let PROFILE={cov:null,av:null},PROFTARGET="cov";
+const sysDark=()=>matchMedia("(prefers-color-scheme:dark)").matches;
 const isD=()=>document.documentElement.dataset.theme==="dark";
 const pal=()=>PAL.find(x=>x.id===(document.documentElement.dataset.pal||"indigo"))||PAL[0];
 const mixHex=(a,b,r)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return "#"+A.map((v,i)=>Math.round(v*(1-r)+B[i]*r).toString(16).padStart(2,"0")).join("")};
 function setOrn(col){const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><g fill='none' stroke='${col}' stroke-opacity='.2'><rect x='9' y='9' width='22' height='22'/><rect x='9' y='9' width='22' height='22' transform='rotate(45 20 20)'/><circle cx='20' cy='20' r='4'/></g></svg>`;document.documentElement.style.setProperty("--orn",`url("data:image/svg+xml,${encodeURIComponent(svg)}")`)}
-function nmU(){$$(".nmb").forEach(b=>b.textContent=isD()?"☀️":"🌙");const l=$("#setlight"),d=$("#setdark");if(l)l.classList.toggle("on",!isD());if(d)d.classList.toggle("on",isD())}
+function nmU(){$$(".nmb").forEach(b=>b.textContent=isD()?"☀️":"🌙");const l=$("#setlight"),d=$("#setdark"),m=LS("mf_theme")||"system";if(l)l.classList.toggle("on",!isD());if(d)d.classList.toggle("on",isD());$$("#accmode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
+function applyUIFont(n,save=true){if(!UIFONTS.some(x=>x[0]===n))n="Cairo";loadGF(n);document.documentElement.style.setProperty("--ui",'"'+n+'"');if(save&&U)LS("mf_uifont:"+U,n);$$("#accfonts .fontopt").forEach(b=>b.classList.toggle("on",b.dataset.f===n))}
+function renderAccountExtras(){
+  if(!U||!$("#profcard"))return;
+  $("#profname").textContent=PROFILE.name||U;
+  $("#profmail").textContent=(PROFILE.email?PROFILE.email+" · ":"")+"محرر فيديو · M-Fayed Studio";
+  $("#profbadge").textContent=S.role==="owner"?"👑 حساب المالك":(subOK()?"✦ اشتراك مفعّل":"عضو · اشتراك غير مفعّل");
+  $("#profavtxt").textContent=(U[0]||"M").toUpperCase();
+  const av=$("#profavimg");if(PROFILE.av){av.src=PROFILE.av;av.hidden=false;$("#profavtxt").hidden=true;$("#profavrm").hidden=false}
+  else{av.hidden=true;$("#profavtxt").hidden=false;$("#profavrm").hidden=true}
+  const cov=$("#profcov");cov.style.backgroundImage=PROFILE.cov?(/^(url\(|linear-gradient|radial-gradient)/.test(PROFILE.cov)?PROFILE.cov:`url(${PROFILE.cov})`):"";
+  $("#covrow").innerHTML=`<button type="button" data-cov="" class="${!PROFILE.cov?"on":""}" title="الافتراضي" style="background:linear-gradient(135deg,var(--p),var(--pd))">✦</button>`+COVS.map(([ic,g])=>`<button type="button" data-cov="${g}" class="${PROFILE.cov===g?"on":""}" title="خلفية جاهزة" style="background:${g}">${ic}</button>`).join("")+`<button type="button" data-cov="upload" title="صورة من الجهاز">📷</button>`;
+  const ix=LS("mf_idx:"+U)||[],st=LS("mf_stats:"+U)||{exports:0,sec:0};
+  const mins=Math.round(ix.reduce((a,p)=>a+(+p.d||0),0)/60+(st.sec||0));
+  $("#accstats").innerHTML=`<div class="stat"><b>${ix.length}</b><small>📁 مشروعاتي</small></div><div class="stat"><b>${mins}</b><small>⏱ دقائق المونتاج</small></div><div class="stat"><b>${st.exports||0}</b><small>🎬 فيديوهات مصدّرة</small></div><div class="stat"><b>${S.role==="owner"?"مالك":subOK()?"مشترك":"عضو"}</b><small>✦ حالة الحساب</small></div>`;
+  $("#accthemes").innerHTML=PAL.map(p=>`<button type="button" data-p="${p.id}" class="${p.id===(document.documentElement.dataset.pal||"indigo")?"on":""}"><span class="dots"><i style="background:${p.p}"></i><i style="background:${p.pd}"></i></span><span>${p.name.replace(" (الافتراضي)","")}</span></button>`).join("");
+  $("#accfonts").innerHTML=UIFONTS.map(([f,d])=>`<button type="button" class="fontopt${(LS("mf_uifont:"+U)||"Cairo")===f?" on":""}" data-f="${f}"><span><strong style="font-family:'${f}',Cairo,sans-serif">${f}</strong><small>${d}</small></span><span class="ck">✓</span></button>`).join("");
+  $$("#accdir button").forEach(b=>b.classList.toggle("on",b.dataset.d===(LS("mf_textdir:"+U)||"auto")));
+  $("#accinfo").innerHTML="الاسم: <b>"+(PROFILE.name||U).replace(/</g,"&lt;")+"</b>"+(PROFILE.email?" · ✉ "+PROFILE.email.replace(/</g,"&lt;"):"")+" · "+(S.role==="owner"?"حساب المالك":"حساب عضو")+" · "+(subOK()?"✅ اشتراك مفعّل":"اشتراك غير مفعّل")+(S.role==="owner"?"":" ("+ix.length+"/"+MAXM+" مشروعات)");
+  $("#accdetail").innerHTML="المشروعات: <b>"+ix.length+"</b>"+(S.role==="owner"?" (مفتوحة بدون حد)":" / "+MAXM)+" · الثيم الحالي: <b>"+pal().name.replace(" (الافتراضي)","")+"</b> · خط الواجهة: <b>"+(LS("mf_uifont:"+U)||"Cairo")+"</b>";
+}
 function applyPal(id){
   const p=PAL.find(x=>x.id===id)||PAL[0];document.documentElement.dataset.pal=p.id;
   const dark=isD(),au=dark?p.pgl:p.pg,st=document.documentElement.style;setOrn(au);
@@ -1105,8 +1196,9 @@ $("#sh6").onclick=e=>{if(e.target.id==="sh6")$("#sh6").classList.remove("on")};
 $("#sh7").onclick=e=>{if(e.target.id==="sh7")$("#sh7").classList.remove("on")};
 $("#setaccbtn").onclick=()=>{$("#sh4").classList.remove("on");openAccount()};
 $("#settotheme").onclick=()=>{$("#sh7").classList.remove("on");openSettings()};
-function setMode(m){document.documentElement.dataset.theme=m;LS("mf_theme",m);nmU();applyPal(pal().id)}
-{const th=LS("mf_theme");document.documentElement.dataset.theme=th||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+function setMode(m){LS("mf_theme",m);document.documentElement.dataset.theme=m==="system"?(sysDark()?"dark":"light"):m;nmU();applyPal(pal().id);try{renderAccountExtras()}catch{}}
+{const th=LS("mf_theme");document.documentElement.dataset.theme=(th==="system"||!th)?(sysDark()?"dark":"light"):th;
+ try{matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{if(LS("mf_theme")==="system")setMode("system")})}catch{}
  $("#setpal").innerHTML=PAL.map(p=>`<button type="button" data-p="${p.id}"><span class="sw"><i style="background:${p.p}"></i><i style="background:${p.pd}"></i><i style="background:${p.pl}"></i><i style="background:${p.pb}"></i></span><b>${p.name}</b><small>${p.p} · ${p.pd} · ${p.pl} · ${p.pb}</small></button>`).join("");
  $("#setpal").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b)return;applyPal(b.dataset.p);toast("تم تطبيق ثيم: "+PAL.find(x=>x.id===b.dataset.p).name)};
  applyPal(LS("mf_pal")||"indigo");nmU();
@@ -1125,6 +1217,23 @@ function setMode(m){document.documentElement.dataset.theme=m;LS("mf_theme",m);nm
  $("#setasr").value=LS("mf_asr")||"Xenova/whisper-base";
  $("#setasr").onchange=e=>{LS("mf_asr",e.target.value);ASRM=null;toast("هيتستخدم النموذج الجديد عند التعرف القادم")};
  $("#setclrq").onclick=()=>{QI=null;TRANS.clear();kdel("quran-simple").catch(()=>{});toast("تم مسح نص المصحف المحفوظ")};
+ // بطاقة الحساب والمظهر والخطوط
+ $("#accthemes").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b)return;applyPal(b.dataset.p);renderAccountExtras();toast("تم اختيار ثيم: "+PAL.find(x=>x.id===b.dataset.p).name)};
+ $("#accfonts").onclick=e=>{const b=e.target.closest(".fontopt");if(!b)return;applyUIFont(b.dataset.f);toast("تم اختيار خط الواجهة: "+b.dataset.f)};
+ $("#accmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;setMode(b.dataset.m)};
+ $("#accdir").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;LS("mf_textdir:"+U,b.dataset.d);renderAccountExtras();toast("اتضبط اتجاه النصوص الجديدة في المونتاج")};
+ $("#accapply").onclick=()=>toast("✔ تم تطبيق إعدادات المظهر والخط على حسابك");
+ $("#accshowall").onclick=()=>{$("#sh7").classList.remove("on");openSettings()};
+ const pickProf=t=>{PROFTARGET=t;$("#profimg").click()};
+ $("#profedit").onclick=()=>{const n=prompt("الاسم الظاهر في الحساب",PROFILE.name||U);if(n!==null)PROFILE.name=n.trim().slice(0,40);const e=prompt("البريد الإلكتروني (اختياري)",PROFILE.email||"");if(e!==null)PROFILE.email=e.trim().slice(0,80);kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast("تم تحديث بيانات الحساب")};
+ $("#covrow").onclick=e=>{const b=e.target.closest("button[data-cov]");if(!b)return;if(b.dataset.cov==="upload")return pickProf("cov");
+  PROFILE.cov=b.dataset.cov||null;kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast("تم تغيير خلفية بطاقة الحساب")};
+ $("#profcovset").onclick=()=>pickProf("cov");$("#profavset").onclick=()=>pickProf("av");
+ $("#profimg").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;rd(f).then(d=>{PROFILE[PROFTARGET]=d;kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast(PROFTARGET==="cov"?"تم تغيير غلاف الحساب":"تم تغيير الصورة الشخصية")})};
+ $("#profcovrm").onclick=()=>{PROFILE.cov=null;kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast("اتزال الغلاف")};
+ $("#profavrm").onclick=()=>{PROFILE.av=null;kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast("اتزالت الصورة الشخصية")};
+ $("#profcovrst").onclick=()=>{PROFILE={cov:null,av:null};kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast("رجع الغلاف الافتراضي")};
+ applyUIFont(LS("mf_uifont:"+U)||"Cairo",false);
 }
 // ---- مكتبتي + الشريط السفلي المرتبط بالحساب
 let LIB_AYAHS=[];
