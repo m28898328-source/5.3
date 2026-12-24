@@ -321,6 +321,15 @@ select{display:none!important}
 .dhd-a button{padding:3px 7px;font-size:11px}
 .dock .g{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
 .dock .tools button{padding:5px 3px;font-size:11px}
+/* أزرار الشاشات الداكنة: نص واضح كامل على خلفية متباينة بدل ما يبقى بنفس اللون */
+#tswrap button,#mfbuild button{font-size:14px;padding:9px 14px;line-height:1.55;white-space:normal;border-radius:12px;font-weight:700}
+#tswrap button:not(.pri),#mfbuild button:not(.pri){background:#fff;color:#1d1538;border:1px solid #cfc4e8}
+#tswrap button.pri,#mfbuild button.pri{background:linear-gradient(135deg,var(--p),var(--pd));border:1px solid transparent;color:#fff}
+#tswrap button.big{font-size:18px;padding:24px 18px}
+#tswrap button.danger,#tspanel button.danger{background:#fee2e2!important;color:#991b1b!important;border-color:#fecaca!important}
+#tswrap input,#tspanel{background:#fff!important;color:#1d1538!important;border:1px solid #cfc4e8}
+#tspanel button:not(.danger){background:#f3effb;color:#2b1b52;border:1px solid #d8ccee;padding:4px 8px;font-size:12px}
+#tswrap #tsx,#tswrap #tsn{color:#e8e1f5}
 
 .qres,.qreader{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
 .qhit,.qay{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
@@ -762,7 +771,7 @@ function quranCopySheet(onDone,focus){
       else if(p>=pages.length){if(s>=114)return toast("دي آخر صفحة في المصحف");s++;p=0}}
     await draw(s,p)};
   $("#qcprev").onclick=()=>step(-1);$("#qcnext").onclick=()=>step(1);
-  $("#qcok").onclick=async()=>{let keys=[...QSEL].sort((x,y)=>{const[a,b]=x.split(":").map(Number),[c,d]=y.split(":").map(Number);return a-c||b-d});
+  $("#qcok").onclick=async()=>{let keys=[...QSEL]; // بترتيب ما اختار/نسخ المستخدم بالظبط، من غير إعادة ترتيب
     if(!keys.length&&QCFG.ay){keys=(qPagesOf(QCFG.ay)[QCFG.p]||[]).map(a=>QCFG.s+":"+a)}
     let chosen=[];
     for(const k of keys){const[s,a]=k.split(":").map(Number);const ay=await getSurah(s);if(ay&&ay[a-1])chosen.push({s,a,t:ay[a-1]})}
@@ -951,7 +960,7 @@ function tapSync(c){
   const mkPlan=j=>grp(N-j,gz).map(([x,y])=>[x+j,y+j]);
   let taps=[],clears=[],plan=mkPlan(0),idx=0,mx=0,H=[],paused=false;
   const st=Math.max(0,(au.off||0)+(c.s-au.s)),a=new Audio(au.src);try{a.currentTime=st}catch{}
-  const ov=E(`<div style="position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;padding:16px;text-align:center;overflow:auto"><div id="tsw" dir="rtl" style="font-size:28px;font-weight:700;line-height:1.8;min-height:1.8em;font-family:'${c.font}',serif"></div><div id="tsx" dir="rtl" style="font-size:15px;color:#aaa;min-height:1.3em;font-family:'${c.font}',serif"></div><div style="font-size:12px;color:#aaa" id="tsn"></div><button class="pri big" id="tsgo">▶ ابدأ</button><div id="tsrun" style="display:none;flex-direction:column;align-items:center;gap:8px;width:100%"><button class="big" id="tstap" style="width:100%;max-width:320px;padding:30px;font-size:18px">اضغط هنا مع كل ظهور</button><button class="sm" id="tspa" style="padding:8px 18px;font-size:14px">⏸ إيقاف التلاوة</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button class="sm" id="tsb1">↩ رجّع آخر ضغطة</button><button class="sm" id="tsrep1">↩ كرّر كلمة واحدة</button><button class="sm" id="tsb0">⏮ كرّر الآية من الأول</button><button class="sm" id="tsclr">◌ امسح النص دلوقتي</button></div><div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap"><input type="number" id="tsn2" value="2" min="1" style="width:60px;text-align:center"><button class="sm" id="tsb2">↩ كرّر آخر N كلمة</button></div><div style="display:flex;gap:6px;justify-content:center"><button class="sm" id="tsedit">✎ تعديل التوقيتات والمسح</button><button class="sm" id="tscancel">إلغاء</button></div><div id="tspanel" hidden style="width:100%;max-width:360px;max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--pn);border-radius:10px;font-size:12px;color:var(--tx)"></div><div style="font-size:11px;color:#aaa;max-width:340px">لما القارئ يعيد آية أو كلمة: اضغط «كرّر» وقتها، فالنص المكتوب بيختفي وبعدين بيتكتب من جديد لما تضغط على الكلمات المعادة. تقدر تعدّل أو تمسح أي ضغطة أو لحظة مسح من «تعديل التوقيتات».</div></div>`);
+  const ov=E(`<div id="tswrap" style="position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;padding:16px;text-align:center;overflow:auto"><div id="tsw" dir="rtl" style="font-size:28px;font-weight:700;line-height:1.8;min-height:1.8em;font-family:'${c.font}',serif"></div><div id="tsx" dir="rtl" style="font-size:15px;color:#aaa;min-height:1.3em;font-family:'${c.font}',serif"></div><div style="font-size:12px;color:#aaa" id="tsn"></div><button class="pri big" id="tsgo">▶ ابدأ</button><div id="tsrun" style="display:none;flex-direction:column;align-items:center;gap:8px;width:100%"><button class="big" id="tstap" style="width:100%;max-width:320px;padding:30px;font-size:18px">اضغط هنا مع كل ظهور</button><button class="sm" id="tspa" style="padding:8px 18px;font-size:14px">⏸ إيقاف التلاوة</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button class="sm" id="tsb1">↩ رجّع آخر ضغطة</button><button class="sm" id="tsrep1">↩ كرّر كلمة واحدة</button><button class="sm" id="tsb0">⏮ كرّر الآية من الأول</button><button class="sm" id="tsclr">◌ امسح النص دلوقتي</button></div><div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap"><input type="number" id="tsn2" value="2" min="1" style="width:60px;text-align:center"><button class="sm" id="tsb2">↩ كرّر آخر N كلمة</button></div><div style="display:flex;gap:6px;justify-content:center"><button class="sm" id="tsedit">✎ تعديل التوقيتات والمسح</button><button class="sm" id="tscancel">إلغاء</button></div><div id="tspanel" hidden style="width:100%;max-width:360px;max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--pn);border-radius:10px;font-size:12px;color:var(--tx)"></div><div style="font-size:11px;color:#aaa;max-width:340px">لما القارئ يعيد آية أو كلمة: اضغط «كرّر» وقتها، فالنص المكتوب بيختفي وبعدين بيتكتب من جديد لما تضغط على الكلمات المعادة. تقدر تعدّل أو تمسح أي ضغطة أو لحظة مسح من «تعديل التوقيتات».</div></div>`);
   document.body.appendChild(ov);const q=i=>ov.querySelector(i);
   const now=()=>Math.max(0,+((a.currentTime||0)-st).toFixed(2));
   const upd=()=>{const g=plan[0],g2=plan[1];
