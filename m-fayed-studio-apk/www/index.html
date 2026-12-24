@@ -169,12 +169,18 @@ details.det>.secg{padding:0 8px 8px;display:grid;grid-template-columns:repeat(au
 .tools button{border-radius:12px;background:var(--pn2);border:1px solid var(--ln);box-shadow:0 3px 10px rgba(0,0,0,.06);padding:10px 6px}
 .tools button:hover{border-color:var(--au);background:var(--pn)}
 .dkhint{margin:0 0 8px;font-size:11px;color:var(--mu);text-align:center}
-.hsum{display:flex;flex-wrap:wrap;gap:6px}
-.hsum button{font-size:11px;padding:4px 11px;border-radius:99px;background:var(--pn2)}
+.hsum{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+.hsum button{font-size:11px;padding:5px 12px;border-radius:99px;background:var(--pn2);border:1px solid var(--ln);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600}
 /* لمسة بريميوم: صور مصغّرة للمشروعات، معالج إنشاء المشروع والأيقونات */
-.pc{padding:8px}.pcth{width:76px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--ln);flex:none;background:var(--pn2);display:block}
-.pc .pcmeta{flex:1;min-width:0}.pc .pcmeta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pc .pcmeta small{display:block;color:var(--mu);font-size:11px}
+.pc{padding:8px;align-items:center;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.pcth{width:78px;height:54px;border-radius:10px;border:1px solid var(--ln);flex:none;position:relative;overflow:hidden;
+ background:linear-gradient(135deg,var(--pd),var(--p));display:grid;place-items:center;color:#fff;opacity:.9}
+.pcth svg{width:22px;height:22px;opacity:.85}
+.pcth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
+.pcth img.ready{opacity:1}
+.pc .pcmeta{flex:1;min-width:0;text-align:start}.pc .pcmeta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.pc .pcmeta small{display:block;color:var(--mu);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .pca{display:flex;gap:5px;flex:none;align-items:center}
 .wzlead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
 .wzgrp{border:1px solid var(--ln);border-radius:16px;padding:11px;background:var(--pn2);display:flex;flex-direction:column;gap:8px}
 .wzgrp>b{display:flex;align-items:center;gap:7px;color:var(--tx);font-size:13px}
@@ -231,7 +237,8 @@ button.pri:hover,.seg button.on:hover{filter:brightness(1.07)}
 .seg3 button.on{background:linear-gradient(135deg,var(--p),var(--pd));border-color:transparent;color:#fff}
 /* الشريط السفلي العائم (مرتبط بحساب المستخدم) */
 #hm.scrn{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
-.bnav{position:fixed;z-index:25;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+#hm.scrn{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;z-index:31;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
  width:min(calc(100vw - 24px),520px);display:grid;grid-template-columns:1fr 1fr 70px 1fr 1fr;align-items:center;gap:2px;
  padding:7px 10px;background:var(--pn);border:1px solid var(--ln);border-radius:30px;box-shadow:0 10px 34px rgba(0,0,0,.16)}
 .bni{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;color:var(--mu);
@@ -258,7 +265,7 @@ button.pri:hover,.seg button.on:hover{filter:brightness(1.07)}
 <div id="fo" style="display:flex;flex-direction:column;gap:8px"><input type="text" id="ou" placeholder="الاسم" autocomplete="username" autocapitalize="none"><input type="password" id="op" placeholder="الرقم السري" autocomplete="current-password"><button class="pri big" id="ob">دخول</button><div class="afoot"><button id="fpl">نسيت الباسورد؟</button><button id="fnew">إنشاء حساب جديد</button></div></div>
 <div id="fr" style="display:none;flex-direction:column;gap:8px"><p id="frq" style="margin:0;font-size:13px"></p><input type="text" id="ra" placeholder="الإجابة"><input type="password" id="rp1" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="rp2" placeholder="تأكيد الباسورد الجديد"><div class="seg"><button class="pri big" id="rb">تغيير الباسورد</button><button class="big" id="rc">إلغاء</button></div></div>
 <div id="fm" style="display:none;flex-direction:column;gap:8px"><input type="text" id="mu" placeholder="الاسم (3 – 24 حرف)" autocomplete="username" autocapitalize="none"><input type="password" id="mp" placeholder="الرقم السري (6 أحرف على الأقل)" autocomplete="new-password"><select id="msq"></select><input type="text" id="msa" placeholder="إجابة سؤال الأمان"><button class="pri big" id="mr">إنشاء الحساب</button><div class="afoot"><button id="fpm">نسيت الباسورد؟</button><button id="mback">رجوع للدخول</button></div></div><div id="fr2" style="display:none;flex-direction:column;gap:8px"><input type="text" id="r2u" placeholder="اسم العضو"><button id="r2n">عرض سؤال الأمان</button><div id="r2f" style="display:none;flex-direction:column;gap:8px"><p id="r2q" style="margin:0;font-size:13px"></p><input type="text" id="r2a" placeholder="الإجابة"><input type="password" id="r2p1" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="r2p2" placeholder="تأكيد الباسورد"><button class="pri big" id="r2b">تغيير الباسورد</button></div><button class="big" id="r2c">رجوع</button></div><p class="err" id="am"></p></div></div></div>
-<div class="scrn" id="hm" hidden><div class="wrap"><div class="hh"><div><h2>أهلاً <span id="hu"></span></h2><small id="hs" style="color:var(--mu)"></small></div><div class="hhb"><button class="sm" id="lo">خروج</button></div></div><button class="pri big" id="np"><i data-ic="plus"></i>إنشاء مشروع</button><div id="hsum" class="hsum"></div><h3>مشروعاتي</h3><div id="pls" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
+<div class="scrn" id="hm" hidden><div class="wrap"><div class="hh"><div><h2>أهلاً <span id="hu"></span></h2><small id="hs" style="color:var(--mu)"></small></div><div class="hhb"><button class="sm" id="lo">خروج</button></div></div><button class="pri big" id="np"><i data-ic="plus"></i>إنشاء مشروع</button><div id="hsum" class="hsum"></div><h3 style="display:flex;align-items:center;gap:7px"><i data-ic="folder" data-s="18"></i>مشروعاتي <small id="phc" style="color:var(--mu);font-size:12px"></small></h3><div id="pls" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
 <div class="app" id="ed" hidden>
 <div class="top"><div class="topr"><button id="bk" class="sm">‹ مشروعاتي</button><h1><svg width="20" height="20" viewBox="0 0 40 40"><g fill="none" stroke="var(--au)" stroke-width="2.5"><rect x="8" y="8" width="24" height="24"/><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)"/></g></svg><input id="pnm" maxlength="40" aria-label="اسم المشروع"></h1><button id="exp" class="pri sm"><i data-ic="export" data-s="15"></i>تصدير</button></div><div class="topr topr2"><button id="rbt" class="sm"></button><button id="rerun" class="sm" hidden>↻ إعادة التعديل التلقائي</button><span class="sp"></span></div></div>
 <div class="cv"><div class="scr" id="scr"><div id="bg"></div><img id="im" alt="" hidden><video id="vd" playsinline hidden></video><div class="tl" id="tl"></div><div class="wm" id="wm"></div><i id="gv"></i><i id="gh"></i><button id="fsb" class="sm" aria-label="ملء الشاشة">⛶</button><button id="dz" hidden aria-label="حذف النص">🗑</button><button id="rz" hidden aria-label="تغيير حجم النص">⤡</button><div id="szb" hidden><button data-sz="-1">−</button><span id="szv"></span><button data-sz="1">+</button></div></div></div>
@@ -277,7 +284,7 @@ button.pri:hover,.seg button.on:hover{filter:brightness(1.07)}
 <div class="shhd"><h3>⚙️ الإعدادات</h3><button class="sm" id="setx" aria-label="إغلاق">✕</button></div>
 <div class="sec"><b>🎨 ثيمات الألوان السبع</b><div id="setpal" class="pal" style="grid-column:1/-1"></div><p style="grid-column:1/-1;margin:0">تغيير الألوان فقط مع الحفاظ على هوية وتصميم التطبيق وتوزيع العناصر.</p></div>
 <div class="sec"><b>🌗 المظهر</b><div class="seg" style="grid-column:1/-1"><button type="button" id="setlight">☀️ فاتح</button><button type="button" id="setdark">🌙 داكن</button></div></div>
-<div class="sec"><b>🤖 التعرف على الصوت والمزامنة</b><label>دقة النموذج<select id="setasr"><option value="Xenova/whisper-base">سريعة (مناسبة للموبايل)</option><option value="Xenova/whisper-small">أدق للآيات (تحميل أكبر)</option></select></label><button type="button" class="sm" id="setclrq" style="grid-column:1/-1">مسح نص المصحف المحفوظ</button><p style="grid-column:1/-1;margin:0">نموذج التعرف يحتاج إنترنت أول مرة، وبعدها يتحفظ على الجهاز. مزامنة الآيات بتستخدم كلام القارئ لتوقيت كل كلمة بدقة.</p></div>
+<div class="sec"><b>🤖 التعرف على الصوت والمزامنة</b><label>دقة النموذج<select id="setasr"><option value="Xenova/whisper-tiny">سريعة وخفيفة (مناسبة للموبايل)</option><option value="Xenova/whisper-base">متوازنة (أدق وأثقل)</option><option value="Xenova/whisper-small">أدق للآيات (تحميل كبير)</option></select></label><button type="button" class="sm" id="setclrq" style="grid-column:1/-1">مسح نص المصحف المحفوظ</button><p style="grid-column:1/-1;margin:0">نموذج التعرف يحتاج إنترنت أول مرة، وبعدها يتحفظ على الجهاز. مزامنة الآيات بتستخدم كلام القارئ لتوقيت كل كلمة بدقة.</p></div>
 <div class="sec"><b>📖 نص المصحف للعمل بدون إنترنت</b><label class="w">استيراد سور بصيغة JSON<input type="file" id="setqimp" accept="application/json"></label></div>
 <button type="button" class="pri" id="setaccbtn" style="width:100%"><i data-ic="user"></i>إدارة الحساب والاشتراك</button>
 <p style="text-align:center;color:var(--mu);font-size:11px;margin:4px 0 0">M-Fayed Studio 5.3</p>
@@ -505,9 +512,11 @@ async function envOf(au){const key=au.src.length+au.src.slice(-48);if(ENV.has(ke
   for(let i=0;i<n;i++){let s=0,k=0;for(let j=Math.max(0,i-2);j<=Math.min(n-1,i+2);j++){s+=r[j];k++}sm[i]=s/k}
   ENV.set(key,sm);return sm}
 function mkC(sm,a,z,mode){const C=[];
+  // سكوت القارئ لوحده مش دليل على نهاية الآية: بنقبل بس وقفة طويلة (أكتر من 0.36 ث) وبوزن خفيف،
+  // والاعتماد الأساسي بيبقى على عدد كلمات الآية ومطابقة كلام القارئ.
   const sil=()=>{let mx=0;for(let i=a;i<=z;i++)if(sm[i]>mx)mx=sm[i];const nf=pc(sm,a,z,.08),th=nf+(mx-nf)*.05;let i=a;
-    while(i<=z){if(sm[i]<th){let j=i;while(j<=z&&sm[j]<th)j++;const len=j-i;if(len>=5)C.push([Math.round((i+j)/2),Math.max(0,1-len/40),len]);i=j}else i++}};
-  const val=()=>{for(let i=a+2;i<z-1;i++){const v=sm[i];if(v<=sm[i-1]&&v<=sm[i+1]&&v<=sm[i-2]&&v<=sm[i+2]){let m=0;for(let k=Math.max(a,i-15);k<=Math.min(z,i+15);k++)if(sm[k]>m)m=sm[k];if(m>0&&v<.75*m)C.push([i,v/m,0])}}};
+    while(i<=z){if(sm[i]<th){let j=i;while(j<=z&&sm[j]<th)j++;const len=j-i;if(len>=18)C.push([Math.round((i+j)/2),Math.min(.4,(len-18)/60),len]);i=j}else i++}};
+  const val=()=>{for(let i=a+2;i<z-1;i++){const v=sm[i];if(v<=sm[i-1]&&v<=sm[i+1]&&v<=sm[i-2]&&v<=sm[i+2]){let m=0;for(let k=Math.max(a,i-15);k<=Math.min(z,i+15);k++)if(sm[k]>m)m=sm[k];if(m>0&&v<.75*m)C.push([i,(v/m)*.35,0])}}};
   if(mode==="sil")sil();else if(mode==="val")val();else{sil();val()}
   return C}
 function dpSeg(a,z,wt,C,syn,opt){opt=opt||{};const N=wt.length;if(N<=1)return[a,z+1];
@@ -535,7 +544,7 @@ async function alignUnits(au,units,w0,w1){
   const tot=units.reduce((x,u)=>x+u.length,0);if(!mx||i1-i0<tot*3)throw 0;
   const nf0=pc(sm,i0,i1,.08),th=nf0+(mx-nf0)*.06;let a=i0,z=i1;while(a<z&&sm[a]<th)a++;while(z>a&&sm[z]<th)z--;
   const wt=units.map(u=>wts(u)),uw=wt.map(x=>x.reduce((p,q)=>p+q,0));let ub=[a,z+1];
-  if(units.length>1)ub=dpSeg(a,z,uw,mkC(sm,a,z,"both"),1.2,{tk:.5,it:3,cw:1.5});
+  if(units.length>1)ub=dpSeg(a,z,uw,mkC(sm,a,z,"both"),.35,{tk:.45,it:3,cw:5});
   const T=f=>+(au.s+(f*.02-of)).toFixed(2),out=[];
   for(let j=0;j<units.length;j++){let ja=ub[j],jz=ub[j+1]-1;while(ja<jz&&sm[ja]<th)ja++;while(jz>ja&&sm[jz]<th)jz--;
     const wb=dpSeg(ja,jz,wt[j],mkC(sm,ja,jz,"val"),.9);
@@ -719,7 +728,7 @@ async function projThumb(p){const key=p.id+":"+p.opened+":"+p.name;if(THUMBS.has
       const cv=document.createElement("canvas");cv.width=160;cv.height=90;drawFrame(cv.getContext("2d"),160,90,Math.min(.6,Math.max(0,cl[0].s||0)+.4));
       const url=cv.toDataURL("image/jpeg",.62);THUMBS.set(key,url);return url}
     finally{S.c=old}}catch{return null}}
-async function paintThumbs(){for(const im of $$("img[data-thumb]")){const p=(LS("mf_idx:"+U)||[]).find(x=>x.id===im.dataset.thumb)||(P&&P.id===im.dataset.thumb?P:null);if(!p)continue;const u=await projThumb(p);if(u)im.src=u}}
+async function paintThumbs(){for(const im of $$("img[data-thumb]")){const p=(LS("mf_idx:"+U)||[]).find(x=>x.id===im.dataset.thumb)||(P&&P.id===im.dataset.thumb?P:null);if(!p)continue;const u=await projThumb(p);if(u){im.src=u;im.classList.add("ready")}}}
 const stylesAll=()=>LS("mf_pstyles")||[];
 const styleNow=()=>{const t=S.c.find(c=>c.k==='t')||{};return{wm:{...S.wm},bg:GR[0],font:t.font||"Amiri",size:t.size||20,color:t.color||"#ffffff",anim:t.anim||"fade",pos:t.pos||"c",bold:!!t.bold}};
 function applyStyle(st,all=true){if(!st)return;if(st.wm){S.wm={...S.wm,...st.wm};if(S.role==="owner")LS("mf_wm",S.wm)}if(st.bg)GR[0]=st.bg;
@@ -807,7 +816,7 @@ const kget=k=>kv("readonly",s=>s.get(k)),kset=(k,v)=>kv("readwrite",s=>s.put(v,k
 const LS=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||"null"):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const OWNH_DEFAULT="091ec20d68d8f0019fa1430d61f5851b06a93c1d23d0962b259780250c00fbac";const SECQ="اسم أول مشروع عملته إيه؟";const SECH="ec5c58a922b7c8545261024192c55c17a11ce9c2b5825563f47df3f2c2fd2214";function ownh(){return LS("mf_ownh")||OWNH_DEFAULT}let U=null,P=null,sv,NR=1;
 const show=n=>{["au","hm","ed"].forEach(x=>$("#"+x).hidden=x!==n);$("#bnav").hidden=n!=="hm";const ts=$("#toast");if(ts)ts.style.bottom=n==="hm"?"calc(100px + env(safe-area-inset-bottom))":"90px"};
-const fd=t=>new Date(t).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"});
+const fd=t=>new Date(t).toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"});
 function touch(){clearTimeout(sv);sv=setTimeout(saveNow,700);clearTimeout(touch.h);touch.h=setTimeout(()=>{if(P)hpush()},450)}
 async function saveNow(){if(!P)return;try{await kset("p:"+U+":"+P.id,{c:S.c,vd:S.vdur,aw:P.aw});const ix=LS("mf_idx:"+U)||[],m=ix.find(x=>x.id===P.id);if(m){m.name=P.name;m.ri=P.ri;m.opened=P.opened;m.d=Math.round(dur()*10)/10;LS("mf_idx:"+U,ix)}}catch{toast("تعذّر الحفظ")}}
 // ---- الخطوط من الجهاز
@@ -843,11 +852,12 @@ function home(){const ix=(LS("mf_idx:"+U)||[]).sort((a,b)=>b.opened-a.opened);$(
  $("#setcp").hidden=S.role==="owner";
  $("#accdetail").innerHTML="المشروعات: <b>"+ix.length+"</b>"+(S.role==="owner"?" (مفتوحة بدون حد)":" / "+MAXM)+" · الثيم الحالي: <b>"+pal().name.replace(" (الافتراضي)","")+"</b> · "+(S.role==="owner"?"صلاحيات المالك الكاملة":"حساب عضو مسجّل على الجهاز");
  renderAccountExtras();
-  $("#hsum").innerHTML=`<button type="button" data-hs="theme">🎨 ${pal().name.replace(" (الافتراضي)","")}</button><button type="button" data-hs="acc">👤 ${S.role==="owner"?"حساب المالك":"حساب عضو"}</button><button type="button" data-hs="sub">${subOK()?"✅ اشتراك مفعّل":"🔒 اشتراك غير مفعّل"}</button>`;
+  $("#hsum").innerHTML=`<button type="button" data-hs="theme">${ic("palette",13)} ${pal().name.replace(" (الافتراضي)","")}</button><button type="button" data-hs="acc">${ic("user",13)} ${S.role==="owner"?"حساب المالك":"حساب عضو"}</button><button type="button" data-hs="sub">${ic(subOK()?"check":"lock",13)} ${subOK()?"اشتراك مفعّل":"اشتراك غير مفعّل"}</button>`;
  $("#hsum").onclick=e=>{const b=e.target.closest("[data-hs]");if(!b)return;if(b.dataset.hs==="theme")openSettings();else openAccount()};
  if(!$("#sh6").hidden&&typeof renderProjects==="function")renderProjects();
  paintThumbs();
-  $("#pls").innerHTML=ix.length?ix.map(p=>`<div class="pc"><img class="pcth" data-thumb="${p.id}" alt=""><div class="pcmeta"><b>${p.name.replace(/</g,"&lt;")}</b><small>${RAT[p.ri][0]} · ${RAT[p.ri][1].replace("/",":")}</small><small>آخر دخول: ${fd(p.opened)}</small></div><button class="pri sm" data-o="${p.id}">${ic("open",15)} فتح</button><button class="sm" data-x="${p.id}" style="color:var(--rd)">${ic("trash",15)}</button></div>`).join(""):`<p style="color:var(--mu)">لسه مفيش مشروعات. اضغط «إنشاء مشروع».</p>`}
+  $("#phc").textContent="("+ix.length+")";
+ $("#pls").innerHTML=ix.length?ix.map(p=>`<div class="pc"><div class="pcth">${ic("image",22)}<img data-thumb="${p.id}" alt=""></div><div class="pcmeta"><b>${p.name.replace(/</g,"&lt;")}</b><small>${RAT[p.ri][0]} · ${RAT[p.ri][1].replace("/",":")}</small><small>آخر دخول: ${fd(p.opened)}</small></div><div class="pca"><button class="pri sm" data-o="${p.id}">${ic("open",15)} فتح</button><button class="sm" data-x="${p.id}" style="color:var(--rd)">${ic("trash",15)}</button></div></div>`).join(""):`<p style="color:var(--mu)">لسه مفيش مشروعات. اضغط «إنشاء مشروع».</p>`}
 $("#pls").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.o)openP(b.dataset.o);if(b.dataset.x&&confirm("حذف المشروع؟")){LS("mf_idx:"+U,(LS("mf_idx:"+U)||[]).filter(x=>x.id!==b.dataset.x));kdel("p:"+U+":"+b.dataset.x).catch(()=>{});home()}};
 const MAXM=7,DUR_OPT=`<option value="0">حسب طول الصوت / المقاطع</option><option value="30">30 ثانية</option><option value="60">دقيقة</option><option value="120">دقيقتان</option><option value="180">3 دقائق</option><option value="300">5 دقائق</option>`;
 const subOK=()=>S.role==="owner"||!!S.sub;
@@ -989,20 +999,23 @@ async function qIndex(){
   const surahs=q.map((ay,si)=>ay.map((t,ai)=>{let w=QN(t).split(" ").filter(Boolean);
     if(ai===0&&si!==0&&si!==8&&w.slice(0,BS.length).length===BS.length&&w.slice(0,BS.length).every((x,i)=>WSIM(x,BS[i])>.7))w=w.slice(BS.length);
     return w}));
-  const flat=[],map=[],grams=new Map(),g3=new Map();
-  surahs.forEach((ayat,si)=>ayat.forEach((ws,ai)=>ws.forEach(w=>{flat.push(w);map.push([si+1,ai+1])})));
+  const flat=[],snum=[],grams=new Map(),g3=new Map();
+  surahs.forEach((ayat,si)=>ayat.forEach(ws=>ws.forEach(w=>{flat.push(w);snum.push(si+1)})));
   for(const n of [3,4]){const G=n===4?grams:g3;
-    for(let i=0;i+n<=flat.length;i++){const k=flat.slice(i,i+n).join(" ");let a=G.get(k);if(!a){a=[];G.set(k,a)}a.push(i)}}
-  return QI={surahs,flat,map,grams,g3};
+    for(let i=0;i+n<=flat.length;i++){
+      const k=flat.slice(i,i+n).join(" ");G.set(k,(G.get(k)||0n)|(1n<<BigInt(snum[i])));
+      if((i&8191)===0)await new Promise(r=>setTimeout(r,0));
+    }}
+  return QI={surahs,grams,g3};
 }
 function qMatch(tr,I,hint){
   const W=QN(tr).split(" ").filter(Boolean);if(W.length<4)return [];
   const sc=new Map();
   for(const [n,G,w0] of [[4,I.grams,1],[3,I.g3,.35]])
     for(let i=0;i+n<=W.length;i++){
-      const hit=G.get(W.slice(i,i+n).join(" "));if(!hit)continue;
-      const wt=w0/Math.sqrt(Math.min(hit.length,25));
-      for(const p of hit){const s=I.map[p][0];sc.set(s,(sc.get(s)||0)+wt)}
+      let mask=G.get(W.slice(i,i+n).join(" "));if(!mask)continue;
+      let c=0;
+      for(let s=1;s<=114&&mask;s++){if((mask>>BigInt(s))&1n){c++;sc.set(s,(sc.get(s)||0)+w0/Math.sqrt(Math.min(c,25)))}}
     }
   let arr=[...sc.entries()].map(([surah,score])=>({surah,score}));
   if(hint&&I.surahs[hint-1])arr=arr.filter(x=>x.surah===hint);
@@ -1026,15 +1039,15 @@ function wordAlign(W,S){
 }
 async function asrLoad(){
   if(ASRM)return ASRM;
-  const model=LS("mf_asr")||"Xenova/whisper-base";
-  toast("بحمّل نموذج التعرف على الصوت (أول مرة بس — محتاج إنترنت)…");
+  const model=LS("mf_asr")||"Xenova/whisper-tiny";
+  const b=$("#wzast");if(b)b.textContent="جاري تجهيز نموذج التعرف على الصوت (أول مرة بس)…";
   let mod=null;
   for(const u of ["https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2","https://unpkg.com/@xenova/transformers@2.17.2"]){
     try{mod=await import(u);break}catch{}
   }
   if(!mod)throw new Error("تعذّر تحميل نموذج التعرف — تأكد من الإنترنت");
   mod.env.allowLocalModels=false;mod.env.useBrowserCache=true;
-  ASRM=await mod.pipeline("automatic-speech-recognition",model,{quantized:true,progress_callback:p=>{if(p.status==="progress")toast("تحميل النموذج "+Math.round(p.progress||0)+"%")}});
+  ASRM=await mod.pipeline("automatic-speech-recognition",model,{quantized:true,progress_callback:p=>{if(p.status==="progress"){const b=$("#wzast");if(b)b.textContent="تحميل نموذج الصوت "+Math.round(p.progress||0)+"%"}}});
   return ASRM;
 }
 async function pcm16(src,a,b){
@@ -1046,12 +1059,13 @@ async function pcm16(src,a,b){
 async function transcribe(src,a,b){
   const key=src.length+":"+src.slice(-40)+":"+Math.round(a)+":"+Math.round(b);
   if(TRANS.has(key))return TRANS.get(key);
-  const M=await asrLoad(),step=28,parts=Math.max(1,Math.ceil((b-a)/step));
+  const M=await asrLoad(),step=30,parts=Math.max(1,Math.ceil((b-a)/step));
   let text="",words=[];
   for(let k=0;k<parts;k++){
     const s=a+k*step,e=Math.min(b,s+step);if(e-s<1)continue;
-    toast("بسمع التلاوة… ("+(k+1)+"/"+parts+")");
-    const o=await M(await pcm16(src,s,e),{language:"arabic",task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:5});
+    const b0=$("#wzast");if(b0)b0.textContent="بسمع التلاوة… ("+(k+1)+"/"+parts+")";
+    await new Promise(r=>setTimeout(r,0));
+    const o=await M(await pcm16(src,s,e),{language:"arabic",task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:3});
     const chunks=(o&&o.chunks&&o.chunks.length)?o.chunks:[{text:o&&o.text||"",timestamp:[0,e-s]}];
     for(const ch of chunks){
       const t=(ch.text||"").trim();if(!t)continue;
@@ -1076,7 +1090,7 @@ function alignTimes(T,R,D){
   }
   const pairs=[];let i=n,j=m;
   while(i>0||j>0){const t=bt[i][j];
-    if(t===1){if(wSim(T[i-1].w,R[j-1].w)>.42)pairs.push([i-1,j-1]);i--;j--}
+    if(t===1){if(wSim(T[i-1].w,R[j-1].w)>.38)pairs.push([i-1,j-1]);i--;j--}
     else if(t===2||j===0)i--;else j--;
   }
   pairs.reverse();if(pairs.length<Math.min(6,Math.ceil(n*.3)))return null;
@@ -1128,7 +1142,7 @@ function detectRange(W,I,ids,rank){
 }
 async function autoDetect(hint){
   const I=await qIndex(),D=AW.adur;
-  const tr=await transcribe(AW.aud,0,Math.min(D,60));
+  const tr=await transcribe(AW.aud,0,Math.min(D,45));
   if(!tr||!tr.text||tr.words.length<4)throw new Error("مش قادر أسمع التلاوة");
   let W=QN(tr.text).split(" ").filter(Boolean),pre=0;
   const pHas=(pat,arr)=>{const P=QN(pat).split(" ").filter(Boolean);return P.length&&arr.slice(0,P.length).filter((x,i)=>wSim(x,P[i])>.55).length>=Math.ceil(P.length*.6)?P.length:0};
@@ -1139,8 +1153,8 @@ async function autoDetect(hint){
   if(!r1)throw new Error("مش قادر أحدد الآيات من الصوت — اختار السورة بنفسك أو جرّب نموذج أدق من الإعدادات");
   if(!hint&&r1.conf<6)throw new Error("التطابق ضعيف — اختار السورة من القائمة عشان يبقى أدق");
   let b=r1.b;
-  if(D>90){try{
-    const tail=await transcribe(AW.aud,Math.max(0,D-30),D),WT=QN(tail.text||"").split(" ").filter(Boolean);
+  if(D>70){try{
+    const tail=await transcribe(AW.aud,Math.max(0,D-20),D),WT=QN(tail.text||"").split(" ").filter(Boolean);
     const r2=WT.length>=4?detectRange(WT,I,[r1.s]):null;
     if(r2&&r2.b>=r1.a)b=Math.max(b,r2.b);
   }catch{}}
@@ -1281,7 +1295,7 @@ function renderProjects(){
   const q=($("#prsearch").value||"").trim().toLowerCase();if(q)ix=ix.filter(p=>String(p.name||"").toLowerCase().includes(q));
   const so=$("#prsort").value;ix.sort(so==="name"?(a,b)=>String(a.name||"").localeCompare(String(b.name||""),"ar"):so==="old"?(a,b)=>a.created-b.created:(a,b)=>b.opened-a.opened);
   $("#prcount").textContent="إجمالي مشروعاتك: "+all.length+(S.role==="owner"?"":" / "+MAXM);
-  $("#prlist").innerHTML=ix.length?ix.map(p=>`<div class="pc"><img class="pcth" data-thumb="${p.id}" alt=""><div class="pcmeta"><b>${String(p.name||"مشروع").replace(/</g,"&lt;")}</b><small>${RAT[p.ri]?RAT[p.ri][0]+" · "+RAT[p.ri][1].replace("/",":"):""}</small><small>آخر دخول: ${fd(p.opened)}</small></div><button class="pri sm" data-o="${p.id}">${ic("open",15)} فتح</button><button class="sm" data-x="${p.id}" style="color:var(--rd)">${ic("trash",15)}</button></div>`).join(""):`<p style="color:var(--mu);margin:0">${q?"مفيش مشروع بالاسم ده":"لسه مفيش مشروعات"}</p>`;
+  $("#prlist").innerHTML=ix.length?ix.map(p=>`<div class="pc"><div class="pcth">${ic("image",22)}<img data-thumb="${p.id}" alt=""></div><div class="pcmeta"><b>${String(p.name||"مشروع").replace(/</g,"&lt;")}</b><small>${RAT[p.ri]?RAT[p.ri][0]+" · "+RAT[p.ri][1].replace("/",":"):""}</small><small>آخر دخول: ${fd(p.opened)}</small></div><div class="pca"><button class="pri sm" data-o="${p.id}">${ic("open",15)} فتح</button><button class="sm" data-x="${p.id}" style="color:var(--rd)">${ic("trash",15)}</button></div></div>`).join(""):`<p style="color:var(--mu);margin:0">${q?"مفيش مشروع بالاسم ده":"لسه مفيش مشروعات"}</p>`;
   paintThumbs();
 }
 $("#prlist").onclick=async e=>{const b=e.target.closest("button");if(!b)return;
@@ -1311,7 +1325,7 @@ function setMode(m){LS("mf_theme",m);document.documentElement.dataset.theme=m===
    if(n.length<6)return toast("الباسورد الجديد 6 أحرف على الأقل");
    if(n!==n2)return toast("الباسوردين مش متطابقين");
    us[u]=await sha("mf-u:"+u+":"+n);LS("mf_users",us);$("#cpold").value=$("#cpnew").value=$("#cpnew2").value="";$("#mcpw").style.display="none";toast("تم تغيير الباسورد بنجاح")};
- $("#setasr").value=LS("mf_asr")||"Xenova/whisper-base";
+ $("#setasr").value=LS("mf_asr")||"Xenova/whisper-tiny";
  $("#setasr").onchange=e=>{LS("mf_asr",e.target.value);ASRM=null;toast("هيتستخدم النموذج الجديد عند التعرف القادم")};
  $("#setclrq").onclick=()=>{QI=null;TRANS.clear();kdel("quran-simple").catch(()=>{});toast("تم مسح نص المصحف المحفوظ")};
  $("#setqimp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const j=JSON.parse(await f.text());LS("mf_quran",Object.assign(LS("mf_quran")||{},j));toast("تم استيراد النص القرآني")}catch{toast("ملف JSON غير صالح")}};
