@@ -1,6 +1,6 @@
 {
   "name": "m-fayed-studio",
-  "version": "5.3.19",
+  "version": "5.3.20",
   "private": true,
   "dependencies": {
     "@capacitor/android": "^6.1.0",

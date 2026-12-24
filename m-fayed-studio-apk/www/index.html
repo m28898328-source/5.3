@@ -337,6 +337,13 @@ select{display:none!important}
 .qhit-t b,.qay-t b{color:var(--em);font-size:12px;white-space:nowrap;flex:none}
 .qhit-t span,.qay-t span{flex:1;font-family:"Amiri Quran","Amiri",serif;font-size:16px}
 .qhit-a,.qay-a{display:flex;gap:5px;justify-content:flex-start;flex-wrap:wrap}
+/* حركة الهايلايت: انتقال ناعم بين الكلمات بدل القفز المفاجئ */
+#tl [data-id] span{transition:background-color .24s cubic-bezier(.22,.8,.25,1),color .24s cubic-bezier(.22,.8,.25,1),opacity .24s ease-out}
+#tl [data-id]{will-change:opacity,transform}
+/* نتائج البحث في صفحة «نسخ من المصحف»: نص الآية فقط، بدون رقم أو أيقونة أو أزرار */
+#qcres .qhit{cursor:pointer;align-items:center;padding:10px 14px}
+#qcres .qhit span{width:100%;font-size:19px;line-height:2;text-align:right}
+#qcres:empty{display:none}
 .qindex{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:5px;max-height:230px;overflow-y:auto}
 .qindex button{display:flex;align-items:center;gap:7px;padding:6px 8px;font-size:12px;text-align:start}
 .qindex button b{width:22px;height:22px;border-radius:50%;background:var(--pn2);color:var(--em);display:grid;place-items:center;font-size:10px;flex:none}
@@ -430,7 +437,7 @@ select{display:none!important}
  <div class="seg3" id="accdir"><button type="button" data-d="auto">النظام (تلقائي)</button><button type="button" data-d="rtl">العربية</button><button type="button" data-d="ltr">الإنجليزية</button></div>
  <button type="button" class="pri big" id="accapply" style="grid-column:1/-1;width:100%"><i data-ic="check"></i>تطبيق المظهر والخط</button>
 </div>
-<div class="sec"><b><i data-ic="wave" data-s="15"></i>التعرف على الصوت والمزامنة</b><label>دقة النموذج<select id="setasr"><option value="Xenova/whisper-tiny">سريعة وخفيفة (مناسبة للموبايل)</option><option value="Xenova/whisper-base">متوازنة (أدق وأثقل)</option><option value="Xenova/whisper-small">أدق للآيات (تحميل كبير)</option></select></label><button type="button" class="sm" id="setclrq" style="grid-column:1/-1">مسح نص المصحف المحفوظ</button><label class="w">استيراد سور بصيغة JSON للعمل بدون إنترنت<input type="file" id="setqimp" accept="application/json"></label><p style="grid-column:1/-1;margin:0;font-size:12px;color:var(--mu)">نموذج التعرف يحتاج إنترنت أول مرة وبعدها يتحفظ على الجهاز.</p></div>
+<div class="sec"><b><i data-ic="wave" data-s="15"></i>نص المصحف ومزامنة الكلمات</b><label>دقة نموذج مزامنة الكلمات (لا يُحمَّل إلا لو ضغطت «مزامنة الكلمات بالنت» بنفسك)<select id="setasr"><option value="Xenova/whisper-tiny">سريعة وخفيفة (مناسبة للموبايل)</option><option value="Xenova/whisper-base" selected>متوازنة (أدق — موصى بها)</option><option value="Xenova/whisper-small">أدق للآيات (تحميل كبير)</option></select></label><button type="button" class="sm" id="setclrq" style="grid-column:1/-1">مسح نص المصحف المحفوظ</button><label class="w">استيراد سور بصيغة JSON للعمل بدون إنترنت<input type="file" id="setqimp" accept="application/json"></label><p style="grid-column:1/-1;margin:0;font-size:12px;color:var(--mu)">إنشاء المشروع ما بيعملش أي تعرف على الصوت ولا تحميل نموذج. النموذج بيُستخدم فقط لما تختار مزامنة الكلمات بالنت بنفسك.</p></div>
 <div class="sec"><b>بيانات الحساب</b><p id="accinfo" style="grid-column:1/-1;margin:0"></p><p id="accdetail" style="grid-column:1/-1;margin:0;font-size:12px"></p></div>
 <div class="card" id="reqc" hidden><b>اشتراك التعديل التلقائي</b><button class="pri" id="reqw">اطلب الاشتراك على واتساب</button><input type="text" id="reqi" placeholder="كود التفعيل" dir="ltr"><button id="reqa">تفعيل</button></div><div class="card" id="subc" hidden><b>اشتراكات التعديل التلقائي</b><input type="password" id="subk" placeholder="مفتاحك السري (مرة واحدة على جهازك)" dir="ltr"><button id="subks">حفظ المفتاح</button><button id="subkv" type="button"><i data-ic="eye" data-s="14"></i>عرض المفتاح المحفوظ على الجهاز ده</button><input type="text" id="subn" placeholder="اسم العضو"><input type="text" id="subr" placeholder="الرمز اللي بعته العضو" dir="ltr"><button class="pri" id="subg">إنشاء كود التفعيل</button><p id="subo" dir="ltr" style="margin:0;font-size:12px;word-break:break-all;user-select:all"></p></div><div id="mcpw" style="grid-column:1/-1;display:none;flex-direction:column;gap:6px;border:1px solid var(--ln);border-radius:10px;padding:8px"><b>تغيير الباسورد</b><input type="password" id="cpold" placeholder="الباسورد الحالي"><input type="password" id="cpnew" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="cpnew2" placeholder="تأكيد الباسورد الجديد"><button class="sm pri" id="cpsave">حفظ الباسورد الجديد</button></div>
 <button type="button" class="sm" id="setcp"><i data-ic="lock" data-s="15"></i>تغيير الباسورد</button><button type="button" class="sm" id="setlo" style="color:var(--rd)"><i data-ic="logout" data-s="15"></i>خروج</button>
@@ -567,11 +574,19 @@ function frame(){
       if(e===vd){vd.volume=S.exp?0:Math.min(1,v.vol/100);const want=S.t-v.s+(v.off||0);if(S.play){if(vd.paused)vd.play().catch(()=>{});if(Math.abs(vd.currentTime-want)>.4)vd.currentTime=want}else{vd.pause();if(Math.abs(vd.currentTime-want)>.05)vd.currentTime=want}}}}
   if(!v||v.type!=='vid')vd.pause();
   const tcs=S.c.filter(c=>c.k==='t'&&S.t>=c.s&&S.t<c.s+c.d),ay=tcs.filter(c=>c.ayah);
-  $("#tl").innerHTML=(ay.length?[ay.reduce((a,b)=>b.s>a.s||(b.s===a.s&&b.id>a.id)?b:a)]:tcs).map(c=>{const V=(c.ayah&&c.words&&c.words.length)?ayahView(c,S.t-c.s):null,{op,tr}=textAnim(c,S.t,V?V.ts:0,V?V.td:0,V?V.te:undefined);let tx=c.ayah?"":c.text;
+  const renders=(ay.length?[ay.reduce((a,b)=>b.s>a.s||(b.s===a.s&&b.id>a.id)?b:a)]:tcs).map(c=>{const V=(c.ayah&&c.words&&c.words.length)?ayahView(c,S.t-c.s):null,{op,tr}=textAnim(c,S.t,V?V.ts:0,V?V.td:0,V?V.te:undefined);let tx=c.ayah?"":c.text;
     if(V){tx=V.toks.map((w,i)=>`<span style="${wst(c,V,i)}">${w}</span>`).join(" ")}
     else if(c.anim==="type"&&!c.ayah)tx=[...c.text].slice(0,Math.ceil(c.text.length*Math.min(1,(S.t-c.s)/Math.min(c.d*.6,3)))).join("");
     if(!tx&&!c.ayah&&c.id===S.sel&&!S.play&&!S.exp)tx='<span style="opacity:.4">اكتب النص…</span>';const outl=c.id===S.sel&&!S.play&&!S.exp?"outline:1px dashed rgba(255,255,255,.75);outline-offset:4px;":"";
-    return`<div dir="${c.dir==="ltr"?"ltr":c.dir==="auto"?(/[\u0600-\u06FF]/.test(c.text||"")?"rtl":"ltr"):"rtl"}" style="position:absolute;inset:0;transform:translate(${c.px||0}%,${c.py||0}%);padding:0 6%;display:flex;align-items:${c.pos==='t'?'flex-start':c.pos==='b'?'flex-end':'center'};justify-content:center;padding-top:${c.pos==='t'?'12%':0};padding-bottom:${c.pos==='b'?'14%':0}"><div data-id="${c.id}" style="${outl}opacity:${op};transform:${tr};font-family:'${c.font}',serif;font-size:${c.size/3.6}cqw;line-height:1.9;font-weight:${c.bold?700:400};color:${c.color}">${tx}</div></div>`}).join("");
+    return{c,V,op,tr,tx,outl,dir:c.dir==="ltr"?"ltr":c.dir==="auto"?(/[\u0600-\u06FF]/.test(c.text||"")?"rtl":"ltr"):"rtl",
+      html:`<div dir="${c.dir==="ltr"?"ltr":c.dir==="auto"?(/[\u0600-\u06FF]/.test(c.text||"")?"rtl":"ltr"):"rtl"}" style="position:absolute;inset:0;transform:translate(${c.px||0}%,${c.py||0}%);padding:0 6%;display:flex;align-items:${c.pos==='t'?'flex-start':c.pos==='b'?'flex-end':'center'};justify-content:center;padding-top:${c.pos==='t'?'12%':0};padding-bottom:${c.pos==='b'?'14%':0}"><div data-id="${c.id}" style="${outl}opacity:${op};transform:${tr};font-family:'${c.font}',serif;font-size:${c.size/3.6}cqw;line-height:1.9;font-weight:${c.bold?700:400};color:${c.color}">${tx}</div></div>`}});
+  const tlBox=$("#tl"),sig=renders.map(r=>r.c.id+"~"+(r.V?r.V.toks.join(" "):r.tx)+"~"+r.outl+"~"+r.dir).join("|");
+  if(tlBox.dataset.sig===sig&&tlBox.children.length===renders.length){
+    // تحديث الأنماط على نفس العناصر عشان انتقال الهايلايت يبقى ناعم وسلس بدل إعادة بناء الدوم كل فريم
+    renders.forEach(r=>{const el=tlBox.querySelector(`[data-id="${r.c.id}"]`);if(!el)return;
+      el.style.opacity=r.op;el.style.transform=r.tr;
+      if(r.V){const sp=el.children;for(let i=0;i<sp.length;i++)sp[i].style.cssText=wst(r.c,r.V,i)}});
+  }else{tlBox.innerHTML=renders.map(r=>r.html).join("");tlBox.dataset.sig=sig}
   const w2=$("#wm"),m=S.wm;w2.style.display=wmOn()?"flex":"none";w2.style.bottom="3%";w2.style.cssText+=`;font-family:'${m.font||"Amiri"}',serif;font-size:${m.size/1.8}cqw;color:${m.color};opacity:${m.op/100}`;w2.textContent=m.text;
   // صوت
   S.c.filter(c=>c.k==='a').forEach(c=>{let a=A.get(c.id);if(!a){a=new Audio(c.src);A.set(c.id,a)}const ins=S.t>=c.s&&S.t<c.s+c.d;
@@ -755,10 +770,11 @@ function quranCopySheet(onDone,focus){
   $("#qcfgo").onclick=async()=>{const q=$("#qcf").value.trim();if(q.length<2)return toast("اكتب كلمتين على الأقل للبحث");
     res.innerHTML='<small style="color:var(--mu)">جاري البحث في المصحف…</small>';
     const hits=await qSearch(q,0,60);
-    res.innerHTML=hits.length?hits.map(x=>`<div class="qhit" data-s="${x.s}" data-a="${x.a}"><div class="qhit-t"><b>${SN[x.s-1]} · آية ${x.a}</b><span>${String(x.t).replace(/</g,"&lt;")}</span></div><div class="qhit-a"><button type="button" class="sm pri" data-q="mushaf">${ic("eye",12)} عرض في المصحف</button><button type="button" class="sm" data-q="copy">${ic("copy",12)} نسخ</button></div></div>`).join(""):'<small style="color:var(--mu)">مفيش آيات فيها الكلمة دي</small>'};
-  res.onclick=async e=>{const b=e.target.closest("[data-q]");if(!b)return;const row=b.closest(".qhit"),s=+row.dataset.s,a=+row.dataset.a;
-    if(b.dataset.q==="mushaf"){res.innerHTML="";goTo(s,a);toast("ودّيناك على صفحة "+SN[s-1]+" · آية "+a+" — الآيات اللي قبلها وبعدها قدامك")}
-    else{const ay=await getSurah(s);if(ay&&ay[a-1])await copyTxt(ay[a-1]).then(()=>toast("✔ اتنسخت آية "+a))}};
+    res.innerHTML=hits.length?hits.map(x=>`<div class="qhit" data-s="${x.s}" data-a="${x.a}"><span>${String(x.t).replace(/</g,"&lt;")}</span></div>`).join(""):"";
+    if(!hits.length)toast("مفيش آيات فيها الكلمة دي")};
+  $("#qcf").oninput=()=>{if(!$("#qcf").value.trim())res.innerHTML=""};
+  res.onclick=e=>{const row=e.target.closest(".qhit");if(!row)return;const s=+row.dataset.s,a=+row.dataset.a;
+    res.innerHTML="";goTo(s,a);toast("ودّيناك على صفحة "+SN[s-1]+" · آية "+a+" — الآيات اللي قبلها وبعدها قدامك")};
   list.onchange=e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?QSEL.add(k):QSEL.delete(k);cnt.textContent=QSEL.size+" آية محددة"};
   list.onclick=async e=>{const b=e.target.closest("[data-single]");if(!b)return;const[s,a]=b.dataset.single.split(":").map(Number);
     const ay=await getSurah(s);if(!ay||!ay[a-1])return;await copyTxt(ay[a-1]);toast("✔ اتنسخت آية "+a+" من "+SN[s-1])};
@@ -874,14 +890,13 @@ function dock(){
     if(k==="st"){styleDialog();return}
     const pick=[...S.c].reverse().find(x=>x.k===k);
     if(pick){S.sel=pick.id;tl();frame();dock()}
-    else{S.sel=null;dock();toast("ما فيش "+(k==="t"?"نص":k==="a"?"صوت":"صورة / فيديو")+" في المشروع — أضيفه من الأزرار تحت")}};
+    else{S.sel=null;dock();toast("ما فيش "+(k==="t"?"نص":k==="a"?"صوت":"صورة / فيديو")+" في المشروع — أضيفه من أزرار + على يمين التايملاين")}};
   const tabsClick=e=>{const tb=e.target.closest("[data-dktab]");if(tb){tabGo(tb.dataset.dktab);return true}return false};
   d.onclick=tabsClick;
-  if(!c){d.innerHTML=tabs()+`<p class="dkhint">اختر مقطعًا من التايملاين أو اضغط على «الخط» / «الصوت» فوق لتعديله، أو أضف عنصرًا جديدًا</p><div class="tools"><button id="at"><b>T</b>إضافة نص</button><button id="aa"><b>♪</b>إضافة صوت</button><button id="ai"><b>▣</b>صورة / فيديو</button><button id="ar"><b>⬚</b>الأبعاد</button><button id="pst0">${ic("save",17)}ستايل المشروع</button></div>`;
-     $("#at").onclick=()=>{const t=T0();S.c.push(t);S.sel=t.id;S.dktab="t";tl();frame();dock()};$("#pst0").onclick=styleDialog;$("#aa").onclick=()=>$("#fa").click();$("#ai").onclick=()=>$("#fi").click();$("#ar").onclick=rsheet;return}
+  if(!c){d.innerHTML=tabs()+`<p class="dkhint">اختر مقطعًا من التايملاين أو اضغط على «الخط» / «الصوت» فوق لتعديله، أو أضف عنصرًا من أزرار + على يمين التايملاين</p>`;return}
   const kT={v:"صورة / فيديو",a:"صوت",t:"نص"}[c.k];
   let h=tabs()+`<div class="dhd"><div class="dhd-t"><span class="tag ${c.k}">${kT}</span><b>إعدادات ${kT}</b><small>${fm(c.s)} · ${c.d.toFixed(1)}ث</small></div><div class="dhd-a">`
-    +(c.k==='t'?`<button class="sm" id="bd" title="خط عريض"${c.bold?" style=\"background:var(--em);border-color:var(--em);color:#fff\"":""}>B عريض</button><button class="sm" id="ac">✦ Auto Caption</button>`:"")
+    +(c.k==='t'?`<button class="sm" id="bd" title="خط عريض"${c.bold?" style=\"background:var(--em);border-color:var(--em);color:#fff\"":""}>B عريض</button>${c.ayah?`<button class="sm pri" id="tapsync2">✋ مزامنة يدوية (تايم لاين واحد)</button>`:""}<button class="sm" id="ac">✦ مزامنة الكلمات بالنت (Auto Caption)</button>`:"")
     +(c.k==='v'?`<button class="sm" id="fhx">⇋ قلب أفقي</button><button class="sm" id="fvx">⇵ قلب رأسي</button><button class="sm" id="rt9">⟳ 90°</button><button class="sm" id="rpl">تبديل الملف</button>`:"")
     +(c.k==='a'?`<button class="sm" id="rpl">تبديل الملف</button>`:"")
     +`<button class="sm" id="pst">${ic("save",14)} ستايل</button><button class="sm" id="sp">${ic("split",14)} قص</button><button class="sm" id="du">${ic("copy",14)} تكرار</button><button class="sm danger" id="de">${ic("trash",14)} حذف</button></div></div><div class="g">`;
@@ -933,10 +948,21 @@ function dock(){
   on("fhx",()=>{c.fx=!c.fx;frame()});on("fvx",()=>{c.fy=!c.fy;frame()});
   on("rt9",()=>{c.rot=((c.rot||0)+90)%360;frame();dock()});
   on("rst",()=>{Object.assign(c,{ct:0,cb:0,cr:0,cl:0,br:100,co:100,sa:100,rot:0,fx:false,fy:false});frame();dock()});
-  on("ac",async()=>{if(!c.ayah){c.ayah=true;c.style="word";c.hcolor=""}toast("جاري تحليل صوت القارئ…");const ok=await realign(c);toast(ok?"تم الكابشن تلقائيًا حسب القارئ":"مفيش صوت تحت النص ده — اتوزع بالتساوي");dock()});
+  on("ac",async()=>{if(!c.ayah){c.ayah=true;c.style="word";c.hcolor=""}const au=S.c.find(x=>x.k==='a'&&x.s<c.s+c.d&&x.s+x.d>c.s)||S.c.find(x=>x.k==='a');
+    if(au){toast("جاري مزامنة الكلمات بالنت بنموذج دقيق…");
+      try{const r=await asrAlign({aud:au.src,adur:au.dd||au.d},[sw(c.text)],null);
+        if(r&&r[0]&&r[0].words&&r[0].words.length){const w=rel(r[0].words,c.s),rp=(r.repeats||[]).filter(x=>x.words&&x.words.length),clr=[];
+          w.forEach((x,k)=>x.i=k);
+          rp.forEach(q=>{clr.push(+Math.max(0,q.t-c.s).toFixed(2));
+            q.words.forEach(z=>w.push({w:z.w,t0:+Math.max(0,z.s-c.s).toFixed(2),t1:+Math.max(0,z.e-c.s).toFixed(2),i:z.i,gs:1}))});
+          w.sort((p,q)=>p.t0-q.t0);
+          c.words=w;c.manual=false;c.clears=clr.length?clr:undefined;
+          touch();frame();dock();return toast("✔ اتزامنت الكلمات بالنت حسب صوت القارئ"+(rp.length?" (مع التكرار والمسح)":""))}}
+      catch{}}
+    const ok=await realign(c);toast(ok?"تم توزيع الكلمات محليًا (النت غير متاح)":"مفيش صوت تحت النص ده — اتوزع بالتساوي");dock()});
   on("toayah",async()=>{c.ayah=true;c.style="hl";c.hcolor="";await realign(c);dock();toast("تم تفعيل وضع الآية")});
   on("resync",async()=>{const ok=await realign(c);toast(ok?"اتظبط التوقيت حسب القارئ":"مفيش صوت تحت النص — توزيع متساوي")});
-  on("tapsync",()=>tapSync(c));{const q=$("#aall");if(q)q.onchange=()=>{S.aall=q.checked;if(S.aall)applyAll(c)};const sv=$("#stsv");if(sv)sv.onclick=()=>{const n=prompt("اسم الستايل؟");if(!n)return;const a=LS("mf_styles")||[];a.push({n,...stl(c)});LS("mf_styles",a);dock();toast("اتحفظ الستايل")};const sl=$("#stsl");if(sl)sl.onchange=()=>{const x=(LS("mf_styles")||[])[+sl.value];if(!x)return;Object.assign(c,x);delete c.n;if(S.aall)applyAll(c);touch();tl();frame();dock()}}on("autod",()=>{const au=S.c.find(x=>x.k==='a'&&x.s<=c.s+.05&&x.s+x.d>c.s),nw=(c.text||"").split(/\s+/).filter(Boolean).length;let d=au?au.s+au.d-c.s:Math.max(2,nw*.5);if(c.ayah&&c.words&&c.words.length)d=c.words[c.words.length-1].t1+.3;c.d=+Math.max(.5,d).toFixed(1);touch();tl();frame();dock()});const sh=dt=>{(c.words||[]).forEach(w=>{w.t0=Math.max(0,+(w.t0+dt).toFixed(2));w.t1=Math.max(w.t0,+(w.t1+dt).toFixed(2))});touch();frame()};on("wb1",()=>sh(-.1));on("wb2",()=>sh(.1));
+  on("tapsync",()=>tapSync(c));on("tapsync2",()=>tapSync(c));{const q=$("#aall");if(q)q.onchange=()=>{S.aall=q.checked;if(S.aall)applyAll(c)};const sv=$("#stsv");if(sv)sv.onclick=()=>{const n=prompt("اسم الستايل؟");if(!n)return;const a=LS("mf_styles")||[];a.push({n,...stl(c)});LS("mf_styles",a);dock();toast("اتحفظ الستايل")};const sl=$("#stsl");if(sl)sl.onchange=()=>{const x=(LS("mf_styles")||[])[+sl.value];if(!x)return;Object.assign(c,x);delete c.n;if(S.aall)applyAll(c);touch();tl();frame();dock()}}on("autod",()=>{const au=S.c.find(x=>x.k==='a'&&x.s<=c.s+.05&&x.s+x.d>c.s),nw=(c.text||"").split(/\s+/).filter(Boolean).length;let d=au?au.s+au.d-c.s:Math.max(2,nw*.5);if(c.ayah&&c.words&&c.words.length)d=c.words[c.words.length-1].t1+.3;c.d=+Math.max(.5,d).toFixed(1);touch();tl();frame();dock()});const sh=dt=>{(c.words||[]).forEach(w=>{w.t0=Math.max(0,+(w.t0+dt).toFixed(2));w.t1=Math.max(w.t0,+(w.t1+dt).toFixed(2))});touch();frame()};on("wb1",()=>sh(-.1));on("wb2",()=>sh(.1));
   on("qgo",async()=>{const l=await qget("q");if(l){const o=$("#qout");if(o)o.value=l.join(" ");await insertAyat(c,l)}});
   on("gfb",async()=>{if(S.role!=="owner"){toast("خطوط Google للمالك فقط");return}const n=$("#gf").value.trim();if(!n)return;
     if(await loadGF(n)){const l=LS("mf_gfonts:"+U)||[];if(!l.includes(n))l.push(n);LS("mf_gfonts:"+U,l);c.font=n;frame();dock();toast("تمت إضافة الخط وبيتحفظ في القائمة")}else toast("الخط غير موجود في Google Fonts")});
@@ -959,8 +985,9 @@ function tapSync(c){
   if(!N)return toast("اكتب النص الأول");
   const mkPlan=j=>grp(N-j,gz).map(([x,y])=>[x+j,y+j]);
   let taps=[],clears=[],plan=mkPlan(0),idx=0,mx=0,H=[],paused=false;
+  const prev={words:c.words,clears:c.clears,d:c.d,manual:c.manual,text:c.text};
   const st=Math.max(0,(au.off||0)+(c.s-au.s)),a=new Audio(au.src);try{a.currentTime=st}catch{}
-  const ov=E(`<div id="tswrap" style="position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;padding:16px;text-align:center;overflow:auto"><div id="tsw" dir="rtl" style="font-size:28px;font-weight:700;line-height:1.8;min-height:1.8em;font-family:'${c.font}',serif"></div><div id="tsx" dir="rtl" style="font-size:15px;color:#aaa;min-height:1.3em;font-family:'${c.font}',serif"></div><div style="font-size:12px;color:#aaa" id="tsn"></div><button class="pri big" id="tsgo">▶ ابدأ</button><div id="tsrun" style="display:none;flex-direction:column;align-items:center;gap:8px;width:100%"><button class="big" id="tstap" style="width:100%;max-width:320px;padding:30px;font-size:18px">اضغط هنا مع كل ظهور</button><button class="sm" id="tspa" style="padding:8px 18px;font-size:14px">⏸ إيقاف التلاوة</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button class="sm" id="tsb1">↩ رجّع آخر ضغطة</button><button class="sm" id="tsrep1">↩ كرّر كلمة واحدة</button><button class="sm" id="tsb0">⏮ كرّر الآية من الأول</button><button class="sm" id="tsclr">◌ امسح النص دلوقتي</button></div><div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap"><input type="number" id="tsn2" value="2" min="1" style="width:60px;text-align:center"><button class="sm" id="tsb2">↩ كرّر آخر N كلمة</button></div><div style="display:flex;gap:6px;justify-content:center"><button class="sm" id="tsedit">✎ تعديل التوقيتات والمسح</button><button class="sm" id="tscancel">إلغاء</button></div><div id="tspanel" hidden style="width:100%;max-width:360px;max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--pn);border-radius:10px;font-size:12px;color:var(--tx)"></div><div style="font-size:11px;color:#aaa;max-width:340px">لما القارئ يعيد آية أو كلمة: اضغط «كرّر» وقتها، فالنص المكتوب بيختفي وبعدين بيتكتب من جديد لما تضغط على الكلمات المعادة. تقدر تعدّل أو تمسح أي ضغطة أو لحظة مسح من «تعديل التوقيتات».</div></div>`);
+  const ov=E(`<div id="tswrap" style="position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;padding:16px;text-align:center;overflow:auto"><div style="width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:8px"><b style="font-size:16px;color:#fff">المزامنة اليدوية · تايم لاين واحد</b><button type="button" id="tsclose" aria-label="إغلاق بدون مزامنة" style="background:#fff;color:#1d1538;border:1px solid #cfc4e8;padding:6px 14px;font-size:18px;font-weight:800;border-radius:10px">✕</button></div><div id="tsw" dir="rtl" style="font-size:28px;font-weight:700;line-height:1.8;min-height:1.8em;font-family:'${c.font}',serif"></div><div id="tsx" dir="rtl" style="font-size:15px;color:#aaa;min-height:1.3em;font-family:'${c.font}',serif"></div><div style="font-size:12px;color:#aaa" id="tsn"></div><button class="pri big" id="tsgo">▶ ابدأ</button><div id="tsrun" style="display:none;flex-direction:column;align-items:center;gap:8px;width:100%"><button class="big" id="tstap" style="width:100%;max-width:320px;padding:30px;font-size:18px">اضغط هنا مع كل ظهور (كل كلمة أو آية)</button><button class="sm" id="tspa" style="padding:8px 18px;font-size:14px">⏸ إيقاف التلاوة</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button class="sm" id="tsb1">↩ رجّع آخر ضغطة</button><button class="sm" id="tsrep1">↩ كرّر كلمة واحدة</button><button class="sm" id="tsb0">⏮ كرّر الآية من الأول</button><button class="sm" id="tsclr">◌ امسح النص دلوقتي</button></div><div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap"><input type="number" id="tsn2" value="2" min="1" style="width:60px;text-align:center"><button class="sm" id="tsb2">↩ كرّر آخر N كلمة</button></div><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="sm" id="tsedit">✎ تعديل التوقيتات والمسح</button><button class="sm pri" id="tsok">✔ حفظ وخروج</button></div><div id="tspanel" hidden style="width:100%;max-width:360px;max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--pn);border-radius:10px;font-size:12px;color:var(--tx)"></div><div style="font-size:12px;color:#e8e1f5;max-width:380px">أول كلمة بتبدأ من أول علامة التايم لاين (الحته المعلم عليها) على طول. لما القارئ يعيد آية أو كلمة: اضغط «كرّر» وقتها، فالنص بيختفي وبعدين بيتكتب من جديد في وقته لوحده من غير ما يقع تحت الكلام التاني. علامة ✕ فوق بتقفل من غير ما تحفظ أي مزامنة.</div></div>`);
   document.body.appendChild(ov);const q=i=>ov.querySelector(i);
   const now=()=>Math.max(0,+((a.currentTime||0)-st).toFixed(2));
   const upd=()=>{const g=plan[0],g2=plan[1];
@@ -968,7 +995,7 @@ function tapSync(c){
     q("#tsx").textContent=g2?words.slice(g2[0],g2[1]).join(" "):(clears.length?"(النص هيختفي عند التكرار)":"");
     q("#tsn").textContent=g?`كلمة ${g[0]+1}${g[1]-g[0]>1?" – "+g[1]:""} / ${N}${g[0]<mx?"  ·  إعادة":""}${clears.length?"  ·  "+clears.length+" مسح":""}`:`${N} / ${N} · ${taps.length} ضغطة`;
     if(!q("#tspanel").hidden)panel()};
-  const commit=()=>{const n=taps.length,L=[],T=[];taps.forEach((r,k)=>T.push(k?Math.max(r.t,T[k-1]+.05):Math.max(0,r.t)));
+  const commit=()=>{const n=taps.length,L=[],T=[];taps.forEach((r,k)=>T.push(k?Math.max(r.t,T[k-1]+.05):0));
     const rs=[];taps.forEach((r,k)=>{if(k+1<n)rs.push((T[k+1]-T[k])/wts(words.slice(r.a,r.b)).reduce((x,y)=>x+y,0))});rs.sort((x,y)=>x-y);const rt=rs.length?rs[rs.length>>1]:.15;
     taps.forEach((r,k)=>{const ws=words.slice(r.a,r.b),wt=wts(ws),W=wt.reduce((x,y)=>x+y,0),last=k+1>=n,full=last?Math.max(T[k]+.3,c.d):T[k+1],e=last?Math.min(full,T[k]+Math.max(.3,rt*W)):full;let t=T[k];
       ws.forEach((w,j)=>{const x=(e-T[k])*wt[j]/W,o={w,t0:+t.toFixed(2),t1:+(t+x).toFixed(2),i:r.a+j};if(j===0&&c.style==="word")o.gs=1;L.push(o);t+=x});if(last)L[L.length-1].t1=+full.toFixed(2)});
@@ -1005,7 +1032,9 @@ function tapSync(c){
   q("#tsrep1").onclick=()=>{if(idx>0)mark(Math.max(0,idx-1))};
   q("#tsclr").onclick=()=>mark(null);
   q("#tsedit").onclick=()=>{const p=q("#tspanel");p.hidden=!p.hidden;if(!p.hidden)panel()};
-  q("#tscancel").onclick=()=>{a.pause();ov.remove()};
+  const cancel=()=>{a.pause();Object.assign(c,prev);touch();frame();ov.remove();toast("اتقفل من غير مزامنة")};
+  q("#tsclose").onclick=cancel;
+  q("#tsok").onclick=finish;
   upd();
 }
 
@@ -1056,7 +1085,8 @@ function drawText(ctx,W,H,c,t){let toks,idx=-1,V=null;if(c.ayah&&c.words&&c.word
 function drawFrame(ctx,W,H,t){ctx.globalAlpha=1;try{ctx.filter="none"}catch{}ctx.fillStyle=cssGrad(ctx,GR[0],W,H);ctx.fillRect(0,0,W,H);
   const v=[...S.c].reverse().find(c=>c.k==='v'&&t>=c.s&&t<c.s+c.d);
   if(v){if(v.type==='grad')drawVis(ctx,W,H,v,t,null);else if(v.type==='img')drawVis(ctx,W,H,v,t,imgC.get(v.src));else drawVis(ctx,W,H,v,t,$("#vd"))}
-  S.c.filter(c=>c.k==='t'&&t>=c.s&&t<c.s+c.d).forEach(c=>drawText(ctx,W,H,c,t));
+  const tc=s=>s.filter(c=>c.k==='t'&&t>=c.s&&t<c.s+c.d),ta=tc(S.c).filter(c=>c.ayah);
+  (ta.length?[ta.reduce((a,b)=>b.s>a.s||(b.s===a.s&&b.id>a.id)?b:a)]:tc(S.c)).forEach(c=>drawText(ctx,W,H,c,t));
   const m=S.wm;if(wmOn()){ctx.save();ctx.font=`700 ${m.size/1.8/100*W}px "${m.font||"Amiri"}",serif`;ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="bottom";ctx.globalAlpha=m.op/100;ctx.fillStyle=m.color;ctx.fillText(m.text,W/2,H*.97);ctx.restore()}}
 const THUMBS=new Map();
 async function projThumb(p){const key=p.id+":"+p.opened+":"+p.name;if(THUMBS.has(key))return THUMBS.get(key);
@@ -1469,7 +1499,6 @@ function autoWizard(){
    <div id="wqres" class="qres" style="grid-column:1/-1"></div>
    <textarea id="wqout" rows="2" dir="rtl" readonly placeholder="الآيات للنسخ هتظهر هنا..." style="grid-column:1/-1"></textarea>
   </div><label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="wzlock" style="width:auto" checked> تقييد البحث بالسورة المختارة (بيمنع مجيء سورة تانية)</label>
-  <button class="sm" id="wzauto" style="width:100%">${ic("wave",15)} تحديد السورة والآيات تلقائيًا من الصوت</button><small id="wzast" style="color:var(--mu);grid-column:1/-1"></small>
   <div class="sec"><b>الآيات (كل خانة = آية، وبتتقطع على التايم لاين)</b><div id="wzay" style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px">${ayBox()}</div><button class="sm" id="wzaa" style="grid-column:1/-1">${ic("plus",14)} آية يدوية</button></div>
   <label class="w">استيراد نص قرآني (JSON)<input type="file" id="wzimp" accept="application/json"></label>
   <div class="sec"><b>النص</b><label>الخط<select id="wzf">${fo}</select></label><button class="sm" id="wzff">إضافة خط من الجهاز</button>
@@ -1480,8 +1509,7 @@ function autoWizard(){
     <label>حركة النص<select id="wzan2"><option value="none">بدون</option><option value="fade">ظهور تدريجي</option><option value="slide">انزلاق</option><option value="zoom">تكبير</option><option value="pop">قفزة</option></select></label>
     <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="wzh" style="width:auto"> تفعيل الهايلايت</label><label>لون الهايلايت<input type="color" id="wzc" value="#d4af37"></label>
     <label>أقصى كلمات في الشاشة (0 = الآية كاملة)<input type="number" id="wzmw" min="0" value="5"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="wzdim" style="width:auto"> تعتيم الكلمات اللي لسه ما اتقالتش</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="wzdnon" style="width:auto"> تلوين الكلمات اللي اتقالت</label><label>لونها<input type="color" id="wzdn" value="#f1d98a"></label>
-    <label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="wzasr" style="width:auto" checked> مزامنة الآيات مع كلام القارئ بالتعرف على الصوت (أدق)</label>
-    <p>الآيات بتتكتب مع كلام القارئ: بيتم توقيت كل كلمة من صوت القارئ، ولو مفيش إنترنت بيستخدم تحليل الصوت المحلي.</p></div>
+    <p>الآيات هتتحط على التايم لاين بالترتيب اللي نسختها بيه فورًا، من غير تحميل ولا تعرف على الصوت. لو عايز تزامن الكلمات على صوت القارئ اضغط «مزامنة يدوية» أو «مزامنة الكلمات بالنت» بعد ما المشروع يفتح.</p></div>
   <div class="sec"><b>الصوت</b><label>مستوى الصوت (٪)<input type="number" id="wzv" min="0" max="100" value="100"></label><label>Fade In (ث)<input type="number" id="wzfi" min="0" step=".1" value="0"></label><label>Fade Out (ث)<input type="number" id="wzfo" min="0" step=".1" value="0"></label></div>
   <div class="sec"><b>الصور</b><label>التكبير (٪)<input type="number" id="wziz" min="10" value="100"></label><label>الشفافية (٪)<input type="number" id="wzio" min="0" max="100" value="100"></label><label>ظهور/اختفاء (ث)<input type="number" id="wzif" min="0" step=".1" value=".4"></label><label>الحركة<select id="wzia"><option value="zoomin">تقريب</option><option value="zoomout">تبعيد</option><option value="pan">تحريك</option><option value="none">بدون</option></select></label></div>
   <label>مدة الفيديو<select id="wzd">${DUR_OPT}</select></label>
@@ -1494,16 +1522,7 @@ function autoWizard(){
   $("#wqgo").onclick=()=>{if(!+$("#wqs").value)return toast("اختار السورة الأول");fill()};["wqs","wqa","wqb"].forEach(i=>$("#"+i).addEventListener("change",fill));
   $("#wqs").onchange=e=>{if(+e.target.value)$("#wzlock").checked=true};
   $("#wzqcopy").onclick=()=>quranCopySheet(list=>{const box=$("#wzay");if(box)box.innerHTML=list.map(ayBox).join("");const o=$("#wqout");if(o)o.value=list.join(" ");toast("✔ اتنسخت "+list.length+" آية")});
-  $("#wzay").onclick=e=>{const b=e.target.closest(".ayx");if(b)b.closest(".ayr").remove()};$("#wzaa").onclick=()=>$("#wzay").insertAdjacentHTML("beforeend",ayBox());$("#wzauto").onclick=async()=>{if(!AW.aud||!AW.adur)return toast("اختار الصوت الأول");
-  $("#wzast").textContent="جاري التعرف على التلاوة…";
-  const hint=$("#wzlock").checked?+$("#wqs").value:0;
-  try{const r=await autoDetect(hint);$("#wqs").value=r.s;$("#wqa").value=r.a;$("#wqb").value=r.b;$("#wzpre").value=r.pre;await fill();
-    $("#wzast").textContent="✔ "+SN[r.s-1]+" · آية "+r.a+" – "+r.b+(r.pre?" · "+(r.pre===2?"استعاذة + بسملة":"بسملة"):"");
-    toast("اتعرفت على: "+SN[r.s-1]+" من آية "+r.a+" إلى "+r.b)}
-  catch(e){const n=+$("#wqs").value;
-    if(n){try{const k=await autoCount(),a=Math.max(1,+$("#wqa").value||1),b=Math.min(SC[n-1],a+k-1);$("#wqb").value=b;await fill();
-      $("#wzast").textContent="تقدير بدون إنترنت: "+SN[n-1]+" · آية "+a+" – "+b;toast("التعرف محتاج إنترنت ("+(e&&e.message||"")+") — عديت "+k+" آية من آية "+a);return}catch{}}
-    $("#wzast").textContent="";toast(e&&e.message||"تعذّر تحديد السورة من الصوت")}};
+  $("#wzay").onclick=e=>{const b=e.target.closest(".ayx");if(b)b.closest(".ayr").remove()};$("#wzaa").onclick=()=>$("#wzay").insertAdjacentHTML("beforeend",ayBox());
   $("#wzimp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const j=JSON.parse(await f.text());LS("mf_quran",Object.assign(LS("mf_quran")||{},j));toast("تم الاستيراد")}catch{toast("ملف JSON غير صالح")}};
   $("#wzbi").onclick=()=>$("#wzi").click();$("#wzba").onclick=()=>$("#wza").click();
   $("#wzau").onclick=()=>{const ch=$("#wzauch");ch.hidden=!ch.hidden};
@@ -1832,18 +1851,28 @@ async function autoDetect(hint){
 async function autoCount(){const sm=await envOf({src:AW.aud});let mx=0;for(const v of sm)if(v>mx)mx=v;if(!mx)throw 0;const n=sm.length,nf=pc(sm,0,n-1,.08),th=nf+(mx-nf)*.05;let a=0,z=n-1;while(a<z&&sm[a]<th)a++;while(z>a&&sm[z]<th)z--;let k=1,run=0;for(let i=a;i<=z;i++){if(sm[i]<th)run++;else{if(run>=22)k++;run=0}}return k}
 async function buildClips(o,onProg){
   const T=o.vd>0?o.vd:o.adur,ad=Math.min(o.adur,T);let id=1;const c=[];
-  if(onProg)onProg("جاري تحليل موجة الصوت وتحديد حدود الآيات…",30);
+  const oneMode=o.style==="hl1"||o.style==="wordM",wantAsr=o.asr==="explicit";
   const au={id:id++,k:'a',src:o.aud,name:"تلاوة",s:0,d:ad,off:0,dd:o.adur,vol:o.vol??100,fi:o.fi||0,fo:o.fo||0,fl:0,auto:"aud"};
-  const preU=[...(o.pre>1?[ISTA]:[]),...(o.pre>0?[BASM]:[])].map(sw).filter(Boolean);
-  const ayU=o.ayahs.map(sw).filter(Boolean),units=[...preU,...ayU];
-  let envRes=null;
-  try{envRes=await alignUnits({...au,d:o.adur},units,0,o.adur);if(onProg)onProg("اتظبطت حدود الآيات على موجة الصوت",62)}catch{}
-  let res=null,asr=false;
-  if(o.asr!==false&&o.aud){try{res=await asrAlign(o,units,envRes,onProg);asr=!!res}catch{}}
-  if(!res&&envRes){res=envRes;asr=false}
-  if(!res){try{res=await alignUnits({...au,d:o.adur},units,0,o.adur)}catch{}}
-  if(onProg)onProg("جاري توزيع النص والصور على التايملاين…",78);
-  if(!res){const aw=units.map(u=>wts(u).reduce((x,y)=>x+y,0)),W=aw.reduce((x,y)=>x+y,0);let t=0;res=units.map((u,j)=>{const d=o.adur*aw[j]/W,w=equalWords(u,d).map(x=>({w:x.w,s:+(t+x.t0).toFixed(2),e:+(t+x.t1).toFixed(2)})),r={s:+t.toFixed(2),e:+(t+d).toFixed(2),words:w};t+=d;return r})}
+  const ayU=o.ayahs.map(sw).filter(Boolean);
+  const preU=oneMode?[]:[...(o.pre>1?[ISTA]:[]),...(o.pre>0?[BASM]:[])].map(sw).filter(Boolean);
+  const units=[...preU,...ayU];
+  let envRes=null,res=null,asr=false;
+  if(oneMode&&!wantAsr){
+    // تايم لاين واحد مباشر: الآيات بالترتيب اللي اتنستخت بيه بالظبط، من غير أي تعرف على الصوت أو تحميل نموذج أو تحليل صوت
+    if(onProg)onProg("جاري تحط التايم لاين بالآيات بالترتيب اللي اخترتها…",62);
+    const eq=equalWords(ayU.flat(),Math.max(.5,ad));let k=0;
+    res=ayU.map(u=>{const ws=eq.slice(k,k+u.length).map(x=>({w:x.w,s:x.t0,e:x.t1}));k+=u.length;
+      return{s:0,e:+Math.max(.5,ad).toFixed(2),words:ws}});
+  }else{
+    if(onProg)onProg("جاري توزيع الآيات على التايملاين…",30);
+    try{envRes=await alignUnits({...au,d:o.adur},units,0,o.adur);if(onProg)onProg("اتظبطت حدود الآيات على موجة الصوت",62)}catch{}
+    // مفيش تعرف على الصوت تلقائيًا عند إنشاء المشروع — مزامنة الكلمات بالنت بتحصل بس لما المستخدم يضغط زرارها بنفسه
+    if(wantAsr&&o.aud){try{res=await asrAlign(o,units,envRes,onProg);asr=!!res}catch{}}
+    if(!res&&envRes){res=envRes;asr=false}
+    if(!res){try{res=await alignUnits({...au,d:o.adur},units,0,o.adur)}catch{}}
+    if(onProg)onProg("جاري توزيع النص والصور على التايملاين…",78);
+    if(!res){const aw=units.map(u=>wts(u).reduce((x,y)=>x+y,0)),W=aw.reduce((x,y)=>x+y,0);let t=0;res=units.map((u,j)=>{const d=o.adur*aw[j]/W,w=equalWords(u,d).map(x=>({w:x.w,s:+(t+x.t0).toFixed(2),e:+(t+x.t1).toFixed(2)})),r={s:+t.toFixed(2),e:+(t+d).toFixed(2),words:w};t+=d;return r})}
+  }
   const ar=res.slice(preU.length);
   const n=o.imgs.length,per=T/n,strong=ar.slice(1).map(r=>r.s),weak=ar.flatMap(r=>r.words.slice(1).map(w=>w.s)),bnd=[0];
   for(let i=1;i<n;i++){const tg=i*per,prev=bnd[i-1],pick=(arr,tol)=>{let b=null,bd=tol;for(const x of arr){if(x<=prev+.8||x>=T-.8)continue;const q=Math.abs(x-tg);if(q<bd){bd=q;b=x}}return b};
@@ -1854,7 +1883,8 @@ async function buildClips(o,onProg){
   const preLen=preU.reduce((s,u)=>s+u.length,0),rawReps=(res&&res.repeats)||[];
   const oneReps=rawReps.map(x=>({t:x.t,words:x.words.filter(w=>w.i>=preLen).map(w=>({...w,i:w.i-preLen}))})).filter(x=>x.words.length);
   const one=o.style==="hl1"||o.style==="wordM";
-  if(one){const aw=o.ayahs.flatMap(sw),wm=o.style==="wordM",ws=ar.flatMap((r,j)=>rel(r.words,r.s).map((w,k)=>({...w,i:(o.ayahs.slice(0,j).reduce((s,x)=>s+sw(x).length,0))+k,gs:!wm&&k===0})));
+  if(one){const aw=o.ayahs.flatMap(sw),wm=o.style==="wordM";let off=0;
+    const ws=ar.flatMap(r=>{const part=rel(r.words,0).map((w,k)=>({...w,i:off+k,gs:!wm&&k===0}));off+=r.words.length;return part});
     oneReps.forEach(r=>r.words.forEach(w=>ws.push({w:w.w,t0:+(w.s-r.t).toFixed(2),t1:+(w.e-r.t).toFixed(2),i:w.i,gs:1})));
     ws.sort((p,q)=>p.t0-q.t0);
     c.push(mk({s:0,d:+ad.toFixed(2),text:aw.join(" "),ayah:true,style:wm?"word":"hl",hcolor:o.hcolor||"",maxw:wm?0:(o.maxw||0),wpg:wm?1:(o.wpg||2),hdim:!!o.hdim,hdone:o.hdone||"",words:ws.length?ws:equalWords(aw,ad),clears:oneReps.length?oneReps.map(r=>+Math.max(0,r.t).toFixed(2)):undefined}))}
@@ -1896,11 +1926,11 @@ async function buildAuto(){
   if(!AW.aud||!AW.adur)return toast("لازم تختار صوت، وانتظر لحظة بعد اختياره");
   if(!ayahs.length)return toast("اختار الآيات من المكتبة أو اكتبها");
   if($("#wzshuf")&&$("#wzshuf").checked)AW.imgs=AW.imgs.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
-  const o={imgs:AW.imgs,aud:AW.aud,adur:AW.adur,ayahs,style:$("#wzst").value,anim:$("#wzan2").value,hcolor:$("#wzh").checked?$("#wzc").value:"",font:$("#wzf").value,size:+$("#wzsz").value||0,color:$("#wztc").value,bold:$("#wzb").checked,pos:$("#wzp").value,vol:+$("#wzv").value,fi:+$("#wzfi").value,fo:+$("#wzfo").value,izoom:+$("#wziz").value||100,iop:+$("#wzio").value,ifade:+$("#wzif").value,ianim:$("#wzia").value,vd:+$("#wzd").value,pre:+$("#wzpre").value,asr:$("#wzasr").checked,maxw:+$("#wzmw").value||0,wpg:+$("#wzwg").value||2,hdim:$("#wzdim").checked,hdone:$("#wzdnon").checked?$("#wzdn").value:""};
+  const o={imgs:AW.imgs,aud:AW.aud,adur:AW.adur,ayahs,style:$("#wzst").value,anim:$("#wzan2").value,hcolor:$("#wzh").checked?$("#wzc").value:"",font:$("#wzf").value,size:+$("#wzsz").value||0,color:$("#wztc").value,bold:$("#wzb").checked,pos:$("#wzp").value,vol:+$("#wzv").value,fi:+$("#wzfi").value,fo:+$("#wzfo").value,izoom:+$("#wziz").value||100,iop:+$("#wzio").value,ifade:+$("#wzif").value,ianim:$("#wzia").value,vd:+$("#wzd").value,pre:+$("#wzpre").value,asr:false,maxw:+$("#wzmw").value||0,wpg:+$("#wzwg").value||2,hdim:$("#wzdim").checked,hdone:$("#wzdnon").checked?$("#wzdn").value:""};
   const id=Date.now().toString(36),now=Date.now(),ix=LS("mf_idx:"+U)||[],aw={...o};delete aw.imgs;delete aw.aud;delete aw.adur;
   let sync;try{sync=await runBuild(async(set,isCancel)=>{
     P={id,name:AWname||"مشروع آية",created:now,opened:now,ri:NR,aw};
-    set("جاري تحليل صوت القارئ والتعرف على الكلمات…",18);
+    set("جاري تجهيز التايم لاين بالآيات اللي اخترتها…",18);
     const r=await buildClips(o,set);if(isCancel())throw new Error("__cancel__");
     set("جاري توزيع الآيات والصور على التايملاين…",72);
     ix.push({id,name:P.name,created:now,opened:now,ri:NR});LS("mf_idx:"+U,ix);await kset("p:"+U+":"+id,{c:S.c,vd:S.vdur,aw});
@@ -2028,7 +2058,7 @@ document.addEventListener("click",e=>{const x=e.target.closest("[data-close]");i
    if(n.length<6)return toast("الباسورد الجديد 6 أحرف على الأقل");
    if(n!==n2)return toast("الباسوردين مش متطابقين");
    us[u]=await sha("mf-u:"+u+":"+n);LS("mf_users",us);$("#cpold").value=$("#cpnew").value=$("#cpnew2").value="";$("#mcpw").style.display="none";toast("تم تغيير الباسورد بنجاح")};
- $("#setasr").value=LS("mf_asr")||"Xenova/whisper-tiny";
+ $("#setasr").value=LS("mf_asr")||"Xenova/whisper-base";
  $("#setasr").onchange=e=>{LS("mf_asr",e.target.value);ASRM=null;toast("هيتستخدم النموذج الجديد عند التعرف القادم")};
  $("#setclrq").onclick=()=>{QI=null;TRANS.clear();kdel("quran-simple").catch(()=>{});toast("تم مسح نص المصحف المحفوظ")};
  $("#setqimp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const j=JSON.parse(await f.text());LS("mf_quran",Object.assign(LS("mf_quran")||{},j));toast("تم استيراد النص القرآني")}catch{toast("ملف JSON غير صالح")}};
