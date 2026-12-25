@@ -243,11 +243,11 @@ button.pri:hover,.seg button.on:hover{filter:brightness(1.07)}
 .profcov h3{margin:0;font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
 .profcov small{opacity:.92;font-size:12px}
 .profbadge{align-self:flex-start;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:3px 12px;border-radius:99px;font-size:11px;font-weight:700}
-.profav{position:absolute;top:12px;left:12px;width:62px;height:62px;border-radius:50%;border:3px solid #fff;overflow:hidden;
+.profav{position:absolute;top:12px;right:12px;left:auto;width:62px;height:62px;border-radius:50%;border:3px solid #fff;overflow:hidden;
  background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
 .profav img{width:100%;height:100%;object-fit:cover}
-.profav button{position:absolute;bottom:-2px;left:-2px;width:24px;height:24px;border-radius:50%;padding:0;font-size:11px;border:2px solid #fff;background:var(--p);color:#fff}
-.profedit{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:15px;z-index:2}
+.profav button{position:absolute;bottom:-2px;right:-2px;left:auto;width:24px;height:24px;border-radius:50%;padding:0;font-size:11px;border:2px solid #fff;background:var(--p);color:#fff}
+.profedit{position:absolute;top:12px;left:12px;right:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:15px;z-index:2}
 .profacts{display:flex;flex-wrap:wrap;gap:6px;padding:10px}
 .profacts button{flex:1 1 auto;font-size:11px;padding:5px 8px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
@@ -424,6 +424,30 @@ select{display:none!important}
 .trrow{display:flex;gap:6px;flex-wrap:wrap}
 .trrow button{flex:1;min-width:110px}
 .trtimes{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);direction:ltr}
+/* شارة PRO وصورة الحساب في أعلى يسار الرئيسية */
+.prochip{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:5px 11px;font-size:11px;font-weight:900;letter-spacing:.06em;white-space:nowrap;cursor:pointer;border:1px solid #f3d98d;background:linear-gradient(135deg,#d7a13c,#f5da90);color:#2e1e05;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+.prochip.on{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-color:var(--pl)}
+.hhava{width:36px;height:36px;border-radius:50%;border:2px solid var(--au);background:var(--pn2);color:var(--tx);font-weight:800;font-size:14px;overflow:hidden;display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
+.hhava img{width:100%;height:100%;object-fit:cover;display:block}
+/* أقفال الثيمات والخطوط للمستخدم غير المشترك */
+.prolock{font-size:10px;font-weight:800;color:var(--au);background:var(--pn2);border:1px solid var(--ln);border-radius:99px;padding:2px 6px;flex:none;margin-inline-start:auto}
+.fontopt.pro-locked,.themerow button.pro-locked{opacity:.62}
+.fontopt.pro-locked .ck,.themerow button.pro-locked .ck{background:none;color:var(--au)}
+.prohint{grid-column:1/-1;margin:2px 0 0;font-size:11px;color:var(--au);font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;flex-wrap:wrap}
+/* بطاقات خطط الاشتراك */
+.subplans{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-column:1/-1}
+.subplan{border:2px solid var(--ln);border-radius:16px;background:var(--pn);padding:14px 12px;display:flex;flex-direction:column;gap:6px;text-align:start;cursor:pointer;position:relative}
+.subplan.on{border-color:var(--p);background:var(--pn2);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.subplan .sp-tag{position:absolute;top:8px;inset-inline-end:8px;font-size:10px;font-weight:800;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:99px;padding:2px 8px}
+.subplan b{font-size:16px}.subplan .sp-price{font-size:22px;font-weight:900;color:var(--em)}
+.subplan small{font-size:11px;color:var(--mu);line-height:1.5}
+/* قصّ صورة الحساب */
+.cropwrap{position:fixed;inset:0;z-index:360;background:rgba(0,0,0,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;color:#fff;text-align:center}
+.cropbox{position:relative;overflow:hidden;border-radius:16px;background:#111;border:2px solid #fff;touch-action:none;max-width:100%}
+.cropbox img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;touch-action:none;cursor:grab}
+.cropgrid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.45) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.45) 66.6%,transparent 66.8%),linear-gradient(0deg,transparent 33.2%,rgba(255,255,255,.45) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.45) 66.6%,transparent 66.8%)}
+.croprow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:360px}
+.croprow input[type=range]{flex:1;min-width:140px;accent-color:var(--au)}
 </style>
 </head>
 <body>
@@ -431,7 +455,7 @@ select{display:none!important}
 <div id="fo" style="display:flex;flex-direction:column;gap:8px"><input type="text" id="ou" placeholder="الاسم" autocomplete="username" autocapitalize="none"><input type="password" id="op" placeholder="الرقم السري" autocomplete="current-password"><button class="pri big" id="ob">دخول</button><div class="afoot"><button id="fpl">نسيت الباسورد؟</button><button id="fnew">إنشاء حساب جديد</button></div></div>
 <div id="fr" style="display:none;flex-direction:column;gap:8px"><p id="frq" style="margin:0;font-size:13px"></p><input type="text" id="ra" placeholder="الإجابة"><input type="password" id="rp1" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="rp2" placeholder="تأكيد الباسورد الجديد"><div class="seg"><button class="pri big" id="rb">تغيير الباسورد</button><button class="big" id="rc">إلغاء</button></div></div>
 <div id="fm" style="display:none;flex-direction:column;gap:8px"><input type="text" id="mu" placeholder="الاسم (3 – 24 حرف)" autocomplete="username" autocapitalize="none"><input type="password" id="mp" placeholder="الرقم السري (6 أحرف على الأقل)" autocomplete="new-password"><select id="msq"></select><input type="text" id="msa" placeholder="إجابة سؤال الأمان"><button class="pri big" id="mr">إنشاء الحساب</button><div class="afoot"><button id="fpm">نسيت الباسورد؟</button><button id="mback">رجوع للدخول</button></div></div><div id="fr2" style="display:none;flex-direction:column;gap:8px"><input type="text" id="r2u" placeholder="اسم العضو"><button id="r2n">عرض سؤال الأمان</button><div id="r2f" style="display:none;flex-direction:column;gap:8px"><p id="r2q" style="margin:0;font-size:13px"></p><input type="text" id="r2a" placeholder="الإجابة"><input type="password" id="r2p1" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="r2p2" placeholder="تأكيد الباسورد"><button class="pri big" id="r2b">تغيير الباسورد</button></div><button class="big" id="r2c">رجوع</button></div><p class="err" id="am"></p></div></div></div>
-<div class="scrn" id="hm" hidden><div class="wrap"><div class="hh"><div><h2>أهلاً <span id="hu"></span></h2><small id="hs" style="color:var(--mu)"></small></div><div class="hhb"><button class="sm" id="lo">خروج</button></div></div><button class="pri big" id="np"><i data-ic="plus"></i>إنشاء مشروع</button><div id="hsum" class="hsum"></div><h3 style="display:flex;align-items:center;gap:7px"><i data-ic="folder" data-s="18"></i>مشروعاتي <small id="phc" style="color:var(--mu);font-size:12px"></small></h3><div id="pls" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
+<div class="scrn" id="hm" hidden><div class="wrap"><div class="hh"><div><h2>أهلاً <span id="hu"></span></h2><small id="hs" style="color:var(--mu)"></small></div><div class="hhb"><button class="sm" id="lo">خروج</button><button type="button" class="hhava" id="havatar" title="حسابي"></button><button type="button" class="prochip" id="hpro" title="اشتراك PRO">PRO</button></div></div><button class="pri big" id="np"><i data-ic="plus"></i>إنشاء مشروع</button><div id="hsum" class="hsum"></div><h3 style="display:flex;align-items:center;gap:7px"><i data-ic="folder" data-s="18"></i>مشروعاتي <small id="phc" style="color:var(--mu);font-size:12px"></small></h3><div id="pls" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
 <div class="app" id="ed" hidden>
 <div class="top"><div class="topr"><button id="bk" class="sm">‹ مشروعاتي</button><h1><svg width="20" height="20" viewBox="0 0 40 40"><g fill="none" stroke="var(--au)" stroke-width="2.5"><rect x="8" y="8" width="24" height="24"/><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)"/></g></svg><input id="pnm" maxlength="40" aria-label="اسم المشروع"></h1><button id="exp" class="pri sm"><i data-ic="export" data-s="15"></i>تصدير</button></div><div class="topr topr2"><button id="rbt" class="sm"></button><button id="rerun" class="sm" hidden>↻ إعادة التعديل التلقائي</button><span class="sp"></span></div></div>
 <div class="cv"><div class="scr" id="scr"><div id="bg"></div><img id="im" alt="" hidden><video id="vd" playsinline hidden></video><div class="tl" id="tl"></div><div class="wm" id="wm"></div><i id="gv"></i><i id="gh"></i><button id="fsb" class="sm" aria-label="ملء الشاشة"><i data-ic="expand" data-s="15"></i></button><button id="dz" hidden aria-label="حذف النص"><i data-ic="trash" data-s="15"></i></button><button id="rz" hidden aria-label="تغيير حجم النص"><i data-ic="resize" data-s="14"></i></button><div id="szb" hidden><button data-sz="-1">−</button><span id="szv"></span><button data-sz="1">+</button></div></div></div>
@@ -461,6 +485,7 @@ select{display:none!important}
  <div class="themerow" id="accthemes"></div>
  <p style="grid-column:1/-1;margin:4px 0 0;font-size:12px">خط واجهة التطبيق</p>
  <div class="fontlist" id="accfonts"></div>
+ <div class="prohint" id="prohint" hidden>✦ الثيمات والخطوط الإضافية بـ PRO — الشهري 49 جنيه أو الدائم 199 جنيه <button type="button" class="sm pri" id="prohintgo">خطط الاشتراك</button></div>
  <p style="grid-column:1/-1;margin:4px 0 0;font-size:12px">خلفية بطاقة الحساب</p>
  <div class="covrow" id="covrow"></div>
  <p style="grid-column:1/-1;margin:4px 0 0;font-size:12px">وضع المظهر</p>
@@ -474,9 +499,10 @@ select{display:none!important}
 <div class="sec"><b><i data-ic="wave" data-s="15"></i> المزامنة بدون إنترنت</b><p style="grid-column:1/-1;margin:0">المزامنة بالنت هي الأدق. لو عايز تشتغل أوف لاين، حمّل النموذج هنا بس (دقته أقل)، وبدونه تقدر تزامن يدويًا.</p><button type="button" class="sm" id="acoffmodel" style="justify-content:space-between">تحميل نموذج المزامنة بدون إنترنت <span id="acoffst" style="color:var(--mu)">اختياري</span></button></div>
 <div class="sec"><b><i data-ic="bell" data-s="15"></i> الأشعارات</b><p style="grid-column:1/-1;margin:0">بنطلب إذن الإشعارات مرة واحدة أول ما تدخل البرنامج، وتقدر تفعّلها أو تراجع حالتها من هنا في أي وقت.</p><div class="notifrow"><span class="notifstate" id="notifstate"></span><button type="button" class="sm pri" id="accnotif">تفعيل الإشعارات</button></div></div>
 <div class="sec"><b><i data-ic="user" data-s="15"></i> بيانات الحساب</b><p id="accinfo" style="grid-column:1/-1;margin:0"></p><p id="accdetail" style="grid-column:1/-1;margin:0;font-size:12px"></p></div>
-<div class="card" id="reqc" hidden><b>اشتراك التعديل التلقائي</b><button class="pri" id="reqw">اطلب الاشتراك على واتساب</button><input type="text" id="reqi" placeholder="كود التفعيل" dir="ltr"><button id="reqa">تفعيل</button></div><div class="card" id="subc" hidden><b>اشتراكات التعديل التلقائي</b><input type="password" id="subk" placeholder="مفتاحك السري (مرة واحدة على جهازك)" dir="ltr"><button id="subks">حفظ المفتاح</button><button id="subkv" type="button"><i data-ic="eye" data-s="14"></i>عرض المفتاح المحفوظ على الجهاز ده</button><input type="text" id="subn" placeholder="اسم العضو"><input type="text" id="subr" placeholder="الرمز اللي بعته العضو" dir="ltr"><button class="pri" id="subg">إنشاء كود التفعيل</button><p id="subo" dir="ltr" style="margin:0;font-size:12px;word-break:break-all;user-select:all"></p></div><div id="mcpw" style="grid-column:1/-1;display:none;flex-direction:column;gap:6px;border:1px solid var(--ln);border-radius:10px;padding:8px"><b>تغيير الباسورد</b><input type="password" id="cpold" placeholder="الباسورد الحالي"><input type="password" id="cpnew" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="cpnew2" placeholder="تأكيد الباسورد الجديد"><button class="sm pri" id="cpsave">حفظ الباسورد الجديد</button></div>
+<div class="card" id="reqc" hidden><b>اشتراك PRO — الثيمات والخطوط والتعديل التلقائي</b><p style="margin:0;font-size:12px;color:var(--mu)">شهري 49 جنيه · دائم 199 جنيه</p><button class="pri" id="reqw">عرض خطط وأسعار PRO</button><input type="text" id="reqi" placeholder="كود التفعيل" dir="ltr"><button id="reqa">تفعيل</button></div><div class="card" id="subc" hidden><b>إصدار أكواد اشتراك PRO</b><input type="password" id="subk" placeholder="مفتاحك السري (مرة واحدة على جهازك)" dir="ltr"><button id="subks">حفظ المفتاح</button><button id="subkv" type="button"><i data-ic="eye" data-s="14"></i>عرض المفتاح المحفوظ على الجهاز ده</button><input type="text" id="subn" placeholder="اسم العضو"><input type="text" id="subr" placeholder="الرمز اللي بعته العضو (فيه شهري ولا دائم)" dir="ltr"><label>الخطة (بتتاخد تلقائي من الرمز)<select id="subplan"><option value="month">شهري · 49 جنيه</option><option value="life" selected>دائم · 199 جنيه</option></select></label><button class="pri" id="subg">إنشاء كود التفعيل</button><p id="subo" dir="ltr" style="margin:0;font-size:12px;word-break:break-all;user-select:all"></p><p id="subonote" style="margin:0;font-size:12px;color:var(--mu)"></p></div><div id="mcpw" style="grid-column:1/-1;display:none;flex-direction:column;gap:6px;border:1px solid var(--ln);border-radius:10px;padding:8px"><b>تغيير الباسورد</b><input type="password" id="cpold" placeholder="الباسورد الحالي"><input type="password" id="cpnew" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="cpnew2" placeholder="تأكيد الباسورد الجديد"><button class="sm pri" id="cpsave">حفظ الباسورد الجديد</button></div>
 <div class="sec"><b><i data-ic="lock" data-s="15"></i> إدارة الحساب</b><div class="accacts"><button type="button" class="sm" id="setcp"><i data-ic="lock" data-s="15"></i>تغيير الباسورد</button><button type="button" class="sm" id="setlo" style="color:var(--rd)"><i data-ic="logout" data-s="15"></i>خروج</button></div></div>
 </div></div>
+<div class="sheet" id="shsub"><div id="shcsub" class="wrap"></div></div>
 <div class="sheet" id="sh8"><div id="shc8"></div></div>
 <div class="sheet" id="sh9"><div id="shc9"></div></div>
 <div class="sheet" id="sh6"><div id="shc6">
@@ -1019,7 +1045,8 @@ function dock(){
     +(c.k==='a'?`<button class="sm" id="rpl">تبديل الملف</button>`:"")
     +`<button class="sm" id="pst">${ic("save",14)} ستايل</button><button class="sm" id="sp">${ic("split",14)} قص</button><button class="sm" id="du">${ic("copy",14)} تكرار</button><button class="sm danger" id="de">${ic("trash",14)} حذف</button></div></div><div class="g">`;
   if(c.k==='t'){
-    h+=`<label class="w">النص<textarea data-k="text" rows="2" dir="${c.dir==="ltr"?"ltr":"rtl"}">${c.text}</textarea></label>`+O("الخط","font",[["__dev","اختيار خط من الهاتف…"],...FONTS.map(f=>[f,f])],c.font)+`<label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="aall" style="width:auto" ${S.aall?"checked":""}> ✔ طبّق إعدادات الخط دي على كل النصوص في الفيديو</label><span style="grid-column:1/-1;display:flex;gap:6px"><button class="sm" id="stsv">حفظ كستايل</button><select id="stsl"><option value="">ستايلاتي…</option>${(LS("mf_styles")||[]).map((x,i)=>`<option value="${i}">${x.n}</option>`).join("")}</select></span>`+SZ(c.size)+`<label>اللون<input type="color" data-k="color" value="${c.color}"></label>`+N("الشفافية (٪)","op",0,100,c.op)+O("الحركة","anim",[["none","بدون"],["fade","ظهور تدريجي"],["slide","انزلاق"],["zoom","تكبير"],["pop","قفزة"],["type","كتابة"]],c.anim)+O("المكان","pos",[["t","أعلى"],["c","وسط"],["b","أسفل"]],c.pos)
+    const ffOpt=proOK()?[["__dev","اختيار خط من الهاتف…"],...FONTS.map(f=>[f,f])]:[[FREE_FONT,FREE_FONT]];
+    h+=`<label class="w">النص<textarea data-k="text" rows="2" dir="${c.dir==="ltr"?"ltr":"rtl"}">${c.text}</textarea></label>`+O("الخط","font",ffOpt,proOK()?c.font:FREE_FONT)+(proOK()?"":`<button type="button" class="sm" id="fontpro" style="grid-column:1/-1;color:var(--au)">✦ خطوط إضافية بـ PRO (الشهري 49 جنيه · الدائم 199 جنيه)</button>`)+`<label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="aall" style="width:auto" ${S.aall?"checked":""}> ✔ طبّق إعدادات الخط دي على كل النصوص في الفيديو</label><span style="grid-column:1/-1;display:flex;gap:6px"><button class="sm" id="stsv">حفظ كستايل</button><select id="stsl"><option value="">ستايلاتي…</option>${(LS("mf_styles")||[]).map((x,i)=>`<option value="${i}">${x.n}</option>`).join("")}</select></span>`+SZ(c.size)+`<label>اللون<input type="color" data-k="color" value="${c.color}"></label>`+N("الشفافية (٪)","op",0,100,c.op)+O("الحركة","anim",[["none","بدون"],["fade","ظهور تدريجي"],["slide","انزلاق"],["zoom","تكبير"],["pop","قفزة"],["type","كتابة"]],c.anim)+O("المكان","pos",[["t","أعلى"],["c","وسط"],["b","أسفل"]],c.pos)
       +`<label>مدة العرض (ثانية)<input type="number" id="dur" data-k="d" min=".5" step=".1" value="${c.d}"></label><button class="sm" id="autod" style="grid-column:1/-1">مدة العرض تلقائي (بطول الصوت / الكلمات)</button><button class="sm" id="ctr" style="grid-column:1/-1">توسيط النص (اسحبه على المعاينة لتحريكه)</button><button class="sm" data-ff="txt" style="grid-column:1/-1">إضافة خط من الجهاز (TTF / OTF) — بيتحفظ في قائمة الخط</button><label class="w">خط من Google Fonts<span style="display:flex;gap:6px"><input type="text" id="gf" placeholder="مثال: Harmattan" dir="ltr"><button class="sm" id="gfb">إضافة</button></span></label>`
       +qsec("q")+`<p style="grid-column:1/-1;margin:0;font-size:12px"><a href="https://din.hk/quran" target="_blank" rel="noopener">أو انسخ آية من din.hk/quran</a> والصقها في النص.</p>`;
     if(c.ayah)h+=DET("إعدادات الآية ومزامنة القارئ",`<b>إعدادات الآية</b><label>طريقة الظهور<select id="aystyle">${(()=>{const cv=(P&&P.aw&&P.aw.style&&["hl","hl1","wordA","wordM"].includes(P.aw.style))?P.aw.style:(c.style==="word"?"wordA":"hl");return[["hl","الآية كاملة (تحديد متحرك كلمة بكلمة)"],["hl1","الآية كاملة (الآيات كلها تايم لاين واحد وأنا أزامن)"],["wordA","كلمة كلمة ذكي (بالتوقف في الصوت)"],["wordM","كلمة كلمة يدوي (الآيات تايم لاين واحد وأنا أزامن)"]].map(o=>`<option value="${o[0]}"${o[0]===cv?" selected":""}>${o[1]}</option>`).join("")})()}</select></label><label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" data-k="smart" style="width:auto" ${c.smart!==false?"checked":""}> تحديد ذكي للكلمات في الشاشة عند سكتات القارئ (بدل عدد ثابت)</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hlon" style="width:auto" ${c.hcolor?"checked":""}> تفعيل الهايلايت</label><label>لون الهايلايت<input type="color" data-k="hcolor" value="${c.hcolor||c.hc||"#d4af37"}"></label><button class="sm" id="resync" style="grid-column:1/-1">إعادة ضبط التوقيت حسب صوت القارئ</button><button class="sm" id="tapsync" style="grid-column:1/-1">${ic("wave",14)} مزامنة يدوية (اضغط مع كل ظهور)</button><button class="sm" id="wb1">◀ الكلمات أبكر 0.1ث</button><button class="sm" id="wb2">الكلمات أتأخر 0.1ث ▶</button><label>عدد الكلمات في كل ظهور (للمقاطع التلقائية)<input type="number" data-k="wpg" min="1" value="${c.wpg||1}"></label><label>عدد الكلمات في الشاشة ومع كل ضغطة (1 = كلمة كلمة · 0 = الآية كلها)<input type="number" data-k="maxw" min="0" value="${c.maxw||0}"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdim" style="width:auto" ${c.hdim?"checked":""}> تعتيم الكلمات اللي لسه ما اتقالتش</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdoneon" style="width:auto" ${c.hdone?"checked":""}> تلوين الكلمات اللي اتقالت</label><label>لونها<input type="color" data-k="hdone" value="${c.hdone||c.hdc||'#f1d98a'}"></label>`);
@@ -1050,7 +1077,7 @@ function dock(){
     if(b.dataset.g){c.src=GR[b.dataset.g];frame()}
     if(b.dataset.p!==undefined){c.size=+b.dataset.p;d.querySelectorAll('[data-k=size]').forEach(x=>x.value=c.size);d.querySelectorAll(".chips button").forEach(x=>x.classList.toggle("on",+x.dataset.p===c.size));frame()}
     if(b.dataset.ff){S.fft=b.dataset.ff;$('#ff').click()}};
-  const on=(id,f)=>{const x=$("#"+id);if(x)x.onclick=f},cp=o=>({...o,id:nid++,words:o.words?o.words.map(w=>({...w})):undefined});
+  const on=(id,f)=>{const x=$("#"+id);if(x)x.onclick=f};on("fontpro",()=>{toast("✦ الخطوط الإضافية بـ PRO");openSubSheet()});const cp=o=>({...o,id:nid++,words:o.words?o.words.map(w=>({...w})):undefined});
   on("pst",styleDialog);
   if(c.k==='a'){const trim=(x,y)=>{const o=c.off||0,dd=c.dd||(o+c.d);x=Math.max(0,Math.min(x,dd-.3));y=Math.max(x+.3,Math.min(y,dd));let ns=c.s+(x-o);if(ns<0){x-=ns;ns=0}
       c.s=+ns.toFixed(2);c.off=+x.toFixed(2);c.d=+(y-x).toFixed(2);c.dd=dd;const au=A.get(c.id);if(au)au.pause();touch();tl();frame();dock();toast("تم قص الصوت — الفيديو بيخلص مع آخره")};
@@ -1399,10 +1426,10 @@ const fd=t=>new Date(t).toLocaleDateString("ar-EG",{day:"numeric",month:"short",
 function touch(){clearTimeout(sv);sv=setTimeout(saveNow,700);clearTimeout(touch.h);touch.h=setTimeout(()=>{if(P)hpush()},450)}
 async function saveNow(){if(!P)return;try{await kset("p:"+U+":"+P.id,{c:S.c,vd:S.vdur,aw:P.aw});const ix=LS("mf_idx:"+U)||[],m=ix.find(x=>x.id===P.id);if(m){m.name=P.name;m.ri=P.ri;m.opened=P.opened;m.d=Math.round(dur()*10)/10;LS("mf_idx:"+U,ix)}}catch{toast("تعذّر الحفظ")}}
 // ---- الخطوط من الجهاز
-async function addFont(f){const buf=await f.arrayBuffer();let n=f.name.replace(/\.(ttf|otf|woff2?)$/i,"").replace(/[^\w\u0600-\u06FF -]/g," ").trim()||"خط";if(n.toLowerCase()!=="danielbd")while(FONTS.includes(n))n+="+";
+async function addFont(f){if(!proOK()){toast("✦ إضافة الخطوط بـ PRO — الشهري 49 جنيه أو الدائم 199 جنيه");openSubSheet();return null}const buf=await f.arrayBuffer();let n=f.name.replace(/\.(ttf|otf|woff2?)$/i,"").replace(/[^\w\u0600-\u06FF -]/g," ").trim()||"خط";if(n.toLowerCase()!=="danielbd")while(FONTS.includes(n))n+="+";
   try{const ff=new FontFace(n,buf);await ff.load();document.fonts.add(ff)}catch{toast("الملف ده مش خط صالح");return null}
   if(!FONTS.includes(n))FONTS.unshift(n);try{await kset("font:"+U+":"+n,buf);const l=LS("mf_fonts:"+U)||[];l.push(n);LS("mf_fonts:"+U,l)}catch{}toast("تمت إضافة الخط: "+n);return n}
-$("#ff").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const n=await addFont(f);if(!n)return;if(S.fft==="wm"){S.wm.font=n;if(S.role==="owner")LS("mf_wm",S.wm)}else if(S.fft==="lib"){toast("تمت إضافة الخط: "+n);if(!$("#sh5").hidden)librarySheet();return}else if(S.fft==="wiz"){const w=$("#wzf");if(w){w.innerHTML='<option value="__dev">اختيار خط من الهاتف…</option>'+FONTS.map(f=>`<option>${f}</option>`).join("");w.value=n}return}else{const c=cur();if(c&&c.k==="t")c.font=n}tl();dock();frame()};
+$("#ff").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!proOK()){toast("✦ إضافة الخطوط بـ PRO");openSubSheet();return}const n=await addFont(f);if(!n)return;if(S.fft==="wm"){S.wm.font=n;if(S.role==="owner")LS("mf_wm",S.wm)}else if(S.fft==="lib"){toast("تمت إضافة الخط: "+n);if(!$("#sh5").hidden)librarySheet();return}else if(S.fft==="wiz"){const w=$("#wzf");if(w){w.innerHTML='<option value="__dev">اختيار خط من الهاتف…</option>'+FONTS.map(f=>`<option>${f}</option>`).join("");w.value=n}return}else{const c=cur();if(c&&c.k==="t")c.font=n}tl();dock();frame()};
 // ---- الحسابات
 const amsg=m=>$("#am").textContent=m;
 const authView=v=>{["fo","fm","fr","fr2"].forEach(x=>$("#"+x).style.display=x===v?"flex":"none");amsg("")};
@@ -1434,7 +1461,8 @@ async function login(u,role){U=u;S.role=role;S.unl=false;S.sub=false;verSub(u).t
   for(const n of LS("mf_gfonts:"+u)||[])loadGF(n);
   for(const n of LS("mf_fonts:"+u)||[]){try{const b=await kget("font:"+u+":"+n);if(b){const ff=new FontFace(n,b);await ff.load();document.fonts.add(ff);if(!FONTS.includes(n))FONTS.unshift(n)}}catch{}}
   kget("prof:"+u).then(p=>{PROFILE=p||{cov:null,av:null};try{renderAccountExtras()}catch{}}).catch(()=>{PROFILE={cov:null,av:null}});
-  applyUIFont(LS("mf_uifont:"+u)||"Cairo",false);
+  applyPal(proOK()?(LS("mf_pal")||FREE_PAL):FREE_PAL);
+  applyUIFont(proOK()?(LS("mf_uifont:"+u)||FREE_UI):FREE_UI,false);
   show("hm");home();askNotif(true)}
 $("#lo").onclick=()=>{localStorage.removeItem("mf_sess");location.reload()};
 // ---- الرئيسية والمشروعات
@@ -1442,7 +1470,7 @@ function home(){const ix=(LS("mf_idx:"+U)||[]).sort((a,b)=>b.opened-a.opened);$(
   $("#accinfo").innerHTML="الاسم: <b>"+((PROFILE&&PROFILE.name)||U).replace(/</g,"&lt;")+"</b>"+((PROFILE&&PROFILE.email)?(PROFILE.email.indexOf("@")>0?" · <a href='mailto:"+PROFILE.email.replace(/'/g,"")+"'>"+PROFILE.email.replace(/</g,"&lt;")+"</a>":" · "+PROFILE.email.replace(/</g,"&lt;")):"")+" · "+(S.role==="owner"?"حساب المالك":"حساب عضو")+" · "+(subOK()?"✔ اشتراك مفعّل":"اشتراك غير مفعّل")+(S.role==="owner"?"":" ("+ix.length+"/"+MAXM+" مشروعات)");
  $("#setcp").hidden=S.role==="owner";
  $("#accdetail").innerHTML="المشروعات: <b>"+ix.length+"</b>"+(S.role==="owner"?" (مفتوحة بدون حد)":" / "+MAXM)+" · الثيم الحالي: <b>"+pal().name.replace(" (الافتراضي)","")+"</b> · "+(S.role==="owner"?"صلاحيات المالك الكاملة":"حساب عضو مسجّل على الجهاز");
- renderAccountExtras();
+ renderAccountExtras();renderProStatus();
   $("#hsum").innerHTML=`<button type="button" data-hs="theme">${ic("palette",13)} ${pal().name.replace(" (الافتراضي)","")}</button><button type="button" data-hs="acc">${ic("user",13)} ${S.role==="owner"?"حساب المالك":"حساب عضو"}</button><button type="button" data-hs="sub">${ic(subOK()?"check":"lock",13)} ${subOK()?"اشتراك مفعّل":"اشتراك غير مفعّل"}</button>`;
  $("#hsum").onclick=e=>{const b=e.target.closest("[data-hs]");if(!b)return;if(b.dataset.hs==="theme")openSettings();else openAccount()};
  if(!$("#sh6").hidden&&typeof renderProjects==="function")renderProjects();
@@ -1452,6 +1480,63 @@ function home(){const ix=(LS("mf_idx:"+U)||[]).sort((a,b)=>b.opened-a.opened);$(
 $("#pls").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.o)openP(b.dataset.o);if(b.dataset.x&&confirm("حذف المشروع؟")){LS("mf_idx:"+U,(LS("mf_idx:"+U)||[]).filter(x=>x.id!==b.dataset.x));kdel("p:"+U+":"+b.dataset.x).catch(()=>{});home()}};
 const MAXM=7,DUR_OPT=`<option value="0">حسب طول الصوت / المقاطع</option><option value="30">30 ثانية</option><option value="60">دقيقة</option><option value="120">دقيقتان</option><option value="180">3 دقائق</option><option value="300">5 دقائق</option>`;
 const subOK=()=>S.role==="owner"||!!S.sub;
+const proOK=subOK;
+const FREE_PAL="indigo",FREE_UI="Cairo",FREE_FONT="Amiri";
+const SUB_PLANS={month:{label:"شهري",price:49,ms:30*864e5,note:"شهر كامل · 49 جنيه"},life:{label:"دائم",price:199,ms:0,note:"مرة واحدة مدى الحياة · 199 جنيه"}};
+const subInfo=()=>S.role==="owner"?{plan:"owner",label:"حساب المالك"}:LS("mf_sub:"+U)||null;
+function renderProStatus(){
+  const b=$("#hpro"),av=$("#havatar");
+  if(b){b.textContent=proOK()?"PRO ✓":"PRO";b.title=proOK()?"مفعل PRO":"اشتراك PRO — خطط وأسعار";b.classList.toggle("on",!!proOK())}
+  if(av){av.innerHTML=(PROFILE&&PROFILE.av)?`<img src="${PROFILE.av}" alt="">`:String((U||"M")[0]||"M").toUpperCase();av.title="حسابي"}
+}
+function openSubSheet(){
+  const info=subInfo(),ok=proOK();
+  const plan=info&&SUB_PLANS[info.plan]?info.plan:"month";
+  const exp=info&&info.exp?new Date(info.exp).toLocaleDateString("ar-EG"):"";
+  const h=`<div class="shhd"><h3>${ic("crown",17)} اشتراك PRO</h3><button type="button" class="sm" data-close="shsub" aria-label="رجوع">${ic("back",16)}</button></div>
+  <div class="card"><div style="text-align:center;display:flex;flex-direction:column;gap:6px"><div class="prochip${ok?" on":""}" style="align-self:center">${ok?"✔ مفعل PRO ✦":"PRO"}</div><b>${ok?(S.role==="owner"?"كل المميزات مفتوحة لحساب المالك":"باقتك مفعّلة — "+((info&&SUB_PLANS[info.plan])?SUB_PLANS[info.plan].label:"PRO")+(exp?" · حتى "+exp:"")):"افتح كل الثيمات والخطوط والتعديل التلقائي"}</b><small style="color:var(--mu)">كل الثيمات السبع · كل الخطوط · التعديل التلقائي · مشروعات بلا حد</small></div>
+  ${!ok?'<p style="margin:0;font-size:12px;color:var(--mu);text-align:center">اختار الخطة، وابعت طلب الاشتراك على واتساب، وبعد الدفع هتستلم كود تفعيل بتفصيل الخطة.</p>':''}
+  <div class="subplans">${Object.entries(SUB_PLANS).map(([k,v])=>`<button type="button" class="subplan${plan===k?" on":""}" data-plan="${k}">${k==="life"?'<span class="sp-tag">الأوفر</span>':""}<b>${v.label}</b><span class="sp-price">${v.price} جنيه</span><small>${v.note}</small><small>${v.label==="شهري"?"يتجدد كل شهر":"يدفع مرة واحدة ويفضل مفعّل دائمًا"}</small></button>`).join("")}</div>
+  <div id="suberr" class="err"></div>
+  <button type="button" class="pri big" id="subwa">${ic("spark",16)} اطلب الاشتراك على واتساب</button>
+  <label>عندك كود تفعيل؟<input type="text" id="subcode" placeholder="الصق كود التفعيل هنا" dir="ltr"></label>
+  <button type="button" class="big" id="subact">تفعيل الكود</button>
+  <p style="margin:0;font-size:11px;color:var(--mu);text-align:center">الأسعار: الشهري 49 جنيه · الدائم 199 جنيه</p></div>`;
+  $("#shcsub").innerHTML=h;$("#shsub").classList.add("on");
+  let sel=plan;
+  const paint=()=>$$("#shcsub .subplan").forEach(x=>x.classList.toggle("on",x.dataset.plan===sel));
+  $("#shcsub").onclick=e=>{
+    const p=e.target.closest(".subplan");if(p){sel=p.dataset.plan;paint();return}
+    if(e.target.closest("#subwa"))return subRequest(sel);
+    if(e.target.closest("#subact"))return activateSub($("#subcode").value.trim());
+  };
+}
+async function activateSub(c){
+  if(!c)return toast("اكتب كود التفعيل الأول");
+  const ok=await verSub(U,c);
+  if(!ok)return toast("الكود غير صحيح أو انتهت صلاحيته");
+  const info=subInfo();
+  S.sub=true;
+  try{applyPal(proOK()?(LS("mf_pal")||FREE_PAL):FREE_PAL);applyUIFont(proOK()?(LS("mf_uifont")||FREE_UI):FREE_UI)}catch{}
+  try{home()}catch{}
+  try{renderAccountExtras()}catch{}
+  try{frame()}catch{}
+  toast("✔ تم تفعيل PRO ("+(info&&SUB_PLANS[info.plan]?SUB_PLANS[info.plan].label:"مشترك")+") — كل الثيمات والخطوط مفتوحة");
+  openSubSheet();
+}
+function subRequest(plan){
+  const p=SUB_PLANS[plan]?plan:"month",v=SUB_PLANS[p];
+  const id=Math.random().toString(36).slice(2,8).toUpperCase(),tok=id+"|"+p,l=LS("mf_reql:"+U)||[];
+  l.unshift(tok);LS("mf_reql:"+U,l.slice(0,8));
+  const msg="طلب اشتراك محراب PRO\nالاسم: "+U+"\nالخطة: "+v.label+" ("+v.price+" جنيه)\nنوع الاشتراك: "+v.label+"\nالرمز: "+enc(tok);
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+  toast("اتفتح واتساب بطلب «"+v.label+"» ("+v.price+" جنيه)");
+}
+$("#hpro").onclick=()=>{
+  if(proOK()){toast("✔ مفعل PRO — "+(subInfo()&&SUB_PLANS[subInfo().plan]?SUB_PLANS[subInfo().plan].label:"كل المميزات مفتوحة"))}
+  openSubSheet();
+};
+$("#havatar").onclick=()=>openAccount();
 $("#np").onclick=()=>{const ix=LS("mf_idx:"+U)||[];if(S.role!=="owner"&&ix.length>=MAXM){toast("حساب العضو محدود بـ "+MAXM+" مشروعات");return}NR=0;
   let h=`<div class="shhd"><h3>مشروع جديد</h3><button type="button" class="sm" data-close="sh2" aria-label="رجوع">${ic("back",16)}</button></div>
   <div class="wzlead">${ic("plus",18)} مشروع جديد</div>
@@ -1611,7 +1696,7 @@ function trimSheet(){
 let PREFBG=null;
 function autoWizard(){
   AW={imgs:PREFBG?[PREFBG]:[]};PREFBG=null;
-  const fo='<option value="__dev">اختيار خط من الهاتف…</option>'+FONTS.map(f=>`<option>${f}</option>`).join("");
+  const fo=proOK()?'<option value="__dev">اختيار خط من الهاتف…</option>'+FONTS.map(f=>`<option>${f}</option>`).join(""):`<option>${FREE_FONT}</option>`;
   const h=`<div class="shhd"><h3>مونتاج تلقائي</h3><button type="button" class="sm" data-close="sh3" aria-label="رجوع">${ic("back",16)}</button></div>
   <div class="wzlead">${ic("spark",18)} مونتاج تلقائي · ${AWname||"مشروع آية"}</div>
   <div class="wzgrp"><b>${ic("image",15)} الصور والخلفيات</b><div id="wzbg" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div>
@@ -1645,7 +1730,7 @@ function autoWizard(){
   <div class="sec"><b>الصور</b><label>التكبير (٪)<input type="number" id="wziz" min="10" value="100"></label><label>الشفافية (٪)<input type="number" id="wzio" min="0" max="100" value="100"></label><label>ظهور/اختفاء (ث)<input type="number" id="wzif" min="0" step=".1" value=".4"></label><label>الحركة<select id="wzia"><option value="zoomin">تقريب</option><option value="zoomout">تبعيد</option><option value="pan">تحريك</option><option value="none">بدون</option></select></label></div>
   <label>مدة الفيديو<select id="wzd">${DUR_OPT}</select></label>
   <button class="wzcta" id="wzgo">${ic("check",18)} إنشاء المشروع</button>`;
-  $("#shc3").innerHTML=h;bgInit();if(AW.imgs.length){const z=$("#wzn");if(z)z.textContent="✔ تم اختيار "+AW.imgs.length+" صورة من مكتبتي"}{const z=$("#wzd");if(![...z.options].some(o=>o.value==="0"))z.insertAdjacentHTML("afterbegin",'<option value="0">تلقائي (بطول الصوت)</option>');z.value=String(AWvd);if(!z.value)z.value="0"}$("#wzf").value=FONTS[0];$("#wzf").onchange=e=>{if(e.target.value==="__dev"){S.fft="wiz";e.target.value=FONTS[0];$("#ff").click()}};$("#sh3").classList.add("on");
+  $("#shc3").innerHTML=h;bgInit();if(AW.imgs.length){const z=$("#wzn");if(z)z.textContent="✔ تم اختيار "+AW.imgs.length+" صورة من مكتبتي"}{const z=$("#wzd");if(![...z.options].some(o=>o.value==="0"))z.insertAdjacentHTML("afterbegin",'<option value="0">تلقائي (بطول الصوت)</option>');z.value=String(AWvd);if(!z.value)z.value="0"}$("#wzf").value=proOK()?FONTS[0]:FREE_FONT;$("#wzf").onchange=e=>{if(e.target.value==="__dev"){S.fft="wiz";e.target.value=FONTS[0];$("#ff").click()}};$("#sh3").classList.add("on");
   $("#wzqcopy").onclick=()=>quranCopySheet(list=>{const box=$("#wzay");if(box)box.innerHTML=list.map(ayBox).join("");toast("✔ اتنسخت "+list.length+" آية")});
   $("#wzay").onclick=e=>{const b=e.target.closest(".ayx");if(b)b.closest(".ayr").remove()};$("#wzaa").onclick=()=>$("#wzay").insertAdjacentHTML("beforeend",ayBox());
   $("#wzimp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const j=JSON.parse(await f.text());LS("mf_quran",Object.assign(LS("mf_quran")||{},j));toast("تم الاستيراد")}catch{toast("ملف JSON غير صالح")}};
@@ -2126,14 +2211,45 @@ const WA="201096495256",PUB={kty:"EC",crv:"P-256",x:"hUxi9OZuuhRB7EX0hYd7E5aj_oi
 const enc=r=>"T-"+[...r].map(ch=>(ch.charCodeAt(0)^37).toString(16).padStart(2,"0")).join(""),dec=t=>{t=t.trim();return /^T-([0-9a-f]{2})+$/i.test(t)?t.slice(2).match(/../g).map(h=>String.fromCharCode(parseInt(h,16)^37)).join(""):t};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
 const unb=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
-const sigMsg=(n,r)=>new TextEncoder().encode("mf-sub:"+n+":"+r.toUpperCase());
-async function verSub(n,code){try{const ids=code?(LS("mf_reql:"+n)||[]):[LS("mf_scid:"+n)];code=code||LS("mf_sc:"+n);if(!code)return false;const k=await crypto.subtle.importKey("jwk",PUB,EC,false,["verify"]);
-  for(const id of ids){if(id&&await crypto.subtle.verify(SG,k,unb(code.trim()),sigMsg(n,id))){LS("mf_scid:"+n,id);return true}}return false}catch{return false}}
-$("#reqw").onclick=()=>{const id=Math.random().toString(36).slice(2,8).toUpperCase(),l=LS("mf_reql:"+U)||[];l.unshift(id);LS("mf_reql:"+U,l.slice(0,5));
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("طلب اشتراك محراب\nالاسم: "+U+"\nالرمز: "+enc(id)),"_blank")};
-$("#reqa").onclick=async()=>{const c=$("#reqi").value.trim();if(await verSub(U,c)){LS("mf_sc:"+U,c);S.sub=true;try{frame()}catch{}toast("تم تفعيل الاشتراك ✔ (اتشالت العلامة المائية)");home()}else toast("الكود غير صحيح")};
+const sigMsg=(n,r,plan)=>new TextEncoder().encode("mf-sub:"+n+":"+String(r||"").toUpperCase()+(plan?":"+plan:""));
+async function verSub(n,code){
+  try{
+    const rec=LS("mf_sub:"+n)||{};
+    const ids=code?(LS("mf_reql:"+n)||[]):[rec.id+(rec.plan?"|"+rec.plan:"")];
+    const tok=code||rec.code;if(!tok)return false;
+    const k=await crypto.subtle.importKey("jwk",PUB,EC,false,["verify"]);
+    let okPlan=null,okId=null;
+    for(const item of ids){
+      const [id,pl]=String(item||"").split("|");if(!id)continue;
+      const cands=pl&&SUB_PLANS[pl]?[pl,null]:[null,"month","life"];
+      for(const cand of cands){
+        if(await crypto.subtle.verify(SG,k,unb(tok.trim()),sigMsg(n,id,cand))){okPlan=cand||"life";okId=id;break}
+      }
+      if(okPlan)break;
+    }
+    if(!okPlan)return false;
+    const at=(rec.code===tok&&rec.plan===okPlan&&rec.at)?rec.at:Date.now();
+    const exp=okPlan==="month"?at+SUB_PLANS.month.ms:0;
+    if(exp&&Date.now()>exp)return false;
+    LS("mf_sub:"+n,{code:tok,plan:okPlan,at,exp,id:okId});
+    LS("mf_scid:"+n,okId);LS("mf_sc:"+n,tok);
+    return true;
+  }catch{return false}
+}
+$("#reqw").onclick=()=>openSubSheet();
+$("#reqa").onclick=async()=>{const c=$("#reqi").value.trim();await activateSub(c)};
 $("#subkv").onclick=()=>{const k=LS("mf_ownk");if(!k)return toast("مفيش مفتاح محفوظ على الجهاز ده");$("#subo").textContent=k;toast("انسخ المفتاح واحفظه في مكان آمن")};$("#subks").onclick=()=>{const k=$("#subk").value.trim();if(k){LS("mf_ownk",k);$("#subk").value="";toast("تم حفظ المفتاح على الجهاز ده")}};
-$("#subg").onclick=async()=>{const n=$("#subn").value.trim().toLowerCase(),r=dec($("#subr").value),d=LS("mf_ownk");if(!d)return toast("احفظ مفتاحك السري الأول");if(!n||!r)return toast("اكتب الاسم والرمز");try{const k=await crypto.subtle.importKey("jwk",{...PUB,d,ext:true},EC,false,["sign"]);$("#subo").textContent=b64(await crypto.subtle.sign(SG,k,sigMsg(n,r)))}catch{toast("المفتاح غير صحيح")}};
+ $("#subg").onclick=async()=>{
+  const n=$("#subn").value.trim().toLowerCase(),raw=dec($("#subr").value).trim(),d=LS("mf_ownk");
+  if(!d)return toast("احفظ مفتاحك السري الأول");if(!n||!raw)return toast("اكتب الاسم والرمز");
+  const parts=raw.split("|"),r=parts[0],pl=SUB_PLANS[parts[1]]?parts[1]:null;
+  const sel=$("#subplan"),plan=pl||(sel&&SUB_PLANS[sel.value]?sel.value:"life");
+  if(sel)sel.value=plan;
+  try{const k=await crypto.subtle.importKey("jwk",{...PUB,d,ext:true},EC,false,["sign"]);
+    $("#subo").textContent=b64(await crypto.subtle.sign(SG,k,sigMsg(n,r,plan)));
+    $("#subonote").textContent="كود «"+SUB_PLANS[plan].label+"» ("+SUB_PLANS[plan].price+" جنيه) للعضو "+n+" — ابعته له";
+  }catch{toast("المفتاح غير صحيح")}
+};
 // استرجاع باسورد العضو بسؤال أمان
 const SQ=["اسم أول مدرسة دخلتها؟","اسم أقرب صديق ليك؟","اسم المدينة اللي اتولدت فيها؟","اسم أول مشروع عملته؟","اسم حيوانك الأليف أو المفضل؟"];
 $("#msq").innerHTML=SQ.map((q,i)=>`<option value="${i}">${q}</option>`).join("");
@@ -2168,7 +2284,7 @@ const pal=()=>PAL.find(x=>x.id===(document.documentElement.dataset.pal||"indigo"
 const mixHex=(a,b,r)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return "#"+A.map((v,i)=>Math.round(v*(1-r)+B[i]*r).toString(16).padStart(2,"0")).join("")};
 function setOrn(){document.documentElement.style.setProperty("--orn","none")}
 function nmU(){const tg=$("#acctoggle");if(tg){const sp=tg.querySelector("span"),ci=tg.querySelector("[data-ic]");if(sp)sp.textContent=(isD()?"الوضع النهاري":"الوضع الليلي")+" · تبديل";if(ci){ci.dataset.ic=isD()?"sun":"moon";ci.innerHTML=ic(ci.dataset.ic,15)}}const l=$("#setlight"),d=$("#setdark"),m=LS("mf_theme")||"system";if(l)l.classList.toggle("on",!isD());if(d)d.classList.toggle("on",isD());$$("#accmode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
-function applyUIFont(n,save=true){if(!UIFONTS.some(x=>x[0]===n))n="Cairo";loadGF(n);document.documentElement.style.setProperty("--ui",'"'+n+'"');if(save&&U)LS("mf_uifont:"+U,n);$$("#accfonts .fontopt").forEach(b=>b.classList.toggle("on",b.dataset.f===n))}
+function applyUIFont(n,save=true){if(!UIFONTS.some(x=>x[0]===n))n=FREE_UI;if(U&&!proOK())n=FREE_UI;loadGF(n);document.documentElement.style.setProperty("--ui",'"'+n+'"');if(save&&U)LS("mf_uifont:"+U,n);$$("#accfonts .fontopt").forEach(b=>b.classList.toggle("on",b.dataset.f===n))}
 function renderAccountExtras(){
   if(!U||!$("#profcard"))return;
   $("#profname").textContent=PROFILE.name||U;
@@ -2182,13 +2298,17 @@ function renderAccountExtras(){
   const ix=LS("mf_idx:"+U)||[],st=LS("mf_stats:"+U)||{exports:0,sec:0};
   const mins=Math.round(ix.reduce((a,p)=>a+(+p.d||0),0)/60+(st.sec||0));
   $("#accstats").innerHTML=`<div class="stat"><b>${ix.length}</b><small>${ic("folder",12)} مشروعاتي</small></div><div class="stat"><b>${mins}</b><small>${ic("clock",12)} دقائق المونتاج</small></div><div class="stat"><b>${st.exports||0}</b><small>${ic("film",12)} فيديوهات مصدّرة</small></div><div class="stat"><b>${S.role==="owner"?"مالك":subOK()?"مشترك":"عضو"}</b><small>${ic("star",12)} حالة الحساب</small></div>`;
-  $("#accthemes").innerHTML=PAL.map(p=>`<button type="button" data-p="${p.id}" class="${p.id===(document.documentElement.dataset.pal||"indigo")?"on":""}"><span class="dots"><i style="background:${p.p}"></i><i style="background:${p.pd}"></i></span><span>${p.name.replace(" (الافتراضي)","")}</span></button>`).join("");
-  $("#accfonts").innerHTML=UIFONTS.map(([f,d])=>`<button type="button" class="fontopt${(LS("mf_uifont:"+U)||"Cairo")===f?" on":""}" data-f="${f}"><span><strong style="font-family:'${f}',Cairo,sans-serif">${f}</strong><small>${d}</small></span><span class="ck">✓</span></button>`).join("");
+  const isPro=proOK(),curPal=isPro?(document.documentElement.dataset.pal||FREE_PAL):FREE_PAL,curUI=isPro?(LS("mf_uifont:"+U)||FREE_UI):FREE_UI;
+  $("#accthemes").innerHTML=PAL.map(p=>{const locked=!isPro&&p.id!==FREE_PAL;return `<button type="button" data-p="${p.id}" class="${p.id===curPal?"on":""}${locked?" pro-locked":""}"><span class="dots"><i style="background:${p.p}"></i><i style="background:${p.pd}"></i></span><span>${p.name.replace(" (الافتراضي)","")}</span>${locked?'<span class="prolock">✦ PRO</span>':""}</button>`}).join("");
+  $("#accfonts").innerHTML=UIFONTS.map(([f,d])=>{const locked=!isPro&&f!==FREE_UI;return `<button type="button" class="fontopt${curUI===f?" on":""}${locked?" pro-locked":""}" data-f="${f}"><span><strong style="font-family:'${f}',Cairo,sans-serif">${f}</strong><small>${d}</small></span>${locked?'<span class="prolock">✦ PRO</span>':'<span class="ck">✓</span>'}</button>`}).join("");
+  const ph=$("#prohint");if(ph)ph.hidden=isPro;
+  renderProStatus();
   $$("#accdir button").forEach(b=>b.classList.toggle("on",b.dataset.d===(LS("mf_textdir:"+U)||"auto")));
   $("#accinfo").innerHTML="الاسم: <b>"+(PROFILE.name||U).replace(/</g,"&lt;")+"</b>"+(PROFILE.email?" · "+PROFILE.email.replace(/</g,"&lt;"):"")+" · "+(S.role==="owner"?"حساب المالك":"حساب عضو")+" · "+(subOK()?"✔ اشتراك مفعّل":"اشتراك غير مفعّل")+(S.role==="owner"?"":" ("+ix.length+"/"+MAXM+" مشروعات)");
   $("#accdetail").innerHTML="المشروعات: <b>"+ix.length+"</b>"+(S.role==="owner"?" (مفتوحة بدون حد)":" / "+MAXM)+" · الثيم الحالي: <b>"+pal().name.replace(" (الافتراضي)","")+"</b> · خط الواجهة: <b>"+(LS("mf_uifont:"+U)||"Cairo")+"</b>";
 }
 function applyPal(id){
+  if(U&&!proOK())id=FREE_PAL;
   const p=PAL.find(x=>x.id===id)||PAL[0];document.documentElement.dataset.pal=p.id;
   const dark=isD(),au=dark?p.pgl:p.pg,st=document.documentElement.style;setOrn();
   const v=dark?{
@@ -2260,9 +2380,54 @@ document.addEventListener("click",e=>{const x=e.target.closest("[data-close]");i
  renderOfflineModel();
  $("#setclrq").onclick=()=>{QI=null;TRANS.clear();kdel("quran-simple").catch(()=>{});toast("تم مسح نص المصحف المحفوظ")};
  $("#setqimp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const j=JSON.parse(await f.text());LS("mf_quran",Object.assign(LS("mf_quran")||{},j));toast("تم استيراد النص القرآني")}catch{toast("ملف JSON غير صالح")}};
+// قصّ صورة الحساب أو الغلاف قبل حفظها (سحب + تكبير، بدون مصطلحات تقنية)
+function openCrop(data,target){
+  const isAv=target==="av",W=isAv?320:340,H=isAv?320:150,outW=isAv?400:800,outH=isAv?400:Math.round(800*H/W);
+  const ov=E(`<div id="cropwrap" class="cropwrap"><b style="font-size:15px">قصّ الصورة</b>
+    <div class="cropbox" id="cropbox" style="width:${W}px;height:${H}px"><img id="cropimg" alt="" src="${data}"><div class="cropgrid"></div></div>
+    <div class="croprow"><span style="font-size:12px;color:#ddd">تكبير</span><input type="range" id="cropzoom" min="1" max="3" step="0.01" value="1"></div>
+    <div class="croprow"><button type="button" class="big" id="crocancel">إلغاء</button><button type="button" class="pri big" id="crok">✔ تم</button></div>
+    <small style="color:#bbb;max-width:320px">اسحب الصورة جوه الإطار عشان توسط الجزء اللي عايزه</small></div>`);
+  document.body.appendChild(ov);
+  const box=ov.querySelector("#cropbox"),img=ov.querySelector("#cropimg"),zoom=ov.querySelector("#cropzoom");
+  let z=1,x=0,y=0,base=1,drag=null;
+  const clamp=()=>{const rw=(img.naturalWidth||W)*base*z,rh=(img.naturalHeight||H)*base*z;
+    x=Math.min(0,Math.max(W-rw,x));y=Math.min(0,Math.max(H-rh,y));
+    img.style.width=rw+"px";img.style.height=rh+"px";img.style.left=x+"px";img.style.top=y+"px"};
+  const init=()=>{base=Math.max(W/(img.naturalWidth||W),H/(img.naturalHeight||H));x=(W-(img.naturalWidth||W)*base)/2;y=(H-(img.naturalHeight||H)*base)/2;clamp()};
+  if(img.complete&&img.naturalWidth)init();else img.onload=init;
+  zoom.oninput=()=>{z=+zoom.value||1;clamp()};
+  const down=(cx,cy)=>{drag={x:cx,y:cy,ox:x,oy:y}},move=(cx,cy)=>{if(!drag)return;x=drag.ox+(cx-drag.x);y=drag.oy+(cy-drag.y);clamp()},up=()=>{drag=null};
+  box.addEventListener("pointerdown",e=>{down(e.clientX,e.clientY);try{box.setPointerCapture(e.pointerId)}catch{}});
+  box.addEventListener("pointermove",e=>move(e.clientX,e.clientY));
+  box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+  box.addEventListener("mousedown",e=>down(e.clientX,e.clientY));
+  document.addEventListener("mousemove",e=>{if(ov.isConnected)move(e.clientX,e.clientY)});
+  document.addEventListener("mouseup",up);
+  box.addEventListener("touchstart",e=>{if(e.touches[0])down(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  box.addEventListener("touchmove",e=>{if(e.touches[0])move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  box.addEventListener("touchend",up);
+  ov.querySelector("#crocancel").onclick=()=>ov.remove();
+  ov.querySelector("#crok").onclick=()=>{
+    try{
+      const cv=document.createElement("canvas");cv.width=outW;cv.height=outH;
+      cv.getContext("2d").drawImage(img,-x*(outW/W),-y*(outW/W),(img.naturalWidth||W)*base*z*(outW/W),(img.naturalHeight||H)*base*z*(outW/W));
+      PROFILE[target]=cv.toDataURL("image/jpeg",.82);
+      kset("prof:"+U,PROFILE).catch(()=>{});
+      try{renderAccountExtras()}catch{}try{home()}catch{}
+      ov.remove();toast(isAv?"تم قصّ وحفظ الصورة الشخصية":"تم قصّ وحفظ غلاف الحساب");
+    }catch(e){toast("تعذّر قصّ الصورة، جرّب صورة تانية")}
+  };
+}
  // بطاقة الحساب والمظهر والخطوط
- $("#accthemes").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b)return;applyPal(b.dataset.p);renderAccountExtras();toast("تم اختيار ثيم: "+PAL.find(x=>x.id===b.dataset.p).name)};
- $("#accfonts").onclick=e=>{const b=e.target.closest(".fontopt");if(!b)return;applyUIFont(b.dataset.f);toast("تم اختيار خط الواجهة: "+b.dataset.f)};
+ $("#prohintgo").onclick=()=>openSubSheet();
+ $("#shsub").onclick=e=>{if(e.target.id==="shsub")$("#shsub").classList.remove("on")};
+ $("#accthemes").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b)return;
+   if(!proOK()&&b.dataset.p!==FREE_PAL){toast("✦ الثيمات الإضافية بـ PRO — الشهري 49 جنيه أو الدائم 199 جنيه");return openSubSheet()}
+   applyPal(b.dataset.p);renderAccountExtras();toast("تم اختيار ثيم: "+PAL.find(x=>x.id===b.dataset.p).name)};
+ $("#accfonts").onclick=e=>{const b=e.target.closest(".fontopt");if(!b)return;
+   if(!proOK()&&b.dataset.f!==FREE_UI){toast("✦ الخطوط الإضافية بـ PRO — الشهري 49 جنيه أو الدائم 199 جنيه");return openSubSheet()}
+   applyUIFont(b.dataset.f);toast("تم اختيار خط الواجهة: "+b.dataset.f)};
  $("#accmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;setMode(b.dataset.m)};
  $("#accdir").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;LS("mf_textdir:"+U,b.dataset.d);renderAccountExtras();toast("اتضبط اتجاه النصوص الجديدة في المونتاج")};
  $("#accapply").onclick=()=>toast("✔ تم تطبيق إعدادات المظهر والخط على حسابك");
@@ -2271,7 +2436,7 @@ document.addEventListener("click",e=>{const x=e.target.closest("[data-close]");i
  $("#covrow").onclick=e=>{const b=e.target.closest("button[data-cov]");if(!b)return;if(b.dataset.cov==="upload")return pickProf("cov");
   PROFILE.cov=b.dataset.cov||null;kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast("تم تغيير خلفية بطاقة الحساب")};
  $("#profcovset").onclick=()=>pickProf("cov");$("#profavset").onclick=()=>pickProf("av");
- $("#profimg").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;rd(f).then(d=>{PROFILE[PROFTARGET]=d;kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast(PROFTARGET==="cov"?"تم تغيير غلاف الحساب":"تم تغيير الصورة الشخصية")})};
+ $("#profimg").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;rd(f).then(d=>openCrop(d,PROFTARGET))};
  $("#profcovrm").onclick=()=>{PROFILE.cov=null;kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast("اتزال الغلاف")};
  $("#profavrm").onclick=()=>{PROFILE.av=null;kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast("اتزالت الصورة الشخصية")};
  $("#profcovrst").onclick=()=>{PROFILE={cov:null,av:null};kset("prof:"+U,PROFILE).catch(()=>{});renderAccountExtras();toast("رجع الغلاف الافتراضي")};
