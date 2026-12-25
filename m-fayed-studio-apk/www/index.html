@@ -77,10 +77,10 @@ button.sm{padding:3px 9px;font-size:12px}
 #au .wrap{max-width:420px}
 #au .au-card{padding:26px 20px 20px;border:1px solid var(--ln);border-top:3px solid var(--au);border-radius:22px;box-shadow:0 16px 42px rgba(0,0,0,.12);gap:14px}
 #au .auhd{text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 0 6px}
-#au .aubr{font-family:"Amiri Quran","Amiri",serif;font-size:34px;font-weight:700;color:var(--em);letter-spacing:.02em;line-height:1.3}
+#au .aubr{font-family:"Amiri Quran","Amiri",serif;font-size:40px;font-weight:700;color:var(--em);letter-spacing:.02em;line-height:1.3;text-shadow:0 2px 14px rgba(0,0,0,.18)}
 #au .aubline{display:block;width:62px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--au))}
 #au .subl{margin:0;font-size:12px;line-height:1.6}
-#au .aucr{font-size:11px;letter-spacing:.03em;color:var(--em);opacity:.85;padding:0 0 2px}
+#au .aucr{font-family:"Amiri Quran","Amiri",serif;font-size:17px;font-weight:700;letter-spacing:.01em;color:var(--em);opacity:.95;padding:0 0 2px;line-height:1.5}
 #au input,#au select{min-height:46px;border-radius:12px;padding:10px 14px;font-size:14px;background:var(--pn);border:1px solid var(--ln)}
 #au input::placeholder{color:var(--mu)}
 #au button.big{min-height:50px;border-radius:14px;font-size:16px;font-weight:700}
@@ -451,7 +451,7 @@ select{display:none!important}
 </style>
 </head>
 <body>
-<div class="scrn" id="au" hidden><div class="wrap"><div class="card au-card"><div class="auhd"><div class="aubr">محراب</div><span class="aubline"></span><div class="subl aucr">مونتاج الآيات التلقائي</div></div>
+<div class="scrn" id="au" hidden><div class="wrap"><div class="card au-card"><div class="auhd"><div class="aubr">محراب</div><span class="aubline"></span><div class="aucr">مونتاج الآيات التلقائي</div></div>
 <div id="fo" style="display:flex;flex-direction:column;gap:8px"><input type="text" id="ou" placeholder="الاسم" autocomplete="username" autocapitalize="none"><input type="password" id="op" placeholder="الرقم السري" autocomplete="current-password"><button class="pri big" id="ob">دخول</button><div class="afoot"><button id="fpl">نسيت الباسورد؟</button><button id="fnew">إنشاء حساب جديد</button></div></div>
 <div id="fr" style="display:none;flex-direction:column;gap:8px"><p id="frq" style="margin:0;font-size:13px"></p><input type="text" id="ra" placeholder="الإجابة"><input type="password" id="rp1" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="rp2" placeholder="تأكيد الباسورد الجديد"><div class="seg"><button class="pri big" id="rb">تغيير الباسورد</button><button class="big" id="rc">إلغاء</button></div></div>
 <div id="fm" style="display:none;flex-direction:column;gap:8px"><input type="text" id="mu" placeholder="الاسم (3 – 24 حرف)" autocomplete="username" autocapitalize="none"><input type="password" id="mp" placeholder="الرقم السري (6 أحرف على الأقل)" autocomplete="new-password"><select id="msq"></select><input type="text" id="msa" placeholder="إجابة سؤال الأمان"><button class="pri big" id="mr">إنشاء الحساب</button><div class="afoot"><button id="fpm">نسيت الباسورد؟</button><button id="mback">رجوع للدخول</button></div></div><div id="fr2" style="display:none;flex-direction:column;gap:8px"><input type="text" id="r2u" placeholder="اسم العضو"><button id="r2n">عرض سؤال الأمان</button><div id="r2f" style="display:none;flex-direction:column;gap:8px"><p id="r2q" style="margin:0;font-size:13px"></p><input type="text" id="r2a" placeholder="الإجابة"><input type="password" id="r2p1" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="r2p2" placeholder="تأكيد الباسورد"><button class="pri big" id="r2b">تغيير الباسورد</button></div><button class="big" id="r2c">رجوع</button></div><p class="err" id="am"></p></div></div></div>
@@ -567,7 +567,8 @@ const BASM="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّح�
 const tpl=k=>k==="e"?[]:[{id:nid++,k:'v',type:'grad',src:GR[0],s:0,d:8,op:100,zoom:100,anim:"zoomin",name:"خلفية"},{...T0(),s:0,d:8,text:"",size:20}];
 const dur=()=>{if(S.vdur>0)return S.vdur;const au=S.c.filter(c=>c.k==='a');
   const end=c=>c.s+(c.k==='a'?Math.max(c.d,c.trimmed?0:(c.dd||0)):c.d);
-  return Math.max(1,...S.c.map(end),au.length?1:5)},fm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),$$=s=>[...document.querySelectorAll(s)];
+  return Math.max(1,...S.c.map(end),au.length?1:5)},fm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),
+  maxEnd=()=>Math.max(.3,...S.c.map(c=>c.s+c.d)),$$=s=>[...document.querySelectorAll(s)];
 const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)};
 const cur=()=>S.c.find(c=>c.id===S.sel),wmOn=()=>S.wm.on&&S.wm.text.trim()&&!(S.role!=="owner"&&S.sub);
 const A=new Map(),rd=f=>new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result);x.readAsDataURL(f)});
@@ -1141,8 +1142,16 @@ async function tapSync(c){
   const mkPlan=j=>basePlan.filter(([a,b])=>b>j).map(([a,b])=>[Math.max(a,j),b]);
   let taps=[],clears=[],plan=mkPlan(0),idx=0,mx=0,H=[],paused=false;
   const prev={words:c.words,clears:c.clears,d:c.d,manual:c.manual,text:c.text,ayahStep:c.ayahStep,tapStep:c.tapStep};
-  const st=Math.max(0,(au.off||0)+(c.s-au.s)),a=new Audio(au.src);try{a.currentTime=st}catch{}
-  const ov=E(`<div id="tswrap" style="position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;padding:16px;text-align:center;overflow:auto"><div style="width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:8px"><b style="font-size:16px;color:#fff">المزامنة اليدوية · تايم لاين واحد</b><button type="button" id="tsclose" aria-label="إغلاق بدون مزامنة" style="background:#fff;color:#1d1538;border:1px solid #cfc4e8;padding:6px 14px;font-size:18px;font-weight:800;border-radius:10px">✕</button></div><div id="tsw" dir="rtl" style="font-size:28px;font-weight:700;line-height:1.8;min-height:1.8em;font-family:'${c.font}',serif"></div><div id="tsx" dir="rtl" style="font-size:15px;color:#aaa;min-height:1.3em;font-family:'${c.font}',serif"></div><div style="font-size:12px;color:#aaa" id="tsn"></div><button class="pri big" id="tsgo">▶ ابدأ</button><div id="tsrun" style="display:none;flex-direction:column;align-items:center;gap:8px;width:100%"><button class="big" id="tstap" style="width:100%;max-width:320px;padding:30px;font-size:18px">اضغط هنا مع كل ظهور (${stepLbl})</button><button class="sm" id="tspa" style="padding:8px 18px;font-size:14px">⏸ إيقاف التلاوة</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button class="sm" id="tsb1">↩ رجّع آخر ضغطة</button><button class="sm" id="tsrep1">↩ كرّر كلمة واحدة</button><button class="sm" id="tsb0">⏮ كرّر الآية من الأول</button><button class="sm" id="tsclr">◌ امسح النص دلوقتي</button></div><div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap"><input type="number" id="tsn2" value="2" min="1" style="width:60px;text-align:center"><button class="sm" id="tsb2">↩ كرّر آخر N كلمة</button></div><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="sm" id="tsedit">${ic("text",13)} تعديل التوقيتات والمسح</button><button class="sm pri" id="tsok">✔ حفظ وخروج</button></div><div id="tspanel" hidden style="width:100%;max-width:360px;max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--pn);border-radius:10px;font-size:12px;color:var(--tx)"></div><div style="font-size:12px;color:#e8e1f5;max-width:380px">كل ضغطة بتيجي بـ ${stepLbl} بالترتيب اللي نسختها، ونفس الكلمات بالظبط هتظهر في صفحة المعاينة. الحد الأقصى هو العدد اللي حطيته تحت، والقصّ بيحصل عند سكتات القارئ عشان آخر كلمة وقف عليها تفضل في الشاشة واللي بعدها تظهر مع أول كلامه. أول كلمة بتبدأ من أول علامة التايم لاين على طول.. لما القارئ يعيد آية أو كلمة: اضغط «كرّر» وقتها، فالنص بيختفي وبعدين بيتكتب من جديد في وقته لوحده من غير ما يقع تحت الكلام التاني. علامة ✕ فوق بتقفل من غير ما تحفظ أي مزامنة.</div></div>`);
+  const clipStart=Math.max(0,(au.off||0)+(c.s-au.s));
+  const st=(au.syncEnd!=null&&au.syncEnd>clipStart+.05&&c.s>=au.syncEnd-.15)?+au.syncEnd.toFixed(2):clipStart;
+  const a=new Audio(au.src);try{a.currentTime=st}catch{}
+  const bgImg=S.c.filter(x=>x.k==='v'&&x.type==='img').sort((x,y)=>x.s-y.s).find(x=>x.s<=c.s&&x.s+x.d>c.s)||S.c.find(x=>x.k==='v'&&x.type==='img');
+  const ov=E(`<div id="tswrap" style="position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#fff;padding:14px;text-align:center;overflow:auto"><div style="width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:8px"><b style="font-size:15px;color:#fff">المزامنة اليدوية${st>clipStart+.05?' · من '+fm(st):''}</b><button type="button" id="tsclose" aria-label="إغلاق بدون مزامنة" style="background:#fff;color:#1d1538;border:1px solid #cfc4e8;padding:6px 14px;font-size:18px;font-weight:800;border-radius:10px">✕</button></div>
+  <div id="tsprev" title="اضغط هنا مع كل ظهور" style="width:100%;max-width:440px;aspect-ratio:16/9;min-height:180px;border-radius:14px;border:2px solid var(--au);background:${bgImg&&bgImg.src?`url("${bgImg.src}") center/cover,#101820`:'#101820'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;cursor:pointer;user-select:none;touch-action:manipulation;box-shadow:0 6px 26px rgba(0,0,0,.45)">
+    <div id="tsw" dir="rtl" style="font-size:clamp(22px,6vw,30px);font-weight:700;line-height:1.7;min-height:1.7em;font-family:'${c.font}',serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9)"></div>
+    <small id="tshint" style="color:#f3d98a;font-size:12px;font-weight:700">لما الآية أو الكلمة تبدأ، اضغط على المعاينة</small>
+  </div>
+  <div id="tsx" dir="rtl" style="font-size:14px;color:#ddd;min-height:1.3em;font-family:'${c.font}',serif"></div><div style="font-size:12px;color:#aaa" id="tsn"></div><button class="pri big" id="tsgo">▶ ابدأ</button><div id="tsrun" style="display:none;flex-direction:column;align-items:center;gap:7px;width:100%"><button class="sm" id="tstap" style="width:100%;max-width:320px;padding:12px;font-size:14px">أو اضغط هنا مع كل ظهور (${stepLbl})</button><button class="sm" id="tspa" style="padding:8px 18px;font-size:13px">⏸ إيقاف التلاوة</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button class="sm" id="tsb1">↩ رجّع آخر ضغطة</button><button class="sm" id="tsrep1">↩ كرّر كلمة واحدة</button><button class="sm" id="tsb0">⏮ كرّر الآية من الأول</button><button class="sm" id="tsclr">◌ امسح النص دلوقتي</button></div><div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap"><input type="number" id="tsn2" value="2" min="1" style="width:60px;text-align:center"><button class="sm" id="tsb2">↩ كرّر آخر N كلمة</button></div><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="sm" id="tsedit">${ic("text",13)} تعديل التوقيتات والمسح</button><button class="sm pri" id="tsok">✔ حفظ وخروج</button></div><div id="tspanel" hidden style="width:100%;max-width:360px;max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--pn);border-radius:10px;font-size:12px;color:var(--tx)"></div><div style="font-size:12px;color:#e8e1f5;max-width:380px">اضغط «ابدأ»، وبعدين كل ما الآية أو الكلمة تظهر في الصوت دوس على <b>المعاينة</b> فوق (أو زر الضغط تحت). الضغطة الأولى هي بداية التايم لاين والضغطة الأخيرة هي نهايته، فالتايم اللي بعده يكمّل من آخر كلمة قرأها القارئ من غير ما يرجع لأول الصوت. لما القارئ يعيد آية أو كلمة: اضغط «كرّر» وقتها، فالنص بيختفي وبعدين بيتكتب من جديد. علامة ✕ فوق بتقفل من غير ما تحفظ أي مزامنة.</div></div>`);
   document.body.appendChild(ov);const q=i=>ov.querySelector(i);
   const now=()=>Math.max(0,+((a.currentTime||0)-st).toFixed(2));
   const upd=()=>{const g=plan[0],g2=plan[1];
@@ -1152,10 +1161,20 @@ async function tapSync(c){
     if(!q("#tspanel").hidden)panel()};
   const commit=()=>{const n=taps.length,L=[],T=[];taps.forEach((r,k)=>T.push(k?Math.max(r.t,T[k-1]+.05):0));
     const rs=[];taps.forEach((r,k)=>{if(k+1<n)rs.push((T[k+1]-T[k])/wts(words.slice(r.a,r.b)).reduce((x,y)=>x+y,0))});rs.sort((x,y)=>x-y);const rt=rs.length?rs[rs.length>>1]:.15;
-    taps.forEach((r,k)=>{const ws=words.slice(r.a,r.b),wt=wts(ws),W=wt.reduce((x,y)=>x+y,0),last=k+1>=n,full=last?Math.max(T[k]+.3,c.d):T[k+1],e=last?Math.min(full,T[k]+Math.max(.3,rt*W)):full;let t=T[k];
-      ws.forEach((w,j)=>{const x=(e-T[k])*wt[j]/W,o={w,t0:+t.toFixed(2),t1:+(t+x).toFixed(2),i:r.a+j,g0:r.a,g1:r.b};if(j===0&&c.style==="word")o.gs=1;L.push(o);t+=x});if(last)L[L.length-1].t1=+full.toFixed(2)});
+    taps.forEach((r,k)=>{const ws=words.slice(r.a,r.b),wt=wts(ws),W=wt.reduce((x,y)=>x+y,0),last=k+1>=n,e=last?Math.min(T[k]+Math.max(.35,rt*W),Math.max(T[k]+.35,au.s+au.d-st-T[k])):T[k+1];let t=T[k];
+      ws.forEach((w,j)=>{const x=(e-T[k])*wt[j]/W,o={w,t0:+t.toFixed(2),t1:+(t+x).toFixed(2),i:r.a+j,g0:r.a,g1:r.b};if(j===0&&c.style==="word")o.gs=1;L.push(o);t+=x});if(last&&L.length)L[L.length-1].t1=+e.toFixed(2)});
     c.words=L;c.clears=clears.slice().sort((x,y)=>x-y).map(x=>+Math.max(0,x).toFixed(2));c.manual=true;c.tapStep=true;c.ayahStep=false;c.maxw=cap;c.text=words.join(" ");
-    const lastEnd=L.length?L[L.length-1].t1:0;c.d=+Math.min(Math.max(c.d,au.s+au.d-c.s),Math.max(c.d,lastEnd+.3)).toFixed(2);
+    // آخر ضغطة هي نهاية التايم لاين: النص والصوت يتقصّوا عند آخر كلمة من غير وقت زائد
+    const lastEnd=L.length?L[L.length-1].t1:0;
+    c.d=+Math.max(.3,lastEnd).toFixed(2);
+    const absEnd=st+lastEnd;
+    au.syncEnd=+Math.max(au.syncEnd||0,absEnd).toFixed(2);
+    const oldEnd=Math.max(absEnd,maxEnd());
+    S.c.forEach(x=>{if(x!==c&&x.k==='t'&&x.s>=c.s&&x.s+x.d>absEnd+.05){
+      const nd=Math.max(.3,Math.min(x.d,absEnd-x.s));if(nd<x.d){x.d=+nd.toFixed(2);x.words=x.words&&x.words.filter(w=>w.t0<nd)}}});
+    au.d=+Math.min(au.d,Math.max(.3,absEnd-au.s)).toFixed(2);au.trimmed=1;
+    if(!S.vdur||S.vdur>absEnd+.2){S.vdur=+Math.max(.3,absEnd).toFixed(2);try{syncVds()}catch{}}
+    else if(S.vdur>oldEnd+.2){S.vdur=+Math.max(.3,oldEnd).toFixed(2);try{syncVds()}catch{}}
     touch();frame()};
   const snap=()=>H.push({taps:taps.map(x=>({...x})),clears:clears.slice(),idx,plan,tl:taps.length,mx});
   const mark=rewind=>{snap();const t=now();clears.push(t);
@@ -1177,17 +1196,22 @@ async function tapSync(c){
     if(sh0)sh0.onclick=()=>{snap();taps.forEach(r=>r.t=Math.max(0,+(r.t-.1).toFixed(2)));clears=clears.map(x=>Math.max(0,+(x-.1).toFixed(2)));commit();upd()};
     if(sh1)sh1.onclick=()=>{snap();taps.forEach(r=>r.t=+(r.t+.1).toFixed(2));clears=clears.map(x=>+(x+.1).toFixed(2));commit();upd()};
   };
-  const finish=()=>{a.pause();commit();dock();toast("تمت المزامنة اليدوية"+(c.clears.length?" (بالتكرار والمسح)":""));setTimeout(()=>ov.remove(),250)};
+  const finish=()=>{a.pause();commit();dock();cleanScr();toast("تمت المزامنة اليدوية"+(c.clears.length?" (بالتكرار والمسح)":""));setTimeout(()=>ov.remove(),250)};
   q("#tsgo").onclick=()=>{a.currentTime=st;a.play().catch(()=>{});q("#tsgo").style.display="none";q("#tsrun").style.display="flex"};
   q("#tspa").onclick=()=>{paused=!paused;if(paused)a.pause();else a.play().catch(()=>{});q("#tspa").textContent=paused?"▶ كمّل التلاوة":"⏸ إيقاف التلاوة"};
-  q("#tstap").onclick=()=>{if(paused)return toast("التلاوة واقفة — دوس «كمّل التلاوة» الأول");const g=plan[0];if(!g)return;snap();taps.push({a:g[0],b:g[1],t:now()});plan=plan.slice(1);idx=g[1];mx=Math.max(mx,idx);upd();if(!plan.length)finish()};
+  const tap=()=>{if(paused)return toast("التلاوة واقفة — دوس «كمّل التلاوة» الأول");const g=plan[0];if(!g)return;snap();taps.push({a:g[0],b:g[1],t:now()});plan=plan.slice(1);idx=g[1];mx=Math.max(mx,idx);upd();if(!plan.length)finish()};
+  q("#tstap").onclick=tap;
+  q("#tsprev").onclick=tap;
+  const scr=$("#scr"),scrTap=()=>{if(ov.isConnected&&!q("#tsrun").hidden)tap()};
+  if(scr)scr.addEventListener("click",scrTap);
+  const cleanScr=()=>{if(scr)scr.removeEventListener("click",scrTap)};
   q("#tsb1").onclick=()=>{const h=H.pop();if(!h)return;taps=h.taps;clears=h.clears;idx=h.idx;plan=h.plan;mx=h.mx;commit();upd()};
   q("#tsb2").onclick=()=>{const n=Math.max(1,+q("#tsn2").value||1);if(idx>0)mark(Math.max(0,idx-n))};
   q("#tsb0").onclick=()=>{if(idx>0)mark(0)};
   q("#tsrep1").onclick=()=>{if(idx>0)mark(Math.max(0,idx-1))};
   q("#tsclr").onclick=()=>mark(null);
   q("#tsedit").onclick=()=>{const p=q("#tspanel");p.hidden=!p.hidden;if(!p.hidden)panel()};
-  const cancel=()=>{a.pause();Object.assign(c,prev);touch();frame();ov.remove();toast("اتقفل من غير مزامنة")};
+  const cancel=()=>{a.pause();cleanScr();Object.assign(c,prev);delete au.syncEnd;touch();frame();ov.remove();toast("اتقفل من غير مزامنة")};
   q("#tsclose").onclick=cancel;
   q("#tsok").onclick=finish;
   upd();
@@ -1811,7 +1835,7 @@ async function asrLoad(onProg){
   if(!navigator.onLine)return null;
   const model=LS("mf_asr")||"Xenova/whisper-base";
   const b=$("#wzast");if(b)b.textContent="جاري تجهيز المزامنة…";
-  if(onProg)onProg("جاري تجهيز المزامنة…",9);
+  if(onProg)onProg("جاري تجهيز مزامنة الصوت…",9);
   if(!ASR_LIB){
     for(const u of ["https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2","https://unpkg.com/@xenova/transformers@2.17.2"]){
       try{ASR_LIB=await import(u);break}catch{}
@@ -1821,7 +1845,7 @@ async function asrLoad(onProg){
   ASR_LIB.env.allowLocalModels=false;ASR_LIB.env.useBrowserCache=true;
   try{
     ASRM=await ASR_LIB.pipeline("automatic-speech-recognition",model,{quantized:true,progress_callback:p=>{
-      if(p.status==="progress"){const pc=Math.round(p.progress||0);const b=$("#wzast");if(b)b.textContent="جاري تجهيز المزامنة… "+pc+"%";if(onProg)onProg("جاري تجهيز المزامنة…",10+pc*.22)}
+      if(p.status==="progress"){const pc=Math.round(p.progress||0);const b=$("#wzast");if(b)b.textContent="جاري تجهيز مزامنة الصوت… "+pc+"%";if(onProg)onProg("جاري تجهيز مزامنة الصوت… "+pc+"%",10+pc*.22)}
     }});
     LS("mf_offmodel",model);
   }catch(e){
@@ -1854,7 +1878,7 @@ async function transcribe(src,a,b,onProg){
     let chunks=TCH.get(ck);
     if(!chunks){
       const b0=$("#wzast");if(b0)b0.textContent="لحظات… ("+(k+1)+"/"+parts+")";
-      if(onProg)onProg("لحظات…",35+36*(k+1)/parts);
+      if(onProg)onProg("جاري الاستماع للتلاوة… ("+(k+1)+"/"+parts+")",35+36*(k+1)/parts);
       await new Promise(r=>setTimeout(r,0));
       const o=await M(await pcm16(src,s,e),{language:"arabic",task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:3});
       chunks=(o&&o.chunks&&o.chunks.length)?o.chunks:[{text:o&&o.text||"",timestamp:[0,e-s]}];
@@ -2105,12 +2129,12 @@ async function buildClips(o,onProg){
       return{s:0,e:+Math.max(.5,ad).toFixed(2),words:ws}});
   }else{
     if(onProg)onProg("جاري تجهيز المزامنة…",30);
-    try{envRes=await alignUnits({...au,d:o.adur},units,0,o.adur);if(onProg)onProg("لحظات…",60)}catch{}
+    try{envRes=await alignUnits({...au,d:o.adur},units,0,o.adur);if(onProg)onProg("جاري تحليل التلاوة…",60)}catch{}
     if(wantAsr){
       // أولًا المزامنة بالنت (الأدق)، ولو مفيش نت يشتغل النموذج المحمّل محليًا بس لما المستخدم يكون حمّله
       if(!navigator.onLine)window.__asrOffline=true;
       try{
-        res=await asrAlign({...o,tight:true},units,envRes,p=>onProg&&onProg("لحظات…",60+18*p));
+        res=await asrAlign({...o,tight:true},units,envRes,p=>onProg&&onProg("جاري مزامنة الآيات مع الصوت…",60+18*p));
         asr=!!res;
         window.__asrOffline=!!window.__asrOffline;
         if(window.__asrOffline&&res)window.__asrNotice="ما فيش نت · النموذج المحمّل هيعمل أوف لاين ودقته أقل — وصل النت للحصول على نتيجة أفضل";
@@ -2167,19 +2191,27 @@ async function runBuild(fn){
     <div style="color:var(--au);font-weight:700;font-size:15px">${ic("spark",18)} انتظر حتى يتم عمل الفيديو الخاص بك</div>
     <div id="mfbstep" style="font-size:13px;color:var(--tx)">لحظات…</div>
     <div style="height:9px;border-radius:99px;background:var(--pn2);overflow:hidden"><div id="mfbfill" style="height:100%;width:6%;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--au));transition:width .25s"></div></div>
-    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu)"><span id="mfbpct">6%</span><span id="mfbeta">متبقي نحو لحظات…</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--tx)"><span id="mfbpct">6%</span><span id="mfbeta">متبقي نحو لحظات…</span></div>
+    <div style="font-size:11px;color:var(--mu);line-height:1.6">الشاشة هتفضل ظاهرة لحد ما الفيديو يتعمل بالكامل، مش هتختفي في نص الطريق</div>
     <button type="button" class="sm" id="mfbx">إلغاء</button></div></div>`);
   document.body.appendChild(ov);
   const st=ov.querySelector("#mfbstep"),fill=ov.querySelector("#mfbfill"),pctEl=ov.querySelector("#mfbpct"),eta=ov.querySelector("#mfbeta");
-  let pct=6,lastStep="لحظات…",lastP=6,lastT=Date.now(),rate=0;
+  let pct=6,shown=6,lastStep="لحظات…",lastP=6,lastT=Date.now(),rate=0,lastBeat=Date.now(),done=false;
   const isCancel=()=>ov.dataset.cancel==="1";
-  const paint=()=>{const now=Date.now(),stall=(now-lastT)/1000;
-    st.textContent=lastStep;fill.style.width=Math.min(98,pct)+"%";pctEl.textContent=Math.round(Math.min(98,pct))+"%";
+  const paint=()=>{const now=Date.now();
+    if(!done&&pct<95){const wait=(now-lastBeat)/1000;
+      if(wait>2)pct=Math.min(95,pct+Math.min(6,wait*.8));else if(wait>.4)pct=Math.min(95,pct+.25);
+      lastBeat=now}
+    const disp=done?100:Math.min(99,Math.floor(pct));
+    shown=Math.max(shown,disp);
+    st.textContent=lastStep;fill.style.width=disp+"%";pctEl.textContent=disp+"%";
     if(pct>lastP+.3){const inst=(pct-lastP)/Math.max(.2,(now-lastT)/1000);rate=rate?rate*.6+inst*.4:inst;lastP=pct;lastT=now}
-    eta.textContent=pct>=99?"على وشك الانتهاء…":(rate>.05?"متبقي نحو "+Math.min(1200,Math.max(1,Math.ceil((100-pct)/rate)))+" ثانية":"متبقي نحو لحظات…")};
-  const set=(msg,p)=>{lastStep=msg;if(p!=null)pct=Math.max(pct,Math.min(99,p));paint()};
+    eta.textContent=done?"تم بنسبة 100% — جاري فتح المحرر…":(disp>=95?"على وشك الانتهاء…":(rate>.05?"متبقي نحو "+Math.min(1200,Math.max(1,Math.ceil((100-disp)/rate)))+" ثانية":"جاري العمل…"))};
+  const set=(msg,p)=>{lastStep=msg;if(p!=null)pct=Math.max(pct,Math.min(99,p));lastBeat=Date.now();paint()};
   const iv=setInterval(paint,250);paint();
-  try{const res=await fn(set,isCancel);if(isCancel())throw new Error("__cancel__");set("اتعمل المشروع — جاري فتح المحرر…",100);return res}
+  try{const res=await fn(set,isCancel);if(isCancel())throw new Error("__cancel__");
+    done=true;set("اتعمل المشروع — جاري فتح المحرر…",100);paint();
+    await new Promise(r=>setTimeout(r,300));return res}
   finally{clearInterval(iv);ov.remove()}
 }
 function oneMode(){const v=$("#wzst")&&$("#wzst").value;return v==="hl1"||v==="wordM"}
@@ -2193,9 +2225,9 @@ async function buildAuto(){
   const id=Date.now().toString(36),now=Date.now(),ix=LS("mf_idx:"+U)||[],aw={...o};delete aw.imgs;delete aw.aud;delete aw.adur;
   let sync;try{sync=await runBuild(async(set,isCancel)=>{
     P={id,name:AWname||"مشروع آية",created:now,opened:now,ri:NR,aw};
-    set("لحظات…",18);
+    set("جاري تجهيز الصور والصوت…",18);
     const r=await buildClips(o,set);if(isCancel())throw new Error("__cancel__");
-    set("لحظات…",88);
+    set("جاري ترتيب المشروع…",88);
     ix.push({id,name:P.name,created:now,opened:now,ri:NR});LS("mf_idx:"+U,ix);await kset("p:"+U+":"+id,{c:S.c,vd:S.vdur,aw});
     set("اتحفظ المشروع…",94);return r})}catch(e){if(e&&/__cancel__/.test(e.message||"")){toast("تم إلغاء إنشاء المشروع");return}throw e}
   if(!sync)return;
