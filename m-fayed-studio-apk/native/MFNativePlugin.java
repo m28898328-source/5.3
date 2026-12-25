@@ -32,6 +32,31 @@ public class MFNativePlugin extends Plugin {
     private final Map<String, OutputStream> outs = new HashMap<>();
     private final Map<String, Uri> uris = new HashMap<>();
     private final Map<String, File> files = new HashMap<>();
+    private static final int NOTIF_REQ = 9101;
+    private PluginCall pendingNotifCall;
+
+    // ===== إذن الإشعارات عند أول دخول للتطبيق (أندرويد 13+) =====
+    @PluginMethod
+    public void askNotifications(PluginCall call) {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (getContext().checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                call.resolve(new JSObject().put("status", "granted"));
+            } else {
+                pendingNotifCall = call;
+                getActivity().requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, NOTIF_REQ);
+            }
+            return;
+        }
+        call.resolve(new JSObject().put("status", "granted"));
+    }
+
+    public void onNotifResult(int req, String[] permissions, int[] grantResults) {
+        if (req != NOTIF_REQ || pendingNotifCall == null) return;
+        boolean ok = grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        pendingNotifCall.resolve(new JSObject().put("status", ok ? "granted" : "denied"));
+        pendingNotifCall = null;
+    }
 
     // ===== اختيار صوت من برنامج الصوت/الموسيقى بتاع الجهاز =====
     @PluginMethod

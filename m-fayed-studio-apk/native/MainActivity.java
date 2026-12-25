@@ -9,4 +9,11 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(MFNativePlugin.class);
         super.onCreate(savedInstanceState);
     }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        MFNativePlugin p = getPlugin(MFNativePlugin.class);
+        if (p != null) p.onNotifResult(requestCode, permissions, grantResults);
+    }
 }

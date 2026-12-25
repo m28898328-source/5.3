@@ -62,6 +62,12 @@ jobs:
         run: npx cap add android
         working-directory: ${{ env.PROJECT_DIR }}
 
+      - name: Add notification permission
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q "POST_NOTIFICATIONS" "$M" || sed -i '/<manifest /a\    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />' "$M"
+        working-directory: ${{ env.PROJECT_DIR }}
+
       - name: Copy native files
         run: |
           D=android/app/src/main/java/com/mfayed/studio
