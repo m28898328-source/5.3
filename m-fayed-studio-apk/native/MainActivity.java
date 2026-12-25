@@ -13,7 +13,9 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        MFNativePlugin p = getPlugin(MFNativePlugin.class);
-        if (p != null) p.onNotifResult(requestCode, permissions, grantResults);
+        com.getcapacitor.PluginHandle h = getBridge().getPlugin("MFNative");
+        if (h != null && h.getInstance() instanceof MFNativePlugin) {
+            ((MFNativePlugin) h.getInstance()).onNotifResult(requestCode, permissions, grantResults);
+        }
     }
 }
