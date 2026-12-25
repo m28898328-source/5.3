@@ -1164,17 +1164,16 @@ async function tapSync(c){
     taps.forEach((r,k)=>{const ws=words.slice(r.a,r.b),wt=wts(ws),W=wt.reduce((x,y)=>x+y,0),last=k+1>=n,e=last?Math.min(T[k]+Math.max(.35,rt*W),Math.max(T[k]+.35,au.s+au.d-st-T[k])):T[k+1];let t=T[k];
       ws.forEach((w,j)=>{const x=(e-T[k])*wt[j]/W,o={w,t0:+t.toFixed(2),t1:+(t+x).toFixed(2),i:r.a+j,g0:r.a,g1:r.b};if(j===0&&c.style==="word")o.gs=1;L.push(o);t+=x});if(last&&L.length)L[L.length-1].t1=+e.toFixed(2)});
     c.words=L;c.clears=clears.slice().sort((x,y)=>x-y).map(x=>+Math.max(0,x).toFixed(2));c.manual=true;c.tapStep=true;c.ayahStep=false;c.maxw=cap;c.text=words.join(" ");
-    // آخر ضغطة هي نهاية التايم لاين: النص والصوت يتقصّوا عند آخر كلمة من غير وقت زائد
+    // آخر ضغطة هي نهاية التايم لاين لهذا المقطع من غير ذيل زائد، والصوت يفضل كامل عشان المقطع اللي بعده يكمّل منه
     const lastEnd=L.length?L[L.length-1].t1:0;
     c.d=+Math.max(.3,lastEnd).toFixed(2);
     const absEnd=st+lastEnd;
     au.syncEnd=+Math.max(au.syncEnd||0,absEnd).toFixed(2);
-    const oldEnd=Math.max(absEnd,maxEnd());
-    S.c.forEach(x=>{if(x!==c&&x.k==='t'&&x.s>=c.s&&x.s+x.d>absEnd+.05){
-      const nd=Math.max(.3,Math.min(x.d,absEnd-x.s));if(nd<x.d){x.d=+nd.toFixed(2);x.words=x.words&&x.words.filter(w=>w.t0<nd)}}});
-    au.d=+Math.min(au.d,Math.max(.3,absEnd-au.s)).toFixed(2);au.trimmed=1;
-    if(!S.vdur||S.vdur>absEnd+.2){S.vdur=+Math.max(.3,absEnd).toFixed(2);try{syncVds()}catch{}}
-    else if(S.vdur>oldEnd+.2){S.vdur=+Math.max(.3,oldEnd).toFixed(2);try{syncVds()}catch{}}
+    const hasLaterText=S.c.some(x=>x!==c&&x.k==='t'&&x.s>=c.s+c.d-.1);
+    if(!hasLaterText){
+      // آخر مقطع: قصّ الخلفيات الذائلة ومدة المشروع عند آخر ضغطة، والصوت الأصلي يفضل كامل
+      S.c.forEach(x=>{if(x!==c&&x!==au&&x.s>=c.s&&x.s+x.d>absEnd+.05)x.d=+Math.max(.3,absEnd-x.s).toFixed(2)});
+      S.vdur=+Math.max(.3,absEnd).toFixed(2);try{syncVds()}catch{}}
     touch();frame()};
   const snap=()=>H.push({taps:taps.map(x=>({...x})),clears:clears.slice(),idx,plan,tl:taps.length,mx});
   const mark=rewind=>{snap();const t=now();clears.push(t);
@@ -1197,14 +1196,14 @@ async function tapSync(c){
     if(sh1)sh1.onclick=()=>{snap();taps.forEach(r=>r.t=+(r.t+.1).toFixed(2));clears=clears.map(x=>+(x+.1).toFixed(2));commit();upd()};
   };
   const finish=()=>{a.pause();commit();dock();cleanScr();toast("تمت المزامنة اليدوية"+(c.clears.length?" (بالتكرار والمسح)":""));setTimeout(()=>ov.remove(),250)};
-  q("#tsgo").onclick=()=>{a.currentTime=st;a.play().catch(()=>{});q("#tsgo").style.display="none";q("#tsrun").style.display="flex"};
   q("#tspa").onclick=()=>{paused=!paused;if(paused)a.pause();else a.play().catch(()=>{});q("#tspa").textContent=paused?"▶ كمّل التلاوة":"⏸ إيقاف التلاوة"};
-  const tap=()=>{if(paused)return toast("التلاوة واقفة — دوس «كمّل التلاوة» الأول");const g=plan[0];if(!g)return;snap();taps.push({a:g[0],b:g[1],t:now()});plan=plan.slice(1);idx=g[1];mx=Math.max(mx,idx);upd();if(!plan.length)finish()};
+  const startPlay=()=>{a.currentTime=st;a.play().catch(()=>{});q("#tsgo").style.display="none";q("#tsrun").style.display="flex"};
+  q("#tsgo").onclick=startPlay;
+  const tap=()=>{if(q("#tsgo").style.display!=="none")startPlay();
+    if(paused)return toast("التلاوة واقفة — دوس «كمّل التلاوة» الأول");const g=plan[0];if(!g)return;snap();taps.push({a:g[0],b:g[1],t:now()});plan=plan.slice(1);idx=g[1];mx=Math.max(mx,idx);upd();if(!plan.length)finish()};
   q("#tstap").onclick=tap;
   q("#tsprev").onclick=tap;
-  const scr=$("#scr"),scrTap=()=>{if(ov.isConnected&&!q("#tsrun").hidden)tap()};
-  if(scr)scr.addEventListener("click",scrTap);
-  const cleanScr=()=>{if(scr)scr.removeEventListener("click",scrTap)};
+  const cleanScr=()=>{};
   q("#tsb1").onclick=()=>{const h=H.pop();if(!h)return;taps=h.taps;clears=h.clears;idx=h.idx;plan=h.plan;mx=h.mx;commit();upd()};
   q("#tsb2").onclick=()=>{const n=Math.max(1,+q("#tsn2").value||1);if(idx>0)mark(Math.max(0,idx-n))};
   q("#tsb0").onclick=()=>{if(idx>0)mark(0)};
