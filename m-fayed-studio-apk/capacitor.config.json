@@ -1,1 +1,8 @@
-{"appId":"com.mfayed.studio","appName":"M-Fayed Studio","webDir":"www","server":{"androidScheme":"https"}}
+{
+  "appId": "com.mfayed.studio",
+  "appName": "محراب",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

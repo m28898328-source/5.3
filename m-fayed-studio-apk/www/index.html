@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0d1513"><title>M-Fayed Studio — محرر فيديو قرآني</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0d1513"><title>محراب — مونتاج الآيات التلقائي</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic&family=Cairo:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700&family=Tajawal:wght@400;700&family=Amiri+Quran&family=Reem+Kufi&family=Aref+Ruqaa&display=swap">
 <style>
 /* لوحات الألوان السبع — تغيير الألوان فقط مع الحفاظ على تصميم التطبيق */
@@ -72,6 +72,19 @@ button.sm{padding:3px 9px;font-size:12px}
 .afoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .afoot button{background:none;border:none;color:var(--mu);text-decoration:underline;cursor:pointer;padding:2px 0;font-size:12px}
 .afoot button:last-child{color:var(--em);font-weight:700;text-decoration:none}
+/* شاشة دخول «محراب»: بدون أيقونة مكرّرة، ترويسة نصية أنيقة وحقول مريحة */
+#au{padding-top:max(28px,env(safe-area-inset-top));background:linear-gradient(180deg,var(--pb),var(--bg) 46%)}
+#au .wrap{max-width:420px}
+#au .au-card{padding:26px 20px 20px;border:1px solid var(--ln);border-top:3px solid var(--au);border-radius:22px;box-shadow:0 16px 42px rgba(0,0,0,.12);gap:14px}
+#au .auhd{text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 0 6px}
+#au .aubr{font-family:"Amiri Quran","Amiri",serif;font-size:34px;font-weight:700;color:var(--em);letter-spacing:.02em;line-height:1.3}
+#au .aubline{display:block;width:62px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--au))}
+#au .subl{margin:0;font-size:12px;line-height:1.6}
+#au .aucr{font-size:11px;letter-spacing:.03em;color:var(--em);opacity:.85;padding:0 0 2px}
+#au input,#au select{min-height:46px;border-radius:12px;padding:10px 14px;font-size:14px;background:var(--pn);border:1px solid var(--ln)}
+#au input::placeholder{color:var(--mu)}
+#au button.big{min-height:50px;border-radius:14px;font-size:16px;font-weight:700}
+#au .afoot{padding-top:4px}
 .tools{display:flex;gap:8px;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--pn);padding:2px 0 6px;touch-action:pan-x}
 .tools::-webkit-scrollbar,.dktabs::-webkit-scrollbar{display:none}
 .tools button{flex:none;min-width:94px}
@@ -414,7 +427,7 @@ select{display:none!important}
 </style>
 </head>
 <body>
-<div class="scrn" id="au" hidden><div class="wrap"><div class="card"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAABUKUlEQVR4nKWdd7wlR3Wgv6oON7w4b7KkmVEeZWmQhEAIBUSQAYMNNkIkkSyMbYxtWMxiY/Znw3ptYxzBi3MAGy8Y48UYMFEIAYogFFEcjSaHl2/s7qr9o0JX971PAm9Lb+693RVOnVynTlULQPNfuYQwVYPaop3CVAsx3YKJBqQxJBEijhCRRGtAa7QGobWpKgRCCBAarYKmhTBti9GubU1E+NDDYytV6tlnwtUw/2rtyoMQwraqy/b0aPduuELgxxPiwYMsbE1dIsgVRegSDvtca42QFgalEdq2mSt0fwirA/RKD73Sg96wOrSgnR/1EvyoDFCrIScaiA3T6Nk2TKToSHqAtNY1ZLha2v6vEUKWz8EMxP8Ung/wyFsDLCHQImBIX4lK+8IzQ0AQ17CoNGiZVFBjjSoeKoh3N2vjCYZd+zL+CmF3cLkx5AWiP4T5DsyvojqD0e5/hOtHq2LZXgBy/SQcPwfTbXQk0IWCQlFBgrAfQhppA0tgUX6C1QDl47K7kCI6rMJ4TtAV9Ne/m1rCMF7t/pMMutaeDr6XtBLBsEuGrQBsfo/pMFSmvv2wrGvQdRpJiCRSa8RyF71vgeLYatnYj6ANfmSeiafbyNM2o6ZaFHkBWVGOU1qK13uoAyXESJEKSaxaEzUq6dGq/qqPucY6howeDO3bd/V8VyPgixDI2jiqfVesYkUDgdCG8ahVD1m2/F3rqz64EB+xJIoj4pU+xaOHyZY6/CjXUzOALSGFIDllC8XWWQo0DPNqAU8ZUa0LVTUeELeiEUUpnaHcettsbbuQAWzjBcoPqRTKUMMElUJTQ0l8EYCwpk333Bj8dh/ODwngKKvq0hfxoIQdBrbOwzrOjFQRINKYWErEvnmGjx6y/lW9/Oj15EWsiMhGQuO8HeRTTbJOv0RITapHGyvNQMkj49W9MRUOpOBhhQGqZkEH38LeHdqF1oaoQhiiQimFFXtP9UYAqzcXY5xeL7Ohig5hdF25n0p77gqZU6NL+LxjWrELo9rH4cRrWFMkbjeIl7oM730CNcyf0iSszQC2YjzZJLnwZPpKoQcZwqn5McR3SNRuNDXHSgTl6z1XhLJiFIUfa0V6QommRLrWJYJdy+Edx0xSGIk35kv48VZ5IwByBJFV266DZyLUFiHDWoIJRGCKSo3jZxWhXfLN+gIlwgKcOJzqQiHSmKaG4fd2U3QHT8oE4xnAVmisn0Keu43+IEMoja40VIq1b6TynUC1B+06ZIjQ8lt7INZAcOgLVIy79n1VSR50p0tBgdJNyfu5caQSWenAe/1hIw42Hfx2iLdqWodEq4AdAhzC7vobwwCsgYfQJxgpEiBcKZCCRpKg7tvLcH5lTSaQI3ec5E80ic7bTj/LodDVBpwEO6mj/O5UuXvspWtEdTtqBmbCf3GahLCh4HEgo0JYG19ymu/XkUAYVEupyQc5+eqAndtmOG62aSQmwGTIa6VDGJoNHYJYjkQIz3BCh481LvZhfrrRj2qz6vgEoQNaYaYAF0KK6mxJa8PlSjNQBfLsE5DNZE0NMMoAWhOlMemFJ9EdZJAriJzKqo3cEkaIUP4CrFi29rGSQEhCK1H5DFi7oh0Cc+D/dUQOnbEKINrKmEZKyFeGnL6hxT++41n8zivOo9fLkEL4MkFHlqCOoiUziBGAw7GPwYNHVSi1OiBaIEQ18L0AeNyNElHXzVao6rKCfpbT2HUyMonGw1Vp1RKyveskehMN9DALkF5KZSgllYZEqSlHRuPadyy/FqYCTIzYY99xDRGB9itvlYQVGorukLe9cCcfuG4XKYpTf+U/2LvQI2rGKCexXimJoJvATI1TzWOmaFrrMdPVktA1HrUfDnF6lBtq2sND402RvVM3z2Ciio2YZKnP8O7Ha2Y81AD2QbpjI4PZFqo/ZMwoRsZfG0dpk+ss+WTEH6+dqsXWIP74Nh3xzQCLfs4fvfYC/vh15zHVFLz3U/ex93CHtJ2i1BjpCVRVxbx4syIqfXnk15i3ZJIxw6D0G6zOGY8XXYPPdedNXgiPZdXaVFX1hhRzE6TbN1J3TKWvpzVxu4Hevp68M0BEcgT4CkLGAagpbbK1Yc4ehzZ55BpvP6oFKp5dWcfPmMb4GlJAvjrk1196Jr/40jPIezlLR7t8/Nu7Ea0YpQJJFbU/AvyO+9Th4EukloQPKlT8l/qwdWDJ3LpItWrZRB3AGtPU6WPhFFKSd/uobXPIZlrxiqWrKYD01K1kWlfadEh18+nKAIRpQXtAa5R0BJF1BIjq87DtoB3niNWjc1XsMEbCNJEU5P2cZ527hd98+Zn0F3vEjYjv7Vtl/2IfGUtUOI8eYdg6XwbOVmWsgUQJjFMmRVVZyFEcCsr7Fcb1TBA4gWMEp85PIWorJtiZcA15oUhO2hSYNJBO+qPpNtm6tonwVbzsNeXWc1zoOzu7Wyq3caA7SAPP0HXmkWKRGQzM9eEx6JFbNuFmJEprpBD89kvPQAhQhYZY8tDhFURWIOtjHO1oDEPWOU2U4/Dl3IxhHOLqN2rS6lEjKrfBoSowLDXeD11Y35gmMGcCspxi3QRiquVhlq6leMcmcqUIgRyBXwfdjfo+nnudffL9B2V1OEcKuT80ERJ8zHecHyIpEVxT+2DWSop+zjN3rufZO9eRd4dE0hBqpTv0ZrCsNmZq55jQzzB0tdxYzeaYU1NhVFvPN+/qhrirXV7zCRH4VaWWWKseBOMI69h6RVEgj1/nC0i0Jmql5NMNM+UThLVHOqpzXDnsMhrov4sAAa5Jr/4DQMehQuhgju/KVx2YcdIjMJoDpXjJuRshFhSOC5Virh1DbPne82JAxXCqKapPHfQeKxUGtFNHCULKKoMGGrJyVZiH8EugVV1TwgtYGFcQ4wREj/1qGlIKNdVCpDFobX2AuUlUHAUe1XjN5KeiFUUwxhPERA1L7TlOrQYDcMhy9jNgp4rv4RFcwld1HcwPpYE05uKT1oEN9AiAXHHO9jlEK6FwzF6xvxAAXUWcMLD570KWymuMLXfM64Y/Vt7dmMb2XffFrFbAaid3LywwjhnqGlJjknTWTwHOCZybQisVSOyYhgIEV5wybbjTmYBwUA7gEvhQysyfDn+GA7FqsixaQ7IImEdiVKr9VFqTtBI2T8ZGq5meKIYF550wzdkbJ1BZgZT1VI+Am0YGHz4PKBowovteGbe9Wagy3FT2EXJxIAi2Dx38hSA4YTFapwaP1xRh+wGxEGZRam4SACkaMXoixUVD6rTwX0MgcAQoBy4C4juCi5BIiBqhR+1uFdn4OWtFm5YAVQCt0EOYlcBgjosAskKTJIq3P+cktAIpcaxrmxtjVWvI9HgIARLVPzdkjUZITRILjp9uGf6U4SDqrlvNYQrpV5H2ahMjaFmrrCupFLoZQxojmWyiI2EWEHS1XBmlqoFnCes5tFLKFKjbJlGnYEBAPeZeZXpV0xreFjpNYOsamIxwDDPFfK8AodBaYaaGkPUy3nD5Dq48ZwuDlSFpGpUYC8ctXJtVxHr8jGHw8E8DQgqK1SFpHPHuF55FsdgzpmfspUPk4phaeByVDOhC74Kqs+hXROvkIMSXMIKVxDDVQjLdKhEQTMuq5Bz/WX0eYso9kdUKYfBElHI7It2Mu2HvBdM+Qah5/FCJpIRMcfe+ZbQ1CQaFdtlW5Xz8Tbs488Q5eksDYgkyso2EjOC1gyCSxpkcCfMGWqCiEaUgEoKLTtvAH7/iHG54wem8+7pdnLi+jV9/FOEXKuOoi7Wo3/N9Vgkf+gf18qL6D2KyiRSTrQCAUKLrCiqYg+qwwVISR50nytWqmn/hQA6BqiKlilTzN8ZWC8rYgfvE3Pv8A/MILcoMW2VDw8OC42YTvvIrz+QF521hsDJgOCwQApJImr9YEEthoolaM1gd0E4jGmkcLIwFQjtKG6SAzVMNTt8yTRprzt48wWwzrVFDgNCUXBE24sbjcF8tEMYlROg0hrRwGmScQLVThLz4FK0bsVnyDRvweiRwNNzKU0jMCuEtop2d8yra1g3KBujzHO5mDkCQ6OHAGIdl/5BKQMk0QCIEt/3K0zlr6wT9oSKWZaRPaU2SxiAj/uY7+/jwjbu584kldFaY+m6FKIqYacdcd8kJnLhpHf/jX75PHpXQh8qiXAzT1oIJ8qUex22e4qPXX8yP/+5XIYmIGnHV2no9r9GqXHwy7QR22HVotbXPdaTsM0RrpW6JmJJGgwwhLz1duxWisGOfouQIaEW/zKAJALe2srIY5e+LEuhQuh2DWYKUYiRKIH3RMqnTM1CN5/xl70dCMOhm/PgFm/i/N1xAt5NZBggYGqM14okUNVDcsWeZ2x5fZM9ij0GmWD8Rc/rmaZ595ibWt1J2vf/r3H9gmSSNrFkppbOOaB9uF5DGkp1zk3x/3wJRJG1cIkRUSKwS8dqbTFE17NoISCgPZTLJGBy6unXnQGuEvOwMHeahiRAI11ZIRA93XQsEXTuVXjMLZhyBSrO/RVighsnIEixXgbaomJOa5DsAhJkFDDoZH3zZ6bzjmpPpWHsfhXYFow2iSBI1EhMk8ggC0oiir3nOh77NN35wmOZESl6oapkxYGgoV+Uw8EdBuXK52lUICaZDBVwusVcIGfbpNttQ1ZIhU3itEVQUAkkkrfS7dK7yYdX1pYK0sSMm9Ehd+eC3K+ik3js3ARM55pGCvDdkx4ZJfuzsE8iXe8ZRs2V0qBH8ZynVYJJY0nbCf/vsw3z4K7uZmEqIpSArFIVSJvahlQ0TQ9bP6K8M6C71GayYDRd7Dve5+g++ZYg/mVIo7ZnQRP5KhnQBoREtAyTWyQyVYB13lXEEbWshAlKE9CjrVFcRaz1UcFtyj5CS2GsXL8FiDIRjOg5FPtDgTqLLrVYlkQ2DOra2TBR8CguMlhAJ2DjT5JeecwrP3DHDA3uPsqc7ZJjrsrq/JKW4hHg1iEvSmF/41IPcfbDDb15zIptmmzAsKHJFYaM2zmtPkggaEWoIH/vOPv77v93P3oUBrakGhU2N82Oo9mTGKo0zILTThJqKKRcljoWLGAmN1hZ7wvpCzua7WZMSQbItI/JXoYmu3w/9lUClCBDyyrO0zswKoCiZY5QJnoTDHLdrT8uadIbN1bnY/XRawfadonnjpSfxgZefx1RL8OffPMgH/u27HOhkCEng1Qqq6VblM6HL3URCwKCbccKGFm9++lZectYGTl/fYKIRQRQBkmGmeWyxz1ceXuLvbt/PrY/OQyxpJpEh/ghmy9+eeZ0qdxygqxnDYbg9VOcjKHdtAShzozQZojQZ4xy9ur9Q+eLa1BBLywB5UdUO7qujn6aqpmvawN9yX+qzhEq1kJGsFNT0osZsRBku9Xjt5Sfx3LM2c/2f30oy0/AegzMBaykrR4PwiiT0MgWDgqQVc9K6BsfPNphMI7q5Zv/igN1LfXorGSSSZiNGa42yJrKSNi4ElZmKo4WqdaoDsxoa9orTFzQQPAqJrMO6jpjjfALHlwFjjLop2gT+ogghrzpb6yz3HsCIPfJqKNDz7rn7Kuy4hSFcJTYQFg9tVp16gVZx/FYozeapJhvbDe7Zv0DaTCh8Fo+zOQJkOdjKbMS1a8fgtEEkJblSZHlhpr/+gSCOI5LI7GVUYdAuTAt3iNVBHMMROnTmHCfaKZuDReASZbUv5glacdQCxgi1S+C0V2gWNqadDQrIXutbJBEiChig4pWOOBvjpN5Jo3FyIikY5KOLSmYziQ7asYiRVnUGbYUgaz9+TSQlZjexLVczQ9U5cQCqp3+Qmm2dKikApZFS+noGb3pEYwZ0ryE8lEAn3TWpr8coCNS7I6YwzniZoeoVQjUjWGlQrv5aTFCCVoEx0BgajYgjmxEUYqvu+devEBEYuFVvyEkbpvjJC3ZQrAzK6qKkt4nS2XBXJCAvTPZRJD1B/MzAFhVCIKWRSnPf1C9XAe0Srftz/UhsalYJg/PapRQIO5soukO0EBRoCiFQQpRM6du2sMgANjcUd98Gvnyipiz7K8deakUfELP5+7qbVaOZ3ikK6SqCwRCUCzg0mHVUiIVLRyuJ4p7Enph11V7VHrYPbW0ffiCxEGxa1+SXX7CTS3fMcftD+3iipxgWqmQkPy2yPCslOi9MyvKU8Cq4FFAn5djZhADhglMhUkvtjbbBKOyZA4ZVPLdq4RejEUB2YIlo45RhRiuAloolGoRtIzSLgWb2ExiASHins0q2Uc3q5+sCs61+kMO0uyfKNv3etcBklLyBlgLtQt1e42rfh5816AAXYedCIP30q0pq8xdyLuBQGK5ITSaStzz/TK6/eDPn7Gjx/lddyAkzTUvoUJvYuhip0sO83HdgubpkYjsHtpk1PtEykojISLCwxJE2B8CXqdeRTpql+Usi1HIP3R0im7GBzDKTw78I6ofjN5JfHf9IQkv42xOrrONgQ2DOVcgK9GAYcJSoMphNfxOh1ItyIppGJdOE2b7a4Tz0xQImcSwZlzQXwdcq13o76iW6bHAp17zvY3dwYHHAT164nZ/+0DeQkw1kJE0daQpqWU7XRBR5xIpIovNSW5T84piiqhKhEjusaBcnb97BrNlvABlH5L3MOHBSglale+Kyd3VIB+uSSRclJWhbBKuDJqIoJGZm41S41tXNMkGUTwiJEnY2kUgYFgb3WpQxhIqas/e0hbVQvPTs4/jM3fspGOtqlIRaw0+IQfs19HK4ocrAO78aygUbD49GTjX5wv0HeejwKiQRSWTz8GTo7VvVZCVQLXVBa9RiFznTQueFIUgAc7nWHtzz7ZWq2jNoWbEcd+iMGZIhmwn6wCLq2CrxRpMaJWJpFoK0QESlk1YmwlTD5D4y7R3AYJeNCOpTapeK555E6H6GXuzCsEAf7SDXtY1ZdEXrpsct1QtQnSGtqZT3vvRMvnz/QeaXBohWUt1yF7ZRoVlJu9ikxRQWNTDCJqEGCdSJZwiLvL3zHfbOd4haicktDYnv6sQStdgl37/g2833HCM+fh1y/YQdfEA8J90elur6QvhIhjdEKUECWfF+hYBkts0wjRnsPobqDommmqhhjogk6eaZ0kMXTvrwvkB5iIT2kjFyFhKGMUp6B1vUhdGAqjsgf/yo33upDi1DrpCbp00eo6quBxjYjXaaaERs3zjJWy/fzjmnzvLbLzubP/nigzzezegMVUnkkODOYamRNxYWMJ/npwMCeA5wENjfFtvlcLXJr7Iq2OfohepcCnReUBxesresghWa/MAi6WQD0Yg9kSrqX5QE8bOFADxfJygTyF9Q0BBDtBMmzzue7kOHyQ4vU3T6JNNt0i2zxplThnF0YAukRY1nUUdgXZocYfHnTzHzxK9pTSkoDi6hhwUitgwaC9T8KnIyRUw00ShzrIybz0urGQrFOZsn+bUXncmLzt/AcKnHDdecwY71Td7/uYf41u7F8rQxN9467R2skQx8gIBWVexSEt891NT2FYdMUyM82k6ZBGp1iM4KRFRKjbFlGj3Ike3UeMWhwxS2WXG8qCLV3acs59xWi4eygtYkcxOozTNkjYSp849H5RqV5WYW4aZ1PlZv2vZS7/pQhrgaVTKD7zuc1TglZE8fGGSo3pByebBkTqeRcEfmYdYAhDbuiowEtzyxxIt//0ZeddmJfPznLuGtf3U7//s/H4JGTBTVMhvFON9AeM0U127jREpXh1BvgTDwEhInVHVedTopasRmDq5rLUqBTCKvRkc8aX+/bNPN8UMQPXNUBhpIvoM7jiiWBwyOrKB6Q/IjHaKZZkC8YNR+nck8iQhMqwSlzfmG2jmFyq4uBhrU4dIsTglEI0HEEXpg1mD8sRRCmHz90PQJETCDMsoikmQTDT753QO8/o4j/OOtT0A7IZbS7HcE/NQxRFLJz37CUCbO+oGV/n+oMipX7bfbPaMFfopjGMIR0gxc93PABmPsdEg6DdAdIqS0zwj+gmmXFEgp/b4AF9iRUiCFeSaDaZr/bcu4FT+ZRKhhRr7cQ2UF2ULHMKCra/Hu9viJOkwB/FEkyJTi4h2zvPGSk8yWtHA6GPQtJEYAhrmNQJrQuRCCKDL7DOhmdv9LuPkhYAZs/oI0DPPb//kg/UIFkVJK/HsBKgnsSWeZOi4VVqmmys5cYV39TSjl5Z6ASli3BoiQAtUfooe5WYJtRMaV7mSQSlSWIyNhI6HCq91yOlimVAspcAcVBILmzYV0oWdKrWTg0CAjpIzINXYKWiCTmDiOEEqj3KKGABdLL1EirC3VKKuJlIKZVsovPOtEnr19lpsfP8ZDR1aIY1ldGLLjEnFEtrqC6g5tFNRkLOerA2ilqKIgcvBiNZZ3PkOTYdq+8ZEj4ShDaxISq/yiq+Wkri2lVohf5yBK7q8SqBrkcGHcKhdCMjcBGn73zU/n8rM384xT5/jNV58LQtA8fha0Kt2IQEM4CRdCVpjAmwQvZRIZyfJ7IP1RJIgbCQJYuX8/y9/fZ+qmEZ3Hj7J0116k0jQmGsRxZPqMhWkvqkmxLLVYEku6meZ3vrGbt3/hYe45tEzDpppXtJkLLBWK1uZpaCS8+UU7edOVO9jUkPzZL19BI42Rc5OIRDqOqeI6SGlz+JWR8KFwr3297FUDUKVwlvfjkhus9xwyWVgJjCfv+hCiGhOwf7omuZ4JtDVl7ZRfuOYUFo8ugox45ysu5Df+7UGKfk482bCOUckAZXZN2a8MnMMyLlA+Ky/josk4RkaS3oFFln5wkKI7RLitcDYI0ju8zHCpy9RJm2hvm0UIgcpKh7SadCm8EdUaWs2Yx+a7PHxklelWaoND5SGz4YGzQoBIjXZ43SVbGGSaPSsFP3vtefz2p+5mzyAnBZRwLqzTvvZXMD5/DJ7FgZ8xCEBo7ztUNID91011Y0+5ii6lglRPQef4VTjKlcEykAia9FQzZ/GkMQxz5o8t048josYEiys5dAeGgyPpQ9XhxtCyu9KceC4OgiMuWFMeYyOI0oSiO2Dx/oP0Di5BJA3xq5hBJBFFVrB43z56hxaZPn0zyWwbVSibqeuQbGBQPrZg5uZml5GsmgtvhkpcCQHkGnpDOgMYxG1UHJHNL6CGQ2imntEd2YUNWJrmdDkF9RIbUFqCX5IWZZUwuhueaBaH0ls6CcGPuhaoMIvhbRmUK32KMmgjwMyvcyArmJqcoNmaQBcZ7TgDKYnbCTIS6EKXasshwn2VZZtSWqdJl4c5eibRGhEJZBzRfXyepR8cNIEed1BSNdZredtO/xoxg4UuR2/bzfQpm5g8eSM60uhClYEZrYlEGbI1i0AW+c6HwPkerj97V1tfJoloTTYRnQFypUMyNWlO74gkMo7MeQbOC9BlZaFLLVxZEq7kIZQ0FOVXwwTOn3NrDPE152k1yD3hKvWdNCNsWDdgFv+D6sKJpvQB7DOsp18cWSE7tsKzzt3KnieW0MMh27fN8a2HjtDaMkNjywwiiYxE+b5LJnBef2nD3NjDgWqiJDbSfPdeevsWIY6s41jzjAKeroiLRajOCpobJpm7YBtxKyUf5pb+ugys2BVAd98dee/P/9EBoTToXFF0h3QfP8q5G9uo7oB9Kxm7zj2Om+/aT95qkG6dgTRCKzfFVGbZ2LXlOlQm3UzXiC8sp44eOE1pyrRGpDEivuZ8rQZZ1ZbiiG+5SJR73epE8U6Fc87cs8ARlJFE9Yf0HjhgloL7mfWAMWHPRoIeFszu2kY02zbrAhXnknLbuFvrD/wAB67WmiiJyFYGHLt9N9lyz+6DdxgIBlgn/shlJEUPc+JWwoZdO2hsnCLvZ2aq7BCqq8RWjkCWobRWRilYYqiiYPn7e00MYFiYrpPILAk3YkRekGzfQLJ5GuUYLkwCqTFBhSFKKvvffhkZz4M4GyLiGKndMVn2rJ/SbcVLXQVh7rtDXCipFcSKUv0LMPvpjWRFrQSZRsgkImomZhCxNH82mub9AFmNG4iaJ2x8AtNH3EjIVwYc+fYjZKt9RCMJ4BU17bXW5URGmLWJNCYfFBy65VF6B5eJmomdYcgAPunn89538WgIZkIuUURpUJqoGRM1YqQQxO3UCJpNWBG+bon/ijPs7gWJJOXKaUkfJ5C+fG20MsxECVW8tT4eedVVsZr3HeAYKJMrAhUtGzHJ+klMkqVxarQy31Ga1nEzyInU1jdTvpAJfTaPJ7pd37f3oiRC9TIOf+dRimGOSOKayg+ZoM64YyfNpe20S9tH79hNttAlbsRlfkKYdzCiHXXZrUWOTCLaJ24wcRFtEk419vwApYin2iTrJg1IoVYNAAq32FUyjkWNCUbGHo7fkl0qbV70kCs/4xD2hQTC51SVxKzjyDsaNQB8WNX6BcQCOd0czZq16iidm7RH02m/kFSPLXit4hJDXIwgMv0dvXM3RS+Y4vlBC4+wiiZYSx2I2hdtGE4ViqN37kYUmjiNjOfvCO9jDvgIn9MSCBuptN/TdRNmwUYHfQhwS+vu+JYK8RwgId78MIygVg+msJ9SmKm1mx0oZdLxchO/jvNjq5AXdvpm1U8SI5oJNOxSgQ7i/q7vGkzeG3aEp759ou5m1hhBl/Pcugko1Vup7r1KBJJmyuIDB+kfWka4c/DGXXVaCzeWktAjzxyCtUAkEdlSn4X7D7Dxwh0opZF2Lq4djrQ90UPjU7Vk4ItJaSL61b19wZzNOoxjR2Btu+Pd0uyXmsKv6jpJzwp0bwiD3CTeGEcFtKJIYuIKsrRGZ8oU7A1N2vBEA9FKK3CGZqIqUSECg/Nww9kE1AhUljF+gjmprGLjK76ENQf2mYwi9LBg+eHD4M85GnNVpFqPuT/6qPxtvygQjZiVPceYPW0z8URKkeUm3KQAzE4jYXHlDl0TQuJyzMPonKowgStboswBVx69F9JKlC/eql+RROSFTX0blK/yqdOoUEjvMXpuL+2EzgrUYhe91DX3ovJZ/c8xgwlZBmNyRKwMtCbCwiLY2cyQAEJUuixVqXkeNWL6R1fIVvrl6aYllhhp0DdW7SN0lOrVS7wYbaQGOZ39i+YAZk9Qp/arTqCRVEtCN2xZPwygql1FeK9eLCwaoNFryEige0OKIyvo1X6p4UKNEaz3yDDLpzJndBWlQHVNgxTKOF4ODhFUCpzniuKvsvTYgQmclJfPPG85f0BK44GLsl3nGPaOrOLXN5+MoOHYvOpfgxAesPB2qct7R1dwU2TAr4QmzQTpNtz6HENP1SCos8YVlHXtOpxWZmT1bU8meIJaHaCOrRo17xjNO/CjwwzOOguQZiXF0VdIow2K+Y4xE7X1bk9zB5+LfImaNRunnh1nirLPijYBomYCAlYePARA3EzMAo8U5gjU7nAkn94zguu68k2Xz4I5+gh2xv42iM77mVnStRnKURohEsnKQ4fR/Zyk3bATLBMHKRdl1mjW3vQJWeFQnC9kvzuzJMIxRlZQ5zuVcY8ViIDxY+eFB0bWOxNOZWiAyCRN5vMdko1TNqIUDKrWkZ8NaGrZQ2vYaDf/Ny609/qjNGY432Hx3v0MDi/TO7jExot20J6bNNM97LFnI3bGjTYkfWBzR/yQUIW536FAaMqFFlPf8VzUTBgs9zn63T109y2STB9j7rwTSDdMkg9ytDKLO47xtAo9+BAGPHFN9LSE0+BZmqigCMoJk92sswI13ylnJeOG55mn1DJyHDl0WNPFCQCkRPcyipV+mcFrCV8JWoRxACm8FikXYWqdaTM/FjY6KC1mZRKxuvsYh296iMHRVUQ7pT/fZe9/3s/iAwdJGjEykSRTzXLaN3I59VfCGI3YYEwWj8NU6Ph5PyLQkgriVkqcRCSNlM6+RfZ96T66+5eQzYSsO+DQzQ+z9MBB4jQOHFkjEMZ3oFzJCz8iiXR5ghXzU8V1uV/A0KhY7BlI3ThEmBdIgBufsYjxAeq48lIcfIYQRhK1OjCvWnFA221SBk92oN6EaJMNvDpguH9xjKNmBt159CiqO0QmZkeuTCI6u4+x+L09ZiEpiSBXpr4UHLptN4u7j5E0Y9pTzRFXxKlI50doS3OlIV/t+zOLnX+drw4qCyVVP1X76ZkAUIr2bJvmTIvu4WX23/QwRaGRaWxWDiOJSCOW7z/A0v0HkIllAhvnWHnoENq9hieYAopIks93yI6ulqlzofrHjAW7OQahjeof5Oje0Jcr6RsILyVtvaBq6wOMVcpu4PWnArMy1h0iErsiVygotE2iMEEaCA45jgRFZ0C+1KXGcl5LDI6sUPTtW8mkRA1ylh86ZPfui1JlW2eHRszhO/aQLw2Y3bGBqNWw6/BuKxmorDDJnnaFUReaJJG87oXnkCBKZ1gpXv/Cs5hoxIaxJWYZONeoTAUnp9nYRhKx/pRNiExz6I49hjHi8O2o5k80YpYfOUy21DVJHgJUrugdWjaM4tHr1KCg6PTJl7qGiQImlIksE0UKBbldNY0iVGcYhoWqtsWZ1bozbtuWOO8yLORgqhPKS7xAdTPyox2GB5cYHlxmeGCJwf5FsmMddGbPYwsOd44nGuNfXmSdsGiqgWyY53ESMTy2iuplJjCl8ce4SCFs1rlhqv5Ch8P370dneek0StD9jItOneOr//N5bNs4gcgV9HN++ZrT+Lv3P4e3/dhOswDTz7nhuafyN++/mv/24p3QzxEFrJtK+c/ffC7P33Uc9DJjNrwyFBy4czedg0sMlnsQSyTamhEDq1eeWtM7vGKmZ2hkGpFONyl1jw5mJkaLxNakCYndzGpsfHasY3B9cIXs0ArZwWXyQ8vQz7z5NBwja9qc8neoKQVIH++vX74xUakIlDn+qwMTOCoUutCoYU4236H/xALFinkpgxCA0sSzLdINU3YbWLUfnRVMnbSRdJ3ZISQjgR4WOKlQRWFy5mJJMcwpupmxn1IQC8FwdVC+/AGr+jLFDc8/lauu2s6rn7kN1c0gFlx+zhZUb8gV5223mNBcccE2il7GM88+HpKIojPgp56xnec971R+/pozyi3bXglpeisDY1qEIVAxKMh7GcSSvDNEZYXXdqo3xHghZrVy+vQtpWsR+J66UMTTbRpbZ81ClDAatVgZ0HtikWyxZ3cv2WXgXKG6w9J0eYI/xczLzdzAb5upEt4Tf1zdgKPcWr83+MJzev/wCsNjXcMEDpCaXxVyvlsBk4lEJhFxO7WMplg/2+ZNLz4LvTrgWeds5rkXHo8eFMg04ugjRxgsdY2pCOOgkYkqDlczkjjyPkqvP0TLiE5n4M1Jd7UHCHqZXZ6VkmYiGK700SijUoKhG6ZUHL3vgEkT7+dceMYmXvLMbeiFDtc951RO3bYOMnPySjLRIGnERHFcZkK78YeXnWi4pAIRSYYLPfqHljHefs2muw04dfqFDYrgwYhjaXcH+4oVqR8hvS8zxjMIu7RaSDI4sorqZERxHPQa2PLqfIO4EaMHOd09CwyXe0R2nfzSU9fxl+94FlPthF/6sZP4rddcYLZRRZJjDx2ivzowO2y82jPtt5sp6XSDtGFy7SkUk62UqAlT7ciEjpVmopUQTURMNpy20yRAOhkz2U78TMafPSSNJjry4EGTlNnL+PnnnsTvXn8RSMlf3LCLV1yyA93NfHZPf98SxVKPyB1D58K4NeXqEkyQgqKf0T+yEkj3GIJUAwa1x6FPoKvEt9PFuFKwQsWa5heU8+BxlwjKuFtS0D28zFQrQaRRTRuFOtVsdmhNNll58DDHbt0NrcSmVkMzjSDWRO2E1mSbNNgqJhtJmRThonIAseT7T6xy/Hf28eATS+ZZEnHbY4u0vvUEtz+2YArGEXft77D1W09w68MLxn7Gkt3zA2685QC33H8YKA/ACnEl3aqdFLQn2zTSGFoJrYkmDWWOn5GxZGX3EZbv38/kqRtpbJ722jDQVxXcG6WoGRzrlF16yQqJJAIVvxZh1qCVrR67bJ9QPwv/bxWwkZMIQ/XiGEAEQElB0csYLvVIN06Wtsp3J2xxTdxKaUy1iIQ0LzSIbYJlLHj8WJ9Pf+lRBqsDvnbnAaabqXmZpUVUffxKaUQz4Xf+5R5+5//cbZ61jCT/xse/B/9gCdAwObH/65+/y//6xHeNkKQRxAmfvnUvn775ce/Nj5pSE+JVALHkG3cfZP/hVRhm/P2XH+KufcvgThQVwmzk1zaK6bKURAh4qd61UhSDjLxrp3bBsTHOl9AjezipqRJLTzfL0GPKaRDy6adonRdVLeBtxRoqhepznzJm7+ugU60UyWST9o719B45zPDAIjKOKoyrC8XUcetobpxiefdRhks9nx5unmvoZjDdgH5ufIZ2GgA6Om4X0ayP2fMoJZ96q4E1v9aEVMdTu4I0MCEFumsOeRDtBL08gDRCpDH+/ABlmLx9wjqK7pDVvQs2caY6znimRfusLWSLfWP7g1H4c4jHwRL4U+XUMhi4DqiOgYdIrsEAITYremr0t7CfdevgYcgL8/IGKVG9gZkFUCsoMPcLZRDnGMs9FibRoii0PS1UjOaVhDD+KNe44hX3ZC1vhwpnSKv5lNJmg6ZL4qwU12BnByKORtlXG6LEkw20sGcKWz+lBCVsUZT1armI+OBV0HYFGHNMXLzm+OoRpKC/0mxUTdNIU4MMBuY0jlwH+QEBUD63rmmWVlWhUEpReSeuAK1luX/OGkVXxgAQ9O6MpmuggrMxkI5j/sr8zI90RM0KG04VzqRZuJTGxO2dNhLmeDrZju3QbTlVg1spsoWOCbVLCWkMrbTklMrOnRCgmnauEEaX351mBoTWxH5sXrLF2DZLGN0Gg9Bk6Op59Bqz2cOeQIoLZ9bm0whB0evBMLO/JcQxJDEyMppAYeILZBkUhZcSkhjSlCiJkcKe6+cYwk05ZUC8ivO01iWCsqIs7jfnGXUu7QujCqVRWWY2dGS5V6tEMSSJZVib+5flFPmAIs9NcogQ0Gggmg2qzBWumWjoD824J1qlnxXC5nFZk3BhhaJiv0qxdeiI/X4Ry6mVsmFnwrgfnlABEwRm17QVEn8E7w7JAp3nnHXaqVx4zpns3H4cJx63mS1zs0xPTtFspERCkCtNrz9gYWWFg8fm2XPgMA/u3ccDu5/gkb37WZyfp8gySBNotUiiyCdblkY+6HtEIsKrxhyB2nSRwDzLUb0O5Dk0Utavn2PnCSdw5sk7OH37CezYupFN62aZnpykmSbY7YD0+n0WV1Y4cGyB3QcO8eAT+7jtnh/w4ON7kHFcTe4M5UsKk8PX6cFUewSusaBXtIV96J0cAo0u3NawoIXK68FLYnm46ozh8Wp/D3Jr58r5bh1CIQSqyJmbnubGv/pDNmw7DorMlCmUkZDgeHjs+oAPVysN3T77jx7jnkce56bv3cNXb/sud/zgQQaLS5AkyHYTKaQxJ2PNQA1ZoddsJUKA2dOgFHlnFbKc9twcTz//XJ7z9Kfx7AvO4uyTdrBxwxw0U6/Cy7+AAd04Ipt/H6c8/uBjnP2y6+nmQ8pU6vpl6ZEVRhu0GrbdMRL/pFxRH6+5ajmBeHVnpFl7ZHgmEJSq3LrPhidsWafO65fHhSaKIvRylx9/0TVsOH4zvcOHiaIyA3kck7ndNe5RJCXHbVrPcSds4flXP4vf6g144LE9fPYbt/B/vvx1br/nPlSew9QEsYwoVDEergpWAjUvI/I8Ry0tQ7PBZRc9jVe+4Dlc88wLOWXH8dBoGLM0zCiGA4p+z4YiRKBcQuEqN2loO54dJ5/A8595CZ/5wheJpqdRNm9Qj8AF7g0fpC6oNtbrquC6eq+u3cyfkBedXM4CPBcFWiBcRRLhgIRnAP+XKej2S+BsnxLjAOZuQ0QkKTpdvvpXf8xVlz+dbKVj1+gdieuAl/16B1Rj7b5xGKMoIm40oNFAdXvceOc9fPRfPsu/fu0bDDsdxPQUkZAUqjYLCcekIYokeVHA8grNmRlecfUV3PDyF/OsC86CZgN6A/LhEKUUle3XAVqq3+uSilV0inRmms9+/kZe8tZ3EM1MUQwLiASJPSdBhe25+WirYbK1w5XHtQjtZw/e67OEt+ZRyjEMEC4sWMkXIkxVCpaPrZQKgXEC+0PzJ0L1bzKNGSjiiZi5VsyRo8tcvOt8bv7YhxHZ0PRB+D6BYFyVSFdgFuqDBW/7YymJJtogJXfd/QN+/+//Dx/7wlfQ2ZB4etLOMsIxYAkpKZaXiRtNrv/xF/Arr/kpzjrzNMgzim6PQgWzlhDn9h+B3bQRBmmCjJ5yudqjliERF137Fu67/wG2bJrkcK+gWM6gGSETWeN/DY3UzArCjitoCH7rkOBhEeXpLMsJteWKirdcDlM4iQ+o49I4fY57GITQJmVKDxRnb23ywVdu46ZfOp1zj2uiB4r/ccNriJv2DRy+jzFqKpR+9yt08ALPVgqIrSbJVjtkS8ucv/NE/v53f41v/vUfceXTLyRfXEIpVcbkgSiKUHlOsbTENZddyrf+9k/4yw+8m7NO3ka2uEjW6RqHKYrM2ktgjkpU6apg1DS0870cVoWAvChoTrV538+8Bt3LuHjHJDe//TQ+8LLj2Lm5icqUd6V8I27cQZq5O2+57Lzad6UBz1HWSMmnnaR14QJBooTOfhohF2X6ksAmgJS7S/yoNPjtsQYnNND859tO57KdU3z6tnle/qG7ufLKS/na3/8RRbeDqOwjq0p/GPly3euwQI1J3T2nkpXWxElsYIoTlBJ89F/+nV/74z9nYXGBZGYajSBfWmbTxo38zttv4PU/cQ2gGXa6yOBEkrG4pFSa5aADIoS3XVxDGFYuN7WDjlIuvvYG7rr3fv7jl8/mmnMm+PK9q7zoI49QSOHPo8DSwk9vBTaoFEMcmWTdMCgUmomKySiBl/5Q/Cpmy3FqyoCGVtDPoDc0n+68fWWjeJb4WpsXM6lOzg3P3sD52yfYfbjP+/7jAAjB+37mVRCJivSPZVlBaV9FybU1bNdwX5qHuNnk0b0HeWTvQYhipNC89bqX8J2/+2Ne8OzLyJZXyBcWefFVz+bWj/8Zr3/Fi8i7HbJujyiKxhI/1DsV98jBC5WXRQlXuuImOKbWFEVB3E75jRuMFvj1z+zl8SNDLtzR4g2XbqDo5NUVX61LXBfK7vwZoDs9Y34rUcMQraJKfGea5AU7tFLljtzKqMJRKG1OtxobGK9eUoAaKratS/jKL+1k62zKR79+mHd89B5e8JKr+MJffoh8dRX3Bm6DlNIBDQNN40gwVgEE1qvQinhyks9/9dv89DveCxMNrnvO5bzr+ldy+snHg5CoIuZ9H/lzYhnxvp9/I2R9hr0BcRxsJx8jzaH9HoFszP0aiKO+g3Pu0iaXvebn+M7Nd/Dht5zFqy+aYe+xAc/700c4uJIj4mDRrtKHqOIgkuYkFhd4C4ELfQG7immygq1Nq0Dm3FAXvx5kpXoPVcoal84V//35m9kyFbPncI/f//JB5FST33jjq3FE9Oqz0r8xKwJlWaH8L0BZZeyeb4XDp9n7/u/fvIVuZ5lhXvBXn/w3LrzuLbzz9/43T+w/hkw1v/X2N/G+t15P0VklHwwN8dG4zZajg9Lm9JEAVw4qvwBWu0RQclyTRrYUUTPmvW9+DUSC3/vSQQ4sDDl+LuHdz9+CHqoqY9XI5dsSmDeh9YfGPDt/xRN+lDulOz+m1FE1+1GY3aSeRjU+qXSgzbvxim7OFWdP85Pnz5LnBX9x8zz7HznCC593GZdeeiH5ajntK2dhZTvCOysl0pwqdawwziBUB6dJksQcgiAEycwMq6rg9//mH7nwujfz/j/+K+aPLZsXJzF6zv9oD3WMax+bEA45wpXTa9TSvp72jGRmFsXyCtc851Iuv+ISdj94lL+9ZR6F4GW7ZnjmGdMUvcIvONXhcJ1UngwsE9Rw4j+tcMuyqq7Dbu1MYdHhOnKFart9LfFUoWmkkl+/egPNVHDv3lX+4qZDxOsmeO+bXg32tMvKJYJuQ7Vr+xO+TyuBbhozwpWhE2tX5OwxKnlRICNJMjvDkZVV3vsnf8FF172FD//dJ8lERDIzhVYFRVEPGJXjrXFjZZpvbD8BMUJtVR1xGVIpzVyhTCr8b7zh1YhmzEdvnufBfV3aieDXn7eJOFTpOqBVaNdDkBHl+sS44djvsnKz4kHizwwYadx3WgJi3usDqptz/TPXs2vbBMNBzh99c4nVg4v8xAuu5OmX7KpIvyeqw8KISI8bmJejEcSOlLe/tf3uGSGJidfN8tjBg/zCBz7Exa/5ef7pM18gSlOSyQmKorCRQ1Vty8HpLk/IkhpBQpTvN/yoVA5KxpEkX1nh6isv4XlXX8bi3nn+9BvzFAou2t7k1ZfMUXRzym0VgQDUaecupY2jrvToc0u7Mim0XsDFs73Uh85HqC2cKtEUQ8XmDSk/96w5hBR886FVPn3rUdL1k7zn9deii7w0GyHgdftYQ/KayKuqIF9QhO3DmH2UmiIvkI0G8boZ7n74YV71q7/J5W9+J1/8xi0kkxMk7SZFXqDcCqT9qyzahNAIh6JS8r0p8/CMkySnP2zbEt77xlchp5p88ntL3PLIKhr4xas2s2E2oRiqMcMOxyvKdgXlDM2eM1T1CbTZFzAiTEqDcqq6pnbqmHd9CdD9gndctYGtMzGr3YwPfmOBYnmFn7rmOey66FzylVXz3l6HjOCdNiPcW1KrRI7vvTwC3TcQEsn+rsWtqpd1FotCEbVaxDPT3HTnXVzzC+/mJb/wHr793ftIpqeImw2UXUfQIS5CPRrgYU1pHPF1wj9j0iIhyJdXuOyyi3jJNVcxPLrIh248Sqbg+OmIt1+1CT0onmTdp45Dy5UqBI4SR2BPNhzzp3XQQGWEo5eUUPQUu05t81MXzIKG/7hnmW89sERr/TTveeOrMG8nra14jW9uhBHcoewhHN5p80d1B5IWciU1R9PdCNxqpTWFUkQTE8h2i89+7Zs8641v57Xvej/3PvoE8eQk/nj7ENEVoXiqa22XdYSdioz3vv5a0nUTfO2BFb54zzIazXVPm+Gc7W2KfmEjkk/RoMeLqvoPATTS36xxsHBIr00hdJ1ZbIdCwnuu3kA7FSyuZvzBN+ZhdYXrXvQ8zj7/DPJOFylFpZtRBImxgxKeEataQGtdglHRBu6rY4I68k2F+t45ZV8oHU9NQSPlY5/9Ihdf9xb+9GOfRraa9sXRAawjpFtLSErv3bLv2JIakFKSrXZ42sXn8/JrrobFZf7gxmOs9guaMbzr6o3jNaUbZ0CT6meVXmjM9natSnvgbVxlLKHqcJ5vWcZM+wp+4oJpnnWKOQz647ct8uCeDhOb1vHu1/80etAHIfGniz3pVZd+B7+u8p2ulhiLdhESKWAwDcFbKctPS9yiMBs62hvn6C0t89F//RzCHmQdkjHUjjpsqgKNGFMj/Lf6aUAQ6GzIe15/Lc0NM9z7eIdP3HoM0Fx1+gQvOneGopubdYKAwP4NJ3XshRpBVyGUVQfCOlCew3SJoxBRlGpZ5YqpSck7rtxAoWDfwpD/fcsSdFe4/qUv5LRzziDrdJEStFaYsLL5c9rE3ddU5611Jh59VpVuHzMPHbZ6+nTgyFYdOlNZCIijCJVldA8e4fSdp/IH7/hZm25WD+ZUIStzHuuTv7Cc42IXOi9x4vAgBWSrq5yz62xe89IXQmeZP/vOMkdWFYXSvOPKDbTbETpX5fQ8FFhtSVzpNhB0L4baMIAOKobawElM6Pz7T4ss1VP87LPmOGlDAwl89KajHD7aZWrzHP/ttT+JHuRESRsZt5BJ2/5N2L82wj2LU4QwyQ7aMoU7IVk45IpScuoTBQfXCP+7uAC1SrVLYFcFC0W2sMhx69bxwV99G7f/00d47jOehu4P7PR1PFnDOwFLWqIGQiUiRJwiE4uPeMLipBV8mj8yxa++9qeYWD/D/mN9/uLmowhVcOqmlDc/Yx2q5xxC7fHk6Oc0yQh8gYCgw/cGaqpeOZRA6+Cm/XDx/pOOa3D909eRKXjsaMbHb1uCfpcbbng1J56yld7Bh5E6Q2Wr6LyPLoauM4SMEHETEbeR6QQynbIM0QARoXUBKkf7bB6bfKFLSvvxu8lFjahPaXGwL5MuCtTCEtNz6/j5t17PL73qZWzaugm9ukLW6RJFo4dbjExEPI7sMfMygihGiAi0QhV91GAFla2ihquorGtwojIzCBkhZIKIW0TpJJlscurOrfzMa67lD//sr/mHWyWv2DXLtjnNG58+y6e/v8y+xaE/X7nir1ektioWAfoMA4xIuKhjc5QxhBSoXPHOq9Yz1ZSIouCPbjxGZ1Aws36Knzm/w+K3/4Te6hICI83j1aeRbCFiRNwgSqeI2nPEE1tJpk4gmtiEbEwDEl0M0Sq3tYQfWzVCGkpoKHkBuawUSGmyifOlZZJWizdc+xO86/XXcsqp26HbY7iwRBTJCvHr6Cxv2PV5mSCiBLSiGCxTdA6Qreyj6Bwi782jhqvoYmCY2p8BX5MxrTEvlYzpT8zw5vNi/nKyxUpf8ZHvLPI718wx0xL8yhXr+ZVP7Ucmrr6ucr0fexVWESAsDu6XlZ5EajRmH3zRK7hsZ5sfO2sKjeDWx1b57J3zkGuuvXwHp0wvc2w1J00S22s541Ta5fQ7e2QBVTlF7xh59xCDw/ciRIRsTBFNHU9j7nTS2ZORzXUGimJokS4D4oeA1u0unlOkSfqjWFkFKXnZ86/iPW98JRfuOgd6fYYLy8hImpdWh/hxVlH70I39IZFxC4Cid4zh4iNkCw+TrR5ADVYM0wqJEBFaRECMkomHzsQ1ylNV3Nl9WmsGnSVOmdC84tnb+OuvPMGnbz3GT5+esuvkSV5y3hT//N0JbnmsS9SMKDRlPqWfATlciEBllX5fXLXxumIJ/OiDT9d2HME7rlhv/RnNH35rybw/Z0Jyw7M3szyU9HMJuTktO44UsRQ0EkkrlvZ184bbCy3ICs0w1+SFRhNDBAKFHnbIj9zD4PA9RI0p0tlTaGw6j2TdSciojS76oItajEHjUtnKaaBCCPNKmbzbhWHGVc+4mF9703VcfelFUOQMFxaRMiKKI09wHbSn0YGV1CAiZNJAZ10GR++lf+RessXHKIYrpm+ZIGSKFikaYzbjSJLGJu/PnedUKMUg12S5YpgrsqJAq5JgnSLhZ684nk/etJeVgeJPb+/wN6dMUSjFO6+c45W7zVtYTQKNrSTqclyzEfZnXFI4vKpz7rARKQVFp+DaZ8zytO0TaK35/D1L3PzgKjQjukJw3YfvYXmoyOxijJCCNDJ77meaMevaCRtnUrZOp5ww1+TEDS12bGixdbbJ3ERMmkhypRkM7Qu2ZNvk1+dDeofuonf4bpLp42lueRqNjWcjkwl03qOy+RT8tFMIiOOIrD9A9Xqcf85ZvOcNr+QVz3s2xBHZygogSlWvsa++cdITHg9fSrzKVujtvYPewTvIVg6aAjKFqEVhI3tpLGimkkgIBhkcWx2yd77H40d77D7WY+98nwNLQ44uDVns5ywPcgaZJitM3qIUgjSVTKHpaaAZc+PDXb7+0CpXnNziwu0tXnr+NJ++Y4loIkKpYK4SWNnwd8gKccWAClHG0UPOCcyozjXrZiLe9uw5BgWsdjJ+9ytHSSVMT8ZEEua7Q9JYkkrItWYwVCzlGcVQQabNIpM9AIQISCVpO2brTINTNjY5f/sUF540w/k7ptm+vkk7jRgWim4fhjQRQLa8n+Hi4yR7v037hGfQ2LwLIWPI+94ZK3SBzocMbZbvjh3beNfrXsGbXvoCGhMtipVVc97viIOny2F7fW89/KQFxYDuvpvp7b2FonsEZIKWTZTWJFIw0TRS3h0o9hzr8/09K9zy6BJ371nh4SNdDiwNKXq5wUVh24+EOS4/FSSJpJ0I0si87IqiYD7XbJhNyZRgab7P//zcAXb9zIm0WzFvv2IDX36ww+pQ2fOZ3O5hKxAVGxbwggYhzj5BU6jStoW2U5fIABvy7RT86jUbeNvlG1jsFawOFA8dHrB5KmK6FdOIBXHksnxN0/1c0x0qVvoF892CQys5exeH7F7I2b2Q88RSzlInh36Bg4VUMjvT4Owtba7YOcflZ6zjvB1TbJhKGOaazqAgLzRCDZHkJDPbmTjxOaRzO8nzAXEj5ua7fsC17/ktVKZ4y8tfzC++8iXMbZxDrXbI84IoiurCMf7SChElCJkwOHYfnce+Sra8Fy1TlEyIpWCiEZFGgqMrQ+56fIWv33+Mmx5a4t6DXZaXBzBUxmWJJDQks1Mx22cTTlyXcPL6lG2zMZsnJLPtiKlU0kolSSSJZHmUW1YYPC6tDjjSUew8rs1EKpltRXzoq0f5gy8dIZqI7NHAwQGeo/bAXgIhztmmyYuqg6Br362TooaKEzck/N83bTNeKoZpW4kkK+yZ95XmjcfpTpKJBESRMEcOC41S0M0UR1ZzHp/PuOfgkLv29bnn0IA9Szl07VKm0NCIOOO4CZ531hwvPH8DF588w1RL0h0oekMNqo8Q0Nq8i8mTn4tszCIizfz8PEppNhy/FVY7DLOsRvjqtyojmPHLpE3RP8bqo1+if/hulBYQpbRSyUQqWerm3PboMv/+vaN85b5jPHioCz2baCsFtGJ2zEactSnhvC0Nztna4OQNDTZMxrQS4WcjhTI+kFu8CzMhDDjG6YykIIkFvcyUlcLsnH7pX+5hz0KGTOz7F2vJit6/80pBIMS527TOwhUmxwDVqZ8J+hT8ybVbuPZp61juKZLYZfIJW9TYSmVfBFEoMyi/ycF5u5YxhDAZRHFk1F0sBUWhONbJeejIkFv39Ll5T5+7Dw5YWbVZyEpBI2LXtkleeuEmfuJpG9l53ASFFiz3MlTWpdFez+RpLyRdfyYSM20cDjOkjGqpjuW5Bj5yJoxXru28XMZNBgfvZPmRL5L1lonSNlOtGInmgf2r/Otth/m/dx7mrn2rMFDGGY0F01Mx525tcOn2JpfsaHHaxph1rYhICnJl3hbjiF1BdzAfjGRkBEbac7oDejrtDsaBnm5JPnHrAm//1EGitj2YArGGBrA/pECI87ZrhnnVUaiEg82KUTFUPG1Hk4/85BYOrRb0Mk1noBkW2m+KbcSCdiKZbNi/VDDZFDRjc66vxg3eevshjJZ5hBDEtq00lvSzgj0LQ77z+ICvPtTltr19Flbs/kM0s7MNXnD2el532VaedcY6GnHEwkoXVWRMnXg5EydebccUnoEgQjQ48gdSrxBRClqx+ugXWNnzbaK4wexUm8Gw4KYH5vn7m/bxxfvmWV40J4CRSOamYy4+vsHVp09wyYlNtq1r0IglWaHpZ8pm0ZsIan0zbywhjY0QSDS5MmdidAaKlYFiua/oDhW9XDPMFYU2kp9Io4XaKWyajHnrpw5w174+USqDnUUBA1QkQBgfwLwXL5jkjokAag2zTXMK9lJfoQtGlhiNygMRCVqxYKoh2dCO2Dodc/Jcys5NKadsbLBtXcL6dkQSCbJCMcw1mWUI9x4Ak79gNns0E8NESgkeX8i48eEOn/9Bh9uf6NPvFCZtrSm54rRZfuaqE3jhro0004iFxUWS2ZNZd84rkek0Ou+BCB0+XWME0LpAxm2K/hHm7/0k+fJe5mZn6PRzPnfnYf7ia/v45sOL0Denh7WnYy4+ocE1Z05y+Sltts0mRNKo50GuK9soUVBoM6bE4iiKYJBrjnUUTyxkPHJ0wA+ODHnsWMaBlZwjHeNn9Qpt3jdY88uchIpIMNOM0GiWBnpE/XvGD7+jEeKM43S5j54R6S9fyRYccizLM/zDyy3ElPkHVvcXpXollmyZjDh9U8rTtjbZta3F2VtTNk8lRBJ6uaY3NC9rNJuChW9KCEhjSSsVZLnivv19/uO+Dp9/qMsjhwZmZ3IiecZpM/zc1Sfw4xduRuo+HaaZO+dVpNPbUFnHMkGo8h38CplMMFh4hIX7/pmpqMdQN/i32w7ykS8/we2PLJuxpBGnbWnw4jMneOFZk5y2MSGJJb3MgKC1dkf5elMopaCZSJqxIC8UB5dy7j0w4I59Pb67f8AjxzIOd3IYWvy7I+Dsnwtp1H05xw/u3UuGPiGxQ7uBt/8gzAqn2LlVV48hqTJAZdLo+WbMFQbkg7LOTjk7WygMEnNtPP5Ysmk6YtfxLS47uc0zT2xx8vqERJrZw8BOF/3uJy0obLstqxmOdQq++lCHT31vmZse66E7OSSCK8+Z450/toMrTm8xJKVx+qtobzjNMkE9OcUQv3PoHrJHP00aab50zxIf/PdHufmBRchBTsZcfnKLa3dNcfkpbeYmEvpDRS9TKO1OCjEMq+wJ5s3ESHo/0zx6dMi3dve48ZEO39vXZ341N9Ph2EwBhX3XkPdJHDnGER2CqF+A8BGaCerSqrG/hzlCnLxJ027Y14pAzRsJKC+oqJ+1WLF+L/Ra7L1yD4o9PaPQZk6sNK22ZNdxTZ57+gRXntrmlE0NpBB22ueOYTWdK20WkONIMNmQDLKCOx7v8k93LvMfD3YZLAyhKbnuGVv41RefwJknTFOc+NMk63YiCqcJDPF1PEF+5C707n/l+3u6/O7n9vDp2w7BQNNcl/CisyZ59UUzXHRCk1jCSl+54378+4oLpcwxR9YPKhQ8cmTIVx5c5cs/WOV7+wcM+vbshMS87EoKt/tBMC7fsKRs7VyWJyvq6BXQwJ9x6KpLCZ0+Qhw/p5mbsGpaBzV0Sez6FUJS4cJRLVCFKngeFAkTc4oC4yIrmJiIuHRHi5eeM8WzT2mzYTJiUGh6Q+2nl679wm5fm2hKYgH37Ovxt7cu8el7OwyXhsxtavOuF2zlzVeewPoLXks2eSqy6AKgZJOk+zBH7/pHPvylJ/jg5/eyeqxPc13Ky8+f4nUXT3Pu8S1yJegMzA5kGcBeWOeumQgakeBYR3HTIx0+c/cy33q8T6+TGzc+lSawQ6BoKzbZ4aiOPkfM8NmaupgRtY/2JPVvOIkkYr6DEHOTmuPW+SRQvw7wZAywBpyGj9eyF3rczUAxlHXdkfdFAcYGwPYNKT9+1gQ/ef40Z25uUGCk0JQXPtCVWyS1U2Nzv7e3x0e+uci/370M3YJnnz/D711/Hpe8+OfI1HpElBCrA3zjU3/Ir/7zQ3znviVoSV567hRvvWwd521tMMg1PXeMkTVDGnPAkxAw1TRxhfsO9Pn0Xct87v5V9h7LrNNiAmPOHXJDrvpPNeM+Tn5CAav8DguNqVfJIA3MQCQRBxYRNBPNyZvLchXCPxUDBCw8pn9qRaqDG2WC8Kur4qS8yDUMFc2m5AVnTPDqC2e59BRzZs6y3TVjwDctuEDKZFMSC81XftDhg1+f557dfdoTmt++9hx+8d3/E7IBf/gHH+Ddn7iLwULB+WdM8K6r5rjitAmywoRzhcC+LNrF2U2cYKplDn/85sOr/NOdS3zxwS6DnjKSnkgLR3kGUymUT4Gzta5xtr5+jbQZMIwomU8jYPdhBEJocdpmc8ZNbtenK1og6H0tDf9fucb5DCO3yhHbGaaR8IGR/ItOnOBtl81y2amTDDKXb1Au3OCYAs1MK6I71PzJ14/ypzctQrfDW667irzI+at/+Bpi83p++YoZ3nLJNO1GzJJlKlnxYZz61qSR4Gs/WOVPb17ge3t7JszbjIhFmX4/Pn97DVe+PqMavbX2NZL/XtMMVXfA2P9BBo8etmcE9TJoN4IKNWJbtWc+xzmHugr0qMYZKVstoKu3dO2Hq+PeoyMErZZkOlFEkbnl2nZec5gbIREsdQuiSPBr12zkmSe3eednDvPRf7oR4pjtp2/i9144xxU7p1jsKZZ6ymgUrSlc15LKOonCvPN5JtE0GpLBwOp4xwHjCFEfsiOMGOWVNYlf56mKLXGNBoVCi2wdeREJ6A39FF8z3UKcvNnsJRtR/YFTGGaYBFK2pjRX7BXjGSiEe0xul7AvoCxyI/nrZiJeft4Mr3zaDGdtSckUdAZGNStlXoQYR9h8A6OGc6XJlSYrINeCuSYcWC544ycPI7Ihf/2a49kynZoEllgSS00s3YHa5qzC3GzFRyn3fiGYaFiHc3+ff7xjkc/cs8LSagGpJI6lVf81UlacPj/IGj7WULGOo8PnYd017vu3uToTEEfoxw7DSt9CIQTijOPssaTBYRAhu1aIHBCpon6C5z+U/qr5GAHzuXWU3BJ+y1zCK3dN84oLZ9gx16CfaXqZyZKNJbTTiEYk6A8Ljq5mHO0pVu1sYbYp2TQRMTdhUiCXBgWtRHJ0JQcU69oxwwJmWiZ1faGTc2A5Z7FfoBFMNyUbJmI2TMSksWBQKHpDM+UTAtqJpBnDY8cyPnHnEp/47hJHl3JoOEaoiUddZa/pP9UZxDXktHSgVfQauHeOoKOVPXdQP3jAvJQCex6D2DwDW2bNZsJQC6w5N61BHxotF7arJWiM9x/cQMwDoY26ze3BUpvnEq6/eIZrL5xl60zC6kDRHxr9nkSCyYZgmCnu2jfg6w91uOXxLg/PZyz2FYXdHp0mkk0TkvM3N3juGZNcfcYUM3Yl0YWtFzo5X32ww5d/0OHug0MOdXKGuYEpjgVzrYhT51KecWKLK09rc+7WJnEkbDzAwNNMBJOpZO/8kH++Y4l/+O4yR5ZyaETEsRhlhP/SZVsYd1p4SA57bO3ICyWSGH1wEQ4t4ZaMTYuRNFrAEW6sI1i/9yO5KuMvrzkM5+pCQz9n/UzM6y6e4dUXz7B1usHKQDEsQKCJpSF8d6D48g9W+djtS3xnTw89MJFFYsPpJonbOoUu2AScuDHlDU+f4bqLZlFa84nblvib2xZ5/Kg5scxE5oRfufRh1lxDoYkagku3t3n1RTNcvXOCZixZGRTmtBwEaQRTDcnehSEfu32Jj92xzOJyDq1o5M1eTzr/GycsT4bvmjnwx/c6peCO4ntgnz87wJoA07bYNA3HzRlfwNuaMWw7whQ/xNSgrg3C2w5IDeubgtdeNMPrL55h+1zCct8QXrr3DwpBd6j43N1L/O2ti9x3YGA4uWHSrozSCo6/9W1r/z7CPFMwVFxySoui0Nz+WB8akigxL6hSgXYtR1gmbRZaG2ZTigu2tXjDJbM878xJWkl56JrSmjSWTDUku48M+Nvbl/jH7y4z39dmT3ZoPsfhdi1tudZ8P5zj23b8kXSOAdIYDiyiDy359gPda4d5+lZoJviF6tALd63/ME5ICLI2kiiewjfQCnZMS87Y3GC1bxIkpc2IcUoploIDKzmPHjQvkYpSQ9SSnz0KQmwEuCsXVgobSIqb0m+hD6AehdWNI4hCFgMTtTxtS5NNEyaX0Xn0Lum7EQkmmhH3Hhiwb9W8lq6evxh0QDmUcf4VIwSvM4uuFLHlIokeZPDQwUo/VQbQwEQTsXOrcXnDORWU4vqUhmyMfxB+eRInSOdGOj0WQwfID4Yg0BICXydaaMqq/aDxp4Cpyhs5gmstIgSEk/ZeYdcyxvbl7iXunYr1awxwrh9dL1cBrtZPSJwaLpII/fAhWO1XJyCVVh3Ot66D49aZYIH3CXQVCYGfN9r/f903EGPGVAHS8eQP09DIKdFjKv5QYNYwVpuqAn7516nfseaOMfgKYarzQI2eaw66Ui4wBaHqP7iIPrA40k65Ncx3KtAHFhCtFGbbZmFmZBpiOtV+OsIo1cYNcAzABsgSoVq4N3pWOqJCgDUExhO9wkU1EzVOfVbaGVNmpKD9HdxSIRDjVHuAE/Prqe6FDGdbGW+VAtMa1HGkSWPEUm8s8V3R8XwVScSpW0yEMMvL3gINUJV4N5KA++uta3c8XG0YY6EITcBTyHtdgvS472uqq5EqI2ZHjxKjVoE17feIP1LrWtTrut/1wubTzdxHAHJ9OoulQaQx9DP0g/vL5f7aNR677m4SIU7ZYt64la1x3Hrd8VsbxzVgx/wYp/JE7cFaKrxO9Pqzcb/dj3HeeK3Ik171cY6I6Ri7XBnnuA6e2oxWS5SaT2sgiRHDAh45gO5na9JibfGqM0E7Ndt0wucOijWDRWMaHae6fXtrcsD4aw1bW2nTaagKM1UaCQGo3hu3yOLaqTtAY2zwCNOO9O8cqbBsTcM+2bjGBdlM3hys9tGPHDKBvSe5fgj9islJ274RNk7ZvVq6WrOeRfRDEcX9eIoya9p6qkxYr1+/P+ITBDbsybTHuPY9DONEStQLjXQ3DoSSGXS13dB8jTOdYXUpzKtzji6jHz/KDzNr++EYwF5y8yz6uHXle2zWZAB339lxe3NcZssYhGuo5ruJGnXWItJ4D6m8RhZd1vwxeo1Icd3m166nWqTxUr8GCUKtUGl3zA0BOo4QhYL98+gjK082kpHmfmgGAKCRILath9kJMzDHCJX4f9iq9kCOsGzwESK26l+tgchx/sFYN9epajGeQQKwqs/WQost7BP7xXiNVc33ooKHp/KLKlpClzitqw6z3dgs4C100PsXqmb6h7h+NAYI7d5kE7F5FjHTRsfSbvgsKnT159eMs711Dh8rnWPUXl0V1hltreGMDUOvdZRKvV3X9Bgmqnaydv/Vjsfb8Scr75p3L9CKpJmdLfVMaLc7+JFA+BEhfpIGmqnRBlNNmGyY17iDXVbWNjlCj/aiwa+Wh8ELR1+7lj4WPyKsHzhRtdGMaJLQBrs6XorDijVCrxX6/qGxVzP8I5pnPBNoYcfv06gxgtYfwlIXvdAxGxH+P67/OgOMc7SaiQklTzbN9zQ28QQf3AmucXPrynP3LACxpga9ZnTt1VfDgPpZgCMwVJSU/TZOe4/TRnWfZi0/BCgXNMYUqjuF7rIntpIVJoNntQ+dfpXo/58i/P8AHKojo1Xa5hwAAAAASUVORK5CYII=" width="84" height="84" alt="" style="display:block;margin:0 auto 6px;border-radius:20px"><h2>M-Fayed Studio</h2><div class="subl">سجّل دخولك أو أنشئ حسابًا جديدًا</div>
+<div class="scrn" id="au" hidden><div class="wrap"><div class="card au-card"><div class="auhd"><div class="aubr">محراب</div><span class="aubline"></span><div class="subl aucr">مونتاج الآيات التلقائي</div></div>
 <div id="fo" style="display:flex;flex-direction:column;gap:8px"><input type="text" id="ou" placeholder="الاسم" autocomplete="username" autocapitalize="none"><input type="password" id="op" placeholder="الرقم السري" autocomplete="current-password"><button class="pri big" id="ob">دخول</button><div class="afoot"><button id="fpl">نسيت الباسورد؟</button><button id="fnew">إنشاء حساب جديد</button></div></div>
 <div id="fr" style="display:none;flex-direction:column;gap:8px"><p id="frq" style="margin:0;font-size:13px"></p><input type="text" id="ra" placeholder="الإجابة"><input type="password" id="rp1" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="rp2" placeholder="تأكيد الباسورد الجديد"><div class="seg"><button class="pri big" id="rb">تغيير الباسورد</button><button class="big" id="rc">إلغاء</button></div></div>
 <div id="fm" style="display:none;flex-direction:column;gap:8px"><input type="text" id="mu" placeholder="الاسم (3 – 24 حرف)" autocomplete="username" autocapitalize="none"><input type="password" id="mp" placeholder="الرقم السري (6 أحرف على الأقل)" autocomplete="new-password"><select id="msq"></select><input type="text" id="msa" placeholder="إجابة سؤال الأمان"><button class="pri big" id="mr">إنشاء الحساب</button><div class="afoot"><button id="fpm">نسيت الباسورد؟</button><button id="mback">رجوع للدخول</button></div></div><div id="fr2" style="display:none;flex-direction:column;gap:8px"><input type="text" id="r2u" placeholder="اسم العضو"><button id="r2n">عرض سؤال الأمان</button><div id="r2f" style="display:none;flex-direction:column;gap:8px"><p id="r2q" style="margin:0;font-size:13px"></p><input type="text" id="r2a" placeholder="الإجابة"><input type="password" id="r2p1" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="r2p2" placeholder="تأكيد الباسورد"><button class="pri big" id="r2b">تغيير الباسورد</button></div><button class="big" id="r2c">رجوع</button></div><p class="err" id="am"></p></div></div></div>
@@ -457,7 +470,8 @@ select{display:none!important}
  <div class="seg3" id="accdir"><button type="button" data-d="auto">النظام (تلقائي)</button><button type="button" data-d="rtl">العربية</button><button type="button" data-d="ltr">الإنجليزية</button></div>
  <button type="button" class="pri big" id="accapply" style="grid-column:1/-1;width:100%"><i data-ic="check"></i>تطبيق المظهر والخط</button>
 </div>
-<div class="sec"><b><i data-ic="wave" data-s="15"></i>نص المصحف ومزامنة الكلمات</b><label>دقة نموذج مزامنة الكلمات (لا يُحمَّل إلا لو ضغطت «مزامنة الكلمات بالنت» بنفسك)<select id="setasr"><option value="Xenova/whisper-tiny">سريعة وخفيفة (مناسبة للموبايل)</option><option value="Xenova/whisper-base" selected>متوازنة (أدق — موصى بها)</option><option value="Xenova/whisper-small">أدق للآيات (تحميل كبير)</option></select></label><button type="button" class="sm" id="setclrq" style="grid-column:1/-1">مسح نص المصحف المحفوظ</button><label class="w">استيراد سور بصيغة JSON للعمل بدون إنترنت<input type="file" id="setqimp" accept="application/json"></label><p style="grid-column:1/-1;margin:0;font-size:12px;color:var(--mu)">إنشاء المشروع ما بيعملش أي تعرف على الصوت ولا تحميل نموذج. النموذج بيُستخدم فقط لما تختار مزامنة الكلمات بالنت بنفسك.</p></div>
+<div class="sec"><b><i data-ic="wave" data-s="15"></i>نص المصحف والمزامنة</b><label>دقة المزامنة بالنت (الأدق لتوقيت الكلمات)<select id="setasr"><option value="Xenova/whisper-tiny">سريعة وخفيفة (مناسبة للموبايل)</option><option value="Xenova/whisper-base" selected>متوازنة (أدق — موصى بها)</option><option value="Xenova/whisper-small">أدق للآيات (تحميل كبير)</option></select></label><button type="button" class="sm" id="setoffmodel" style="grid-column:1/-1;justify-content:space-between">تحميل نموذج المزامنة بدون إنترنت <span id="setoffst" style="color:var(--mu)">اختياري</span></button><button type="button" class="sm" id="setclrq" style="grid-column:1/-1">مسح نص المصحف المحفوظ</button><label class="w">استيراد سور بصيغة JSON للعمل بدون إنترنت<input type="file" id="setqimp" accept="application/json"></label><p style="grid-column:1/-1;margin:0;font-size:12px;color:var(--mu)">إنشاء المشروع ما بيحمّلش ولا بيعمل أي مزامنة تلقائيًا. تحميل النموذج بدون إنترنت اختياري وبحصل بس لما تضغط عليه بنفسك، ودقته أقل من المزامنة بالنت.</p></div>
+<div class="sec"><b><i data-ic="wave" data-s="15"></i> المزامنة بدون إنترنت</b><p style="grid-column:1/-1;margin:0">المزامنة بالنت هي الأدق. لو عايز تشتغل أوف لاين، حمّل النموذج هنا بس (دقته أقل)، وبدونه تقدر تزامن يدويًا.</p><button type="button" class="sm" id="acoffmodel" style="justify-content:space-between">تحميل نموذج المزامنة بدون إنترنت <span id="acoffst" style="color:var(--mu)">اختياري</span></button></div>
 <div class="sec"><b><i data-ic="bell" data-s="15"></i> الأشعارات</b><p style="grid-column:1/-1;margin:0">بنطلب إذن الإشعارات مرة واحدة أول ما تدخل البرنامج، وتقدر تفعّلها أو تراجع حالتها من هنا في أي وقت.</p><div class="notifrow"><span class="notifstate" id="notifstate"></span><button type="button" class="sm pri" id="accnotif">تفعيل الإشعارات</button></div></div>
 <div class="sec"><b><i data-ic="user" data-s="15"></i> بيانات الحساب</b><p id="accinfo" style="grid-column:1/-1;margin:0"></p><p id="accdetail" style="grid-column:1/-1;margin:0;font-size:12px"></p></div>
 <div class="card" id="reqc" hidden><b>اشتراك التعديل التلقائي</b><button class="pri" id="reqw">اطلب الاشتراك على واتساب</button><input type="text" id="reqi" placeholder="كود التفعيل" dir="ltr"><button id="reqa">تفعيل</button></div><div class="card" id="subc" hidden><b>اشتراكات التعديل التلقائي</b><input type="password" id="subk" placeholder="مفتاحك السري (مرة واحدة على جهازك)" dir="ltr"><button id="subks">حفظ المفتاح</button><button id="subkv" type="button"><i data-ic="eye" data-s="14"></i>عرض المفتاح المحفوظ على الجهاز ده</button><input type="text" id="subn" placeholder="اسم العضو"><input type="text" id="subr" placeholder="الرمز اللي بعته العضو" dir="ltr"><button class="pri" id="subg">إنشاء كود التفعيل</button><p id="subo" dir="ltr" style="margin:0;font-size:12px;word-break:break-all;user-select:all"></p></div><div id="mcpw" style="grid-column:1/-1;display:none;flex-direction:column;gap:6px;border:1px solid var(--ln);border-radius:10px;padding:8px"><b>تغيير الباسورد</b><input type="password" id="cpold" placeholder="الباسورد الحالي"><input type="password" id="cpnew" placeholder="باسورد جديد (6 أحرف على الأقل)"><input type="password" id="cpnew2" placeholder="تأكيد الباسورد الجديد"><button class="sm pri" id="cpsave">حفظ الباسورد الجديد</button></div>
@@ -540,7 +554,8 @@ function vfx(v,e,p,t){const z=v.zoom/100*(v.anim==="zoomin"?1+.15*p:v.anim==="zo
   e.style.filter=`brightness(${v.br??100}%) contrast(${v.co??100}%) saturate(${v.sa??100}%)`;
   e.style.opacity=v.op/100*fadeA(v,t)}
 const popS=e=>.5+.5*(1+2.70158*Math.pow(e-1,3)+1.70158*Math.pow(e-1,2));
-function textAnim(c,t,ts,td,te){const live=S.play||S.exp,du=td?Math.min(.6,Math.max(.12,td*.5)):.6,fo=td?Math.min(.4,Math.max(.1,td*.3)):.4,en=te>0?Math.min(te,c.d):c.d,e=live?Math.max(0,Math.min(1,(t-c.s-(ts||0))/du)):1,o=live?Math.max(0,Math.min(1,(c.s+en-t)/fo)):1;let op=c.op/100,tr="none";
+function textAnim(c,t,ts,td,te){if(c.gaps)return{op:c.op/100,tr:"none",e:1};
+  const live=S.play||S.exp,du=td?Math.min(.6,Math.max(.12,td*.5)):.6,fo=td?Math.min(.4,Math.max(.1,td*.3)):.4,en=te>0?Math.min(te,c.d):c.d,e=live?Math.max(0,Math.min(1,(t-c.s-(ts||0))/du)):1,o=live?Math.max(0,Math.min(1,(c.s+en-t)/fo)):1;let op=c.op/100,tr="none";
   if(c.anim==="fade")op*=Math.min(e,o);else if(c.anim==="slide"){op*=Math.min(e,o);tr=`translateY(${(1-e)*40}px)`}else if(c.anim==="zoom"){op*=Math.min(e,o);tr=`scale(${.6+.4*e})`}else if(c.anim==="pop"){op*=Math.min(e,o);tr=`scale(${popS(e)})`}
   return{op,tr,e}}
 const MARK=/^[\u0600-\u0605\u0610-\u061A\u064B-\u065F\u0660-\u0669\u0670\u06D6-\u06ED\u08D3-\u08FF\s]+$/;
@@ -622,6 +637,10 @@ function ayahView(c,ct){
   const ow=sw(c.text||""),cnt=ow.length||Math.max(1,...act.map((w,k)=>(I(w,k)||0)+1));
   const blank=(ts,te)=>({toks:[],idx:-1,pos:-1,ts,te,td:Math.max(0,te-ts),blank:true});
   if(!act.length)return blank(seg<0?0:seg,next==null?c.d:next);
+  if(c.gaps){
+    const t0=T(act[0])[0],t1=T(act[act.length-1])[1],pad=.05;
+    if(ct<t0-pad||ct>t1+pad)return blank(seg<0?0:seg,next==null?c.d:next);
+  }
   if(c.tapStep||c.ayahStep){
     let cp=-1,ia=-1;act.forEach((w,k)=>{const[t0,t1]=T(w);if(ct>=t0){cp=k;if(ct<t1)ia=k}});
     if(cp<0)return blank(seg<0?0:seg,next==null?c.d:next);
@@ -633,7 +652,7 @@ function ayahView(c,ct){
   if(c.style==="word"){
     const G=c.smart!==false?smartChunks(act,c.maxw||0):(act.some(w=>w.gs)?gsGroups(act):grp(act.length,c.wpg||1));
     let g=G.find(([a,b])=>ct>=T(act[a])[0]-.06&&ct<T(act[b-1])[1]+.18);
-    if(!g&&!c.manual){let bd=1.2;for(const q of G){const d=Math.abs(ct-T(act[q[0]])[0]);if(d<bd){bd=d;g=q}}}
+    if(!g&&!c.manual&&!c.gaps){let bd=1.2;for(const q of G){const d=Math.abs(ct-T(act[q[0]])[0]);if(d<bd){bd=d;g=q}}}
     if(!g||(next!=null&&ct>=next))return blank(seg<0?0:seg,next==null?c.d:next);
     const a0=T(act[g[0]])[0],a1=T(act[g[1]-1])[1];
     return{toks:act.slice(g[0],g[1]).map(w=>w.w),idx:-1,pos:Math.max(0,I(act[g[0]],g[0])-g[0]),ts:a0,te:a1,td:Math.max(.1,a1-a0)};
@@ -965,10 +984,14 @@ async function insertAyat(c,list){list=list.filter(Boolean);if(!list.length)retu
   const units=list.map(sw),au=S.c.find(x=>x.k==='a'&&x.s+x.d>c.s&&x.s<c.s+c.d+120);let r=null;
   if(au)try{r=await alignUnits(au,units,c.s,au.s+au.d)}catch{}
   let t0=c.s;
+  const bounds=r?r.map(x=>{const ws=(x.words||[]).filter(w=>w&&w.e!=null);return ws.length?{s:ws[0].s,e:Math.max(...ws.map(w=>w.e))}:{s:x.s,e:x.e}}):null;
   list.forEach((txt,i)=>{const o=i===0?c:{...c,id:nid++};o.text=txt;let s,e;
-    if(r){s=r[i].s;e=i+1<list.length?r[i+1].s:Math.min(r[i].e+.4,au.s+au.d)}else{s=t0;e=t0+Math.max(3,units[i].length*.7);t0=e}
-    o.s=+s.toFixed(1);o.d=Math.max(.5,+(e-s).toFixed(1));o.words=o.ayah?(r?rel(r[i].words,o.s):equalWords(units[i],o.d)):undefined;
+    if(bounds){const b=bounds[i];s=b.s;e=Math.max(b.e,s+.3)}else{s=t0;e=t0+Math.max(3,units[i].length*.7);t0=e}
+    o.s=+s.toFixed(2);o.d=Math.max(.3,+(e-s).toFixed(2));o.words=o.ayah?(r?rel(r[i].words,o.s):equalWords(units[i],o.d)):undefined;
     if(i>0)S.c.push(o)});
+  // السكوت بين الآيات يفضل فاضي تمامًا: كل آية بتنتهي عند آخر كلمة اتقالت
+  if(bounds){const made=i===0?c:{...c,id:nid++};for(let i=1;i<list.length;i++){const cur=i===1?made:S.c.find(x=>x.id===nid-(list.length-i));
+      if(cur&&cur.s<bounds[i-1].e){cur.s=+bounds[i-1].e.toFixed(2);cur.d=Math.max(.3,+(bounds[i].e-cur.s).toFixed(2))}}}
   S.sel=c.id;tl();frame();dock();toast(list.length>1?"تم تقطيع "+list.length+" آية على التايم لاين":(r?"تم ضبط الآية حسب القارئ":"تم إدراج الآية"))}
 function loadGF(n){return new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+encodeURIComponent(n).replace(/%20/g,"+")+"&display=swap";l.onload=()=>{if(!FONTS.includes(n))FONTS.unshift(n);ok(true)};l.onerror=()=>{l.remove();ok(false)};document.head.appendChild(l)})}
 // ---- لوحة التحكم
@@ -999,7 +1022,7 @@ function dock(){
     h+=`<label class="w">النص<textarea data-k="text" rows="2" dir="${c.dir==="ltr"?"ltr":"rtl"}">${c.text}</textarea></label>`+O("الخط","font",[["__dev","اختيار خط من الهاتف…"],...FONTS.map(f=>[f,f])],c.font)+`<label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="aall" style="width:auto" ${S.aall?"checked":""}> ✔ طبّق إعدادات الخط دي على كل النصوص في الفيديو</label><span style="grid-column:1/-1;display:flex;gap:6px"><button class="sm" id="stsv">حفظ كستايل</button><select id="stsl"><option value="">ستايلاتي…</option>${(LS("mf_styles")||[]).map((x,i)=>`<option value="${i}">${x.n}</option>`).join("")}</select></span>`+SZ(c.size)+`<label>اللون<input type="color" data-k="color" value="${c.color}"></label>`+N("الشفافية (٪)","op",0,100,c.op)+O("الحركة","anim",[["none","بدون"],["fade","ظهور تدريجي"],["slide","انزلاق"],["zoom","تكبير"],["pop","قفزة"],["type","كتابة"]],c.anim)+O("المكان","pos",[["t","أعلى"],["c","وسط"],["b","أسفل"]],c.pos)
       +`<label>مدة العرض (ثانية)<input type="number" id="dur" data-k="d" min=".5" step=".1" value="${c.d}"></label><button class="sm" id="autod" style="grid-column:1/-1">مدة العرض تلقائي (بطول الصوت / الكلمات)</button><button class="sm" id="ctr" style="grid-column:1/-1">توسيط النص (اسحبه على المعاينة لتحريكه)</button><button class="sm" data-ff="txt" style="grid-column:1/-1">إضافة خط من الجهاز (TTF / OTF) — بيتحفظ في قائمة الخط</button><label class="w">خط من Google Fonts<span style="display:flex;gap:6px"><input type="text" id="gf" placeholder="مثال: Harmattan" dir="ltr"><button class="sm" id="gfb">إضافة</button></span></label>`
       +qsec("q")+`<p style="grid-column:1/-1;margin:0;font-size:12px"><a href="https://din.hk/quran" target="_blank" rel="noopener">أو انسخ آية من din.hk/quran</a> والصقها في النص.</p>`;
-    if(c.ayah)h+=DET("إعدادات الآية ومزامنة القارئ",`<b>إعدادات الآية</b><label>طريقة الظهور<select id="aystyle">${(()=>{const cv=(P&&P.aw&&P.aw.style&&["hl","hl1","wordA","wordM"].includes(P.aw.style))?P.aw.style:(c.style==="word"?"wordA":"hl");return[["hl","الآية كاملة (مقطع لكل آية)"],["hl1","الآية كاملة (الآيات كلها تايم لاين واحد وأنا أزامن)"],["wordA","كلمة كلمة (مقطع لكل آية)"],["wordM","كلمة كلمة يدوي (الآيات تايم لاين واحد وأنا أزامن)"]].map(o=>`<option value="${o[0]}"${o[0]===cv?" selected":""}>${o[1]}</option>`).join("")})()}</select></label><label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" data-k="smart" style="width:auto" ${c.smart!==false?"checked":""}> تحديد ذكي للكلمات في الشاشة عند سكتات القارئ (بدل عدد ثابت)</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hlon" style="width:auto" ${c.hcolor?"checked":""}> تفعيل الهايلايت</label><label>لون الهايلايت<input type="color" data-k="hcolor" value="${c.hcolor||c.hc||"#d4af37"}"></label><button class="sm" id="resync" style="grid-column:1/-1">إعادة ضبط التوقيت حسب صوت القارئ</button><button class="sm" id="tapsync" style="grid-column:1/-1">${ic("wave",14)} مزامنة يدوية (اضغط مع كل ظهور)</button><button class="sm" id="wb1">◀ الكلمات أبكر 0.1ث</button><button class="sm" id="wb2">الكلمات أتأخر 0.1ث ▶</button><label>عدد الكلمات في كل ظهور (للمقاطع التلقائية)<input type="number" data-k="wpg" min="1" value="${c.wpg||1}"></label><label>عدد الكلمات في الشاشة ومع كل ضغطة (1 = كلمة كلمة · 0 = الآية كلها)<input type="number" data-k="maxw" min="0" value="${c.maxw||0}"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdim" style="width:auto" ${c.hdim?"checked":""}> تعتيم الكلمات اللي لسه ما اتقالتش</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdoneon" style="width:auto" ${c.hdone?"checked":""}> تلوين الكلمات اللي اتقالت</label><label>لونها<input type="color" data-k="hdone" value="${c.hdone||c.hdc||'#f1d98a'}"></label>`);
+    if(c.ayah)h+=DET("إعدادات الآية ومزامنة القارئ",`<b>إعدادات الآية</b><label>طريقة الظهور<select id="aystyle">${(()=>{const cv=(P&&P.aw&&P.aw.style&&["hl","hl1","wordA","wordM"].includes(P.aw.style))?P.aw.style:(c.style==="word"?"wordA":"hl");return[["hl","الآية كاملة (تحديد متحرك كلمة بكلمة)"],["hl1","الآية كاملة (الآيات كلها تايم لاين واحد وأنا أزامن)"],["wordA","كلمة كلمة ذكي (بالتوقف في الصوت)"],["wordM","كلمة كلمة يدوي (الآيات تايم لاين واحد وأنا أزامن)"]].map(o=>`<option value="${o[0]}"${o[0]===cv?" selected":""}>${o[1]}</option>`).join("")})()}</select></label><label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" data-k="smart" style="width:auto" ${c.smart!==false?"checked":""}> تحديد ذكي للكلمات في الشاشة عند سكتات القارئ (بدل عدد ثابت)</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hlon" style="width:auto" ${c.hcolor?"checked":""}> تفعيل الهايلايت</label><label>لون الهايلايت<input type="color" data-k="hcolor" value="${c.hcolor||c.hc||"#d4af37"}"></label><button class="sm" id="resync" style="grid-column:1/-1">إعادة ضبط التوقيت حسب صوت القارئ</button><button class="sm" id="tapsync" style="grid-column:1/-1">${ic("wave",14)} مزامنة يدوية (اضغط مع كل ظهور)</button><button class="sm" id="wb1">◀ الكلمات أبكر 0.1ث</button><button class="sm" id="wb2">الكلمات أتأخر 0.1ث ▶</button><label>عدد الكلمات في كل ظهور (للمقاطع التلقائية)<input type="number" data-k="wpg" min="1" value="${c.wpg||1}"></label><label>عدد الكلمات في الشاشة ومع كل ضغطة (1 = كلمة كلمة · 0 = الآية كلها)<input type="number" data-k="maxw" min="0" value="${c.maxw||0}"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdim" style="width:auto" ${c.hdim?"checked":""}> تعتيم الكلمات اللي لسه ما اتقالتش</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdoneon" style="width:auto" ${c.hdone?"checked":""}> تلوين الكلمات اللي اتقالت</label><label>لونها<input type="color" data-k="hdone" value="${c.hdone||c.hdc||'#f1d98a'}"></label>`);
     else h+=`<button class="sm" id="toayah" style="grid-column:1/-1">${ic("mic",14)} تفعيل وضع الآية (كلمة بكلمة، بتتبع صوت القارئ)</button>`;
     h+=wmSec()}
   if(c.k!=='t')h+=PV(c);
@@ -1044,17 +1067,24 @@ function dock(){
   on("rt9",()=>{c.rot=((c.rot||0)+90)%360;frame();dock()});
   on("rst",()=>{Object.assign(c,{ct:0,cb:0,cr:0,cl:0,br:100,co:100,sa:100,rot:0,fx:false,fy:false});frame();dock()});
   on("ac",async()=>{if(!c.ayah){c.ayah=true;c.style="word";c.hcolor=""}const au=S.c.find(x=>x.k==='a'&&x.s<c.s+c.d&&x.s+x.d>c.s)||S.c.find(x=>x.k==='a');
-    if(au){toast("جاري مزامنة الكلمات بالنت بنموذج دقيق…");
-      try{const r=await asrAlign({aud:au.src,adur:au.dd||au.d},[sw(c.text)],null);
-        if(r&&r[0]&&r[0].words&&r[0].words.length){const w=rel(r[0].words,c.s),rp=(r.repeats||[]).filter(x=>x.words&&x.words.length),clr=[];
+    if(au){
+      if(!navigator.onLine)toast("ما فيش نت · النموذج المحمّل هيعمل أوف لاين ودقته أقل — وصل النت للحصول على نتيجة أفضل");
+      else toast("لحظات…");
+      try{
+        window.__asrOffline=!navigator.onLine;
+        const r=await asrAlign({aud:au.src,adur:au.dd||au.d,tight:true},[sw(c.text)],null);
+        if(r&&r[0]&&r[0].words&&r[0].words.length){
+          const ws0=r[0].words.filter(x=>x&&x.e!=null),a0=ws0.length?ws0[0].s:r[0].s,a1=ws0.length?Math.max(...ws0.map(x=>x.e)):r[0].e;
+          const w=rel(r[0].words,a0),rp=(r.repeats||[]).filter(x=>x.words&&x.words.length),clr=[];
           w.forEach((x,k)=>x.i=k);
-          rp.forEach(q=>{clr.push(+Math.max(0,q.t-c.s).toFixed(2));
-            q.words.forEach(z=>w.push({w:z.w,t0:+Math.max(0,z.s-c.s).toFixed(2),t1:+Math.max(0,z.e-c.s).toFixed(2),i:z.i,gs:1}))});
+          rp.forEach(q=>{clr.push(+Math.max(0,q.t-a0).toFixed(2));
+            q.words.forEach(z=>w.push({w:z.w,t0:+Math.max(0,z.s-a0).toFixed(2),t1:+Math.max(0,z.e-a0).toFixed(2),i:z.i,gs:1}))});
           w.sort((p,q)=>p.t0-q.t0);
-          c.words=w;c.manual=false;c.clears=clr.length?clr:undefined;
-          touch();frame();dock();return toast("✔ اتزامنت الكلمات بالنت حسب صوت القارئ"+(rp.length?" (مع التكرار والمسح)":""))}}
-      catch{}}
-    const ok=await realign(c);toast(ok?"تم توزيع الكلمات محليًا (النت غير متاح)":"مفيش صوت تحت النص ده — اتوزع بالتساوي");dock()});
+          c.words=w;c.manual=false;c.gaps=true;c.clears=clr.length?clr:undefined;
+          c.s=+Math.max(c.s,a0).toFixed(2);c.d=+Math.max(.3,a1-a0).toFixed(2);
+          touch();frame();dock();return toast("✔ اتزامنت الكلمات حسب صوت القارئ"+(rp.length?" (مع التكرار والمسح)":""))}
+      }catch{}}
+    const ok=await realign(c);toast(ok?"اتوزع التوقيت حسب الصوت":"مفيش صوت تحت النص ده — اتوزع بالتساوي");dock()});
   on("toayah",async()=>{c.ayah=true;c.style="hl";c.hcolor="";await realign(c);dock();toast("تم تفعيل وضع الآية")});
   on("resync",async()=>{const ok=await realign(c);toast(ok?"اتظبط التوقيت حسب القارئ":"مفيش صوت تحت النص — توزيع متساوي")});
   on("tapsync",()=>tapSync(c));on("tapsync2",()=>tapSync(c));{const q=$("#aall");if(q)q.onchange=()=>{S.aall=q.checked;if(S.aall)applyAll(c)};const sv=$("#stsv");if(sv)sv.onclick=()=>{const n=prompt("اسم الستايل؟");if(!n)return;const a=LS("mf_styles")||[];a.push({n,...stl(c)});LS("mf_styles",a);dock();toast("اتحفظ الستايل")};const sl=$("#stsl");if(sl)sl.onchange=()=>{const x=(LS("mf_styles")||[])[+sl.value];if(!x)return;Object.assign(c,x);delete c.n;if(S.aall)applyAll(c);touch();tl();frame();dock()}}on("autod",()=>{const au=S.c.find(x=>x.k==='a'&&x.s<=c.s+.05&&x.s+x.d>c.s),nw=(c.text||"").split(/\s+/).filter(Boolean).length;let d=au?au.s+au.d-c.s:Math.max(2,nw*.5);if(c.ayah&&c.words&&c.words.length)d=c.words[c.words.length-1].t1+.3;c.d=+Math.max(.5,d).toFixed(1);touch();tl();frame();dock()});const sh=dt=>{(c.words||[]).forEach(w=>{w.t0=Math.max(0,+(w.t0+dt).toFixed(2));w.t1=Math.max(w.t0,+(w.t1+dt).toFixed(2))});touch();frame()};on("wb1",()=>sh(-.1));on("wb2",()=>sh(.1));
@@ -1399,7 +1429,7 @@ async function askNotif(first){if(first&&LS("mf_notifask"))return renderNotif();
   catch{}
   if(typeof Notification==="undefined"||!Notification.requestPermission){renderNotif();return}
   try{const p=await Notification.requestPermission();window.__mfNotif=p;renderNotif();
-    if(p==="granted")try{new Notification("M-Fayed Studio",{body:"تم تفعيل الإشعارات بنجاح"})}catch{}}catch{renderNotif()}}
+    if(p==="granted")try{new Notification("محراب",{body:"تم تفعيل الإشعارات بنجاح"})}catch{}}catch{renderNotif()}}
 async function login(u,role){U=u;S.role=role;S.unl=false;S.sub=false;verSub(u).then(v=>{S.sub=v;try{frame()}catch{}if(v&&!$("#hm").hidden)home()});LS("mf_sess",{u,role});if(role==="owner")Object.assign(S.wm,LS("mf_wm")||{});else S.wm={font:"danielbd",text:"M-Fayed",size:5,color:"#ffffff",op:85,on:true};
   for(const n of LS("mf_gfonts:"+u)||[])loadGF(n);
   for(const n of LS("mf_fonts:"+u)||[]){try{const b=await kget("font:"+u+":"+n);if(b){const ff=new FontFace(n,b);await ff.load();document.fonts.add(ff);if(!FONTS.includes(n))FONTS.unshift(n)}}catch{}}
@@ -1441,11 +1471,11 @@ $("#sh2").onclick=async e=>{if(e.target.id==="sh2")return $("#sh2").classList.re
       if(PICKED_AYAT.length){const box=$("#wzay");if(box)box.innerHTML=PICKED_AYAT.map(ayBox).join("");const o=$("#wqout");if(o)o.value=PICKED_AYAT.join(" ");PICKED_AYAT=[]}return}
     const id=Date.now().toString(36),now=Date.now(),ix=LS("mf_idx:"+U)||[];
     try{await runBuild(async(set,isCancel)=>{
-      set("تجهيز خلفية المشروع وإعداداته…",25);
+      set("لحظات…",25);
       nid=1;P={id,name:$("#pn").value.trim()||"مشروع جديد",created:now,opened:now,ri:NR};S.vdur=+$("#pdv").value;S.c=tpl($("#pt").value);
       if(PICKED_AYAT.length){const t=S.c.find(x=>x.k==='t');if(t)t.text=PICKED_AYAT.join(" ");PICKED_AYAT=[]}
       const ps=$("#pstyle");if(ps&&ps.value!=="")applyStyle(stylesAll()[+ps.value],false);
-      set("حفظ المشروع وفتح المحرر…",75);
+      set("لحظات…",75);
       ix.push({id,name:P.name,created:now,opened:now,ri:NR});LS("mf_idx:"+U,ix);await kset("p:"+U+":"+id,{c:S.c,vd:S.vdur});
       if(isCancel())throw new Error("__cancel__")})}catch(e){if(e&&/__cancel__/.test(e.message||"")){toast("تم إلغاء إنشاء المشروع");return}throw e}
     $("#sh2").classList.remove("on");enter()}};
@@ -1606,7 +1636,7 @@ function autoWizard(){
     <label class="w">حجم الخط (0 – 100 أو أي رقم يدوي)<input type="range" id="wzsr" min="0" max="100" value="20"><span style="display:flex;gap:6px;align-items:center"><button class="sm" id="wzsm">−</button><input type="number" id="wzsz" min="0" value="20" style="text-align:center"><button class="sm" id="wzsp">+</button></span></label>
     <label>اللون<input type="color" id="wztc" value="#ffffff"></label><label>المكان<select id="wzp"><option value="c">وسط</option><option value="t">أعلى</option><option value="b">أسفل</option></select></label>
     <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="wzb" style="width:auto"> خط عريض B</label>
-    <label>طريقة الظهور<select id="wzst"><option value="hl">الآية كاملة (مقطع لكل آية)</option><option value="hl1">الآية كاملة (الآيات كلها تايم لاين واحد وأنا أزامن)</option><option value="word">كلمات قليلة كل مرة (ذكي)</option><option value="wordA">كلمة كلمة (مقطع لكل آية)</option><option value="wordM">كلمة كلمة يدوي (الآيات تايم لاين واحد وأنا أزامن)</option></select></label><label>عدد الكلمات في كل ظهور (لطريقة «كلمات قليلة كل مرة»)<input type="number" id="wzwg" min="1" value="2"></label>
+    <label>طريقة ظهور الآيات<select id="wzst"><option value="hl">الآية كاملة (تحديد متحرك كلمة بكلمة)</option><option value="wordA">كلمة كلمة ذكي (بالتوقف في الصوت)</option><option value="hl1">الآية كاملة (الآيات كلها تايم لاين واحد وأنا أزامن)</option><option value="word">كلمات قليلة كل مرة (ذكي)</option><option value="wordM">كلمة كلمة يدوي (الآيات تايم لاين واحد وأنا أزامن)</option></select></label><label>أقصى عدد كلمات في الشاشة (لـ «كلمة كلمة ذكي»، والتوقف يقسّم بكلمة أقل)<input type="number" id="wzwg" min="1" value="5"></label>
     <label>حركة النص<select id="wzan2"><option value="none">بدون</option><option value="fade">ظهور تدريجي</option><option value="slide">انزلاق</option><option value="zoom">تكبير</option><option value="pop">قفزة</option></select></label>
     <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="wzh" style="width:auto"> تفعيل الهايلايت</label><label>لون الهايلايت<input type="color" id="wzc" value="#d4af37"></label>
     <label>عدد الكلمات في الشاشة ومع كل ضغطة (1 = كلمة كلمة · 0 = الآية كلها)<input type="number" id="wzmw" min="0" value="5"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="wzdim" style="width:auto"> تعتيم الكلمات اللي لسه ما اتقالتش</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="wzdnon" style="width:auto"> تلوين الكلمات اللي اتقالت</label><label>لونها<input type="color" id="wzdn" value="#f1d98a"></label>
@@ -1690,26 +1720,43 @@ function wordAlign(W,S,relaxed){
   while(i>0&&j>0&&bp[i-1][j]){const t=bp[i-1][j];if(t===1){if(relaxed||wSim(W[i-1],S[j-1].w)>.22)pairs.push([i-1,j-1]);i--;j--}else if(t===2)i--;else j--}
   pairs.reverse();return{score:best,pairs};
 }
+let ASR_LIB=null;
 async function asrLoad(onProg){
-  if(ASRM){if(onProg)onProg("نموذج الصوت جاهز — جاري الاستماع…",22);return ASRM}
+  if(ASRM){if(onProg)onProg("لحظات…",22);return ASRM}
+  if(!navigator.onLine)return null;
   const model=LS("mf_asr")||"Xenova/whisper-base";
-  const b=$("#wzast");if(b)b.textContent="جاري تجهيز نموذج التعرف على الصوت (أول مرة بس)…";
-  if(onProg)onProg("جاري تجهيز نموذج التعرف على الصوت (أول مرة بس)…",9);
-  let mod=null;
-  for(const u of ["https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2","https://unpkg.com/@xenova/transformers@2.17.2"]){
-    try{mod=await import(u);break}catch{}
+  const b=$("#wzast");if(b)b.textContent="جاري تجهيز المزامنة…";
+  if(onProg)onProg("جاري تجهيز المزامنة…",9);
+  if(!ASR_LIB){
+    for(const u of ["https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2","https://unpkg.com/@xenova/transformers@2.17.2"]){
+      try{ASR_LIB=await import(u);break}catch{}
+    }
   }
-  if(!mod)throw new Error("تعذّر تحميل نموذج التعرف — تأكد من الإنترنت");
-  mod.env.allowLocalModels=false;mod.env.useBrowserCache=true;
-  try{ASRM=await mod.pipeline("automatic-speech-recognition",model,{quantized:true,progress_callback:p=>{if(p.status==="progress"){const pc=Math.round(p.progress||0);const b=$("#wzast");if(b)b.textContent="تحميل نموذج الصوت "+pc+"%";if(onProg)onProg("تحميل نموذج التعرف على الصوت… "+pc+"%",10+pc*.22)}}})}
-  catch(e){if(model==="Xenova/whisper-base")ASRM=await mod.pipeline("automatic-speech-recognition","Xenova/whisper-tiny",{quantized:true});else throw e}
+  if(!ASR_LIB)throw new Error("تعذّر تجهيز المزامنة");
+  ASR_LIB.env.allowLocalModels=false;ASR_LIB.env.useBrowserCache=true;
+  try{
+    ASRM=await ASR_LIB.pipeline("automatic-speech-recognition",model,{quantized:true,progress_callback:p=>{
+      if(p.status==="progress"){const pc=Math.round(p.progress||0);const b=$("#wzast");if(b)b.textContent="جاري تجهيز المزامنة… "+pc+"%";if(onProg)onProg("جاري تجهيز المزامنة…",10+pc*.22)}
+    }});
+    LS("mf_offmodel",model);
+  }catch(e){
+    if(model==="Xenova/whisper-base"){ASRM=await ASR_LIB.pipeline("automatic-speech-recognition","Xenova/whisper-tiny",{quantized:true});LS("mf_offmodel","Xenova/whisper-tiny")}
+    else throw e;
+  }
   return ASRM;
 }
 async function pcm16(src,a,b){
   const ab=await(await fetch(src)).arrayBuffer(),ac=new(window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
   let buf;try{buf=await ac.decodeAudioData(ab)}finally{try{ac.close()}catch{}}
-  const d=buf.getChannelData(0);
-  return d.slice(Math.max(0,Math.round(a*16000)),Math.max(Math.round(a*16000)+16000,Math.min(d.length,Math.round(b*16000))));
+  const d=buf.getChannelData(0),s0=Math.max(0,Math.round(a*16000)),e0=Math.max(s0+16000,Math.min(d.length,Math.round(b*16000)));
+  const out=d.slice(s0,e0);
+  // تهيئة خفيفة للصوت العالي أو المش واضح: إزالة الـ DC، تصفية همهمة منخفضة، وتطبيع الل مستوى آمن
+  let mean=0;for(let i=0;i<out.length;i++)mean+=out[i];mean/=out.length||1;
+  let pk=0;for(let i=0;i<out.length;i++)out[i]-=mean;
+  const hp=.977;let y=0,prev=0;
+  for(let i=0;i<out.length;i++){y=hp*(y+out[i]-prev);prev=out[i];out[i]=y;const v=Math.abs(y);if(v>pk)pk=v}
+  if(pk>.001){const g=Math.min(4,.92/pk);for(let i=0;i<out.length;i++)out[i]=Math.max(-.98,Math.min(.98,out[i]*g))}
+  return out;
 }
 async function transcribe(src,a,b,onProg){
   const key=src.length+":"+src.slice(-40)+":"+Math.round(a)+":"+Math.round(b);
@@ -1721,8 +1768,8 @@ async function transcribe(src,a,b,onProg){
     const ck=src.length+":"+src.slice(-40)+":"+Math.round(s)+":"+Math.round(e);
     let chunks=TCH.get(ck);
     if(!chunks){
-      const b0=$("#wzast");if(b0)b0.textContent="بسمع التلاوة… ("+(k+1)+"/"+parts+")";
-      if(onProg)onProg("جاري تحليل صوت القارئ… ("+(k+1)+"/"+parts+")",35+36*(k+1)/parts);
+      const b0=$("#wzast");if(b0)b0.textContent="لحظات… ("+(k+1)+"/"+parts+")";
+      if(onProg)onProg("لحظات…",35+36*(k+1)/parts);
       await new Promise(r=>setTimeout(r,0));
       const o=await M(await pcm16(src,s,e),{language:"arabic",task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:3});
       chunks=(o&&o.chunks&&o.chunks.length)?o.chunks:[{text:o&&o.text||"",timestamp:[0,e-s]}];
@@ -1780,13 +1827,16 @@ async function asrAlign(o,units,envRes,onProg){
   window.__asrDbg.norm=norm;
   const T=[];units.forEach((u,ui)=>u.forEach((w,wi)=>T.push({w,ui,wi})));
   const n=T.length,m=norm.length;if(!n||!m)return null;
+  // المزامنة بالنت مقيدة بنص المصحف المعياري: كل كلمة اتقالت تقابل الكلمة المقابلة في الترتيب،
+  // فما بيحصلش تقديم ولا تأخير ولا كلمات وهمية، والسكوت بين الآيات يفضل فاضي
+  const online=!window.__asrOffline&&navigator.onLine;
   const win=envRes&&envRes.length===units.length?envRes.map((r,j)=>{
     const lo=j===0?0:Math.max(0,(r.s+envRes[j-1].s)/2-.3);
     const hi=j===units.length-1?o.adur:Math.min(o.adur,(r.s+envRes[j+1].s)/2+.3);
     return[lo,Math.max(lo+.4,hi)];
   }):null;
   const inWin=(ui,t)=>!win||(t>=win[ui][0]&&t<=win[ui][1]);
-  const gap=-.55,sim=(a,b)=>wSim(a,b)*2-.72;
+  const gap=online?-1.35:-.75,sim=(a,b)=>wSim(a,b)*2-(online?.78:.72);
   const dp=[],bt=[];
   for(let i=0;i<=n;i++){dp.push(new Float32Array(m+1));bt.push(new Int8Array(m+1))}
   for(let i=1;i<=n;i++){dp[i][0]=i*gap;bt[i][0]=2}
@@ -1802,7 +1852,7 @@ async function asrAlign(o,units,envRes,onProg){
     else if(t===2||j===0)i--;else j--;
   }
   pairs.reverse();
-  if(pairs.length<Math.max(3,Math.ceil(n*.35)))return null;
+  if(pairs.length<Math.max(3,Math.ceil(n*(online?.55:.35))))return null;
   // رفض المحاذاة لو كلها اتأخرت عن تحليل طاقة الصوت بأكتر من الحد المعقول
   if(envRes&&envRes.length===units.length){
     const drifts=[];units.forEach((_,ui)=>{const ps=pairs.filter(([ti])=>T[ti].ui===ui);
@@ -1819,8 +1869,8 @@ async function asrAlign(o,units,envRes,onProg){
   for(let ui=0;ui<units.length;ui++){
     const uw=units[ui],z=out[ui],wt=wts(uw),ks=[];
     for(let k=0;k<uw.length;k++)if(z.words[k])ks.push(k);
-    const z0=ks.length?z.words[ks[0]].s:(envRes?envRes[ui].s:(ui?out[ui-1].e:0));
-    const z1=ks.length?z.words[ks[ks.length-1]].e:(envRes?envRes[ui].e:(ui+1<units.length&&envRes?envRes[ui+1].s:o.adur));
+    const z0=ks.length?z.words[ks[0]].s:(o.tight?(ui?out[ui-1].e+.05:0):(envRes?envRes[ui].s:(ui?out[ui-1].e:0)));
+    const z1=ks.length?z.words[ks[ks.length-1]].e:(o.tight?Math.min(o.adur,z0+Math.max(.4,wts(uw).reduce((a,b)=>a+b,0)*.18)):(envRes?envRes[ui].e:(ui+1<units.length&&envRes?envRes[ui+1].s:o.adur)));
     const st=clamp(z0,0,Math.max(0,o.adur-.3)),en=clamp(Math.max(z1,st+.3),st+.3,o.adur);
     // توزيع الكلمات اللي ما اتطابقتش نسبيًا بين أقرب كلمتين مؤكدتين أو حدود الآية
     const anc=[{k:-1,s:st,e:st},...ks.map(k=>({k,s:z.words[k].s,e:z.words[k].e})),{k:uw.length,s:en,e:en}];
@@ -1842,12 +1892,21 @@ async function asrAlign(o,units,envRes,onProg){
     const ws=z.words;
     z.s=+ws[0].s.toFixed(2);z.e=+Math.max(z.s+.12,ws[ws.length-1].e).toFixed(2);
   }
-  // ضمان إن كل آية تبدأ بعد اللي قبلها (منع تراكم النصوص فوق بعض في المعاينة والتايملاين)
+  // منع تراكم النصوص: لو فيه تداخل بسيط نقصّر الآية اللي قبلها على آخر كلمة متقالة،
+  // ولو فيه سكوت حقيقي بينهم بنسيبه فاضي (مش بنمدّد الآية ولا بنلزقها باللي بعدها)
   for(let ui=1;ui<out.length;ui++){
     const prev=out[ui-1],z=out[ui];
-    if(z.s<prev.e+.02){const sh=Math.min(o.adur-z.s,prev.e+.02-z.s);
-      if(sh>0){z.words.forEach(x=>{x.s=+clamp(x.s+sh,0,o.adur).toFixed(2);x.e=+clamp(x.e+sh,0,o.adur).toFixed(2)});
-        z.s=+clamp(z.s+sh,0,o.adur).toFixed(2);z.e=+clamp(z.e+sh,0,o.adur).toFixed(2)}}
+    if(z.s<=prev.e){
+      const ov=prev.e-z.s;
+      if(o.tight&&ov<.25&&prev.words.length){
+        prev.e=+Math.max(prev.words[prev.words.length-1].s+.1,z.s-.02).toFixed(2);
+        prev.words[prev.words.length-1].e=prev.e;
+      }else{
+        const sh=Math.min(o.adur-z.s,ov+.02);
+        if(sh>0){z.words.forEach(x=>{x.s=+clamp(x.s+sh,0,o.adur).toFixed(2);x.e=+clamp(x.e+sh,0,o.adur).toFixed(2)});
+          z.s=+clamp(z.s+sh,0,o.adur).toFixed(2);z.e=+clamp(z.e+sh,0,o.adur).toFixed(2)}
+      }
+    }
   }
   // كشف تكرار القارئ لآية أو كلمة: أي كلمات زيادة في الصوت مطابقة لنص اتقال قبل كده
   // بتتسجّل كظهور تاني بعد لحظة «مسح» فتختفي المرة الأولى وبعدين تتكتب تاني
@@ -1946,28 +2005,42 @@ async function autoDetect(hint){
 async function autoCount(){const sm=await envOf({src:AW.aud});let mx=0;for(const v of sm)if(v>mx)mx=v;if(!mx)throw 0;const n=sm.length,nf=pc(sm,0,n-1,.08),th=nf+(mx-nf)*.05;let a=0,z=n-1;while(a<z&&sm[a]<th)a++;while(z>a&&sm[z]<th)z--;let k=1,run=0;for(let i=a;i<=z;i++){if(sm[i]<th)run++;else{if(run>=22)k++;run=0}}return k}
 async function buildClips(o,onProg){
   const T=o.vd>0?o.vd:o.adur,ad=Math.min(o.adur,T);let id=1;const c=[];
-  const oneMode=o.style==="hl1"||o.style==="wordM",wantAsr=o.asr==="explicit";
+  const oneMode=o.style==="hl1"||o.style==="wordM",wantAsr=!!o.asr&&!!o.aud&&!!o.adur;
   const au={id:id++,k:'a',src:o.aud,name:"تلاوة",s:0,d:ad,off:0,dd:o.adur,vol:o.vol??100,fi:o.fi||0,fo:o.fo||0,fl:0,auto:"aud"};
   const ayU=o.ayahs.map(sw).filter(Boolean);
   const preU=oneMode?[]:[...(o.pre>1?[ISTA]:[]),...(o.pre>0?[BASM]:[])].map(sw).filter(Boolean);
   const units=[...preU,...ayU];
   let envRes=null,res=null,asr=false;
+  window.__asrOffline=false;window.__asrNotice="";window.__asrFatal="";
   if(oneMode&&!wantAsr){
-    // تايم لاين واحد مباشر: الآيات بالترتيب اللي اتنستخت بيه بالظبط، من غير أي تعرف على الصوت أو تحميل نموذج أو تحليل صوت
-    if(onProg)onProg("جاري تحط التايم لاين بالآيات بالترتيب اللي اخترتها…",62);
+    // تايم لاين واحد مباشر: الآيات بالترتيب اللي اتنستخت بيه بالظبط، من غير أي تعرف على الصوت أو تحميل نموذج
+    if(onProg)onProg("لحظات…",62);
     const eq=equalWords(ayU.flat(),Math.max(.5,ad));let k=0;
     res=ayU.map(u=>{const ws=eq.slice(k,k+u.length).map(x=>({w:x.w,s:x.t0,e:x.t1}));k+=u.length;
       return{s:0,e:+Math.max(.5,ad).toFixed(2),words:ws}});
   }else{
-    if(onProg)onProg("جاري توزيع الآيات على التايملاين…",30);
-    try{envRes=await alignUnits({...au,d:o.adur},units,0,o.adur);if(onProg)onProg("اتظبطت حدود الآيات على موجة الصوت",62)}catch{}
-    // مفيش تعرف على الصوت تلقائيًا عند إنشاء المشروع — مزامنة الكلمات بالنت بتحصل بس لما المستخدم يضغط زرارها بنفسه
-    if(wantAsr&&o.aud){try{res=await asrAlign(o,units,envRes,onProg);asr=!!res}catch{}}
+    if(onProg)onProg("جاري تجهيز المزامنة…",30);
+    try{envRes=await alignUnits({...au,d:o.adur},units,0,o.adur);if(onProg)onProg("لحظات…",60)}catch{}
+    if(wantAsr){
+      // أولًا المزامنة بالنت (الأدق)، ولو مفيش نت يشتغل النموذج المحمّل محليًا بس لما المستخدم يكون حمّله
+      if(!navigator.onLine)window.__asrOffline=true;
+      try{
+        res=await asrAlign({...o,tight:true},units,envRes,p=>onProg&&onProg("لحظات…",60+18*p));
+        asr=!!res;
+        window.__asrOffline=!!window.__asrOffline;
+        if(window.__asrOffline&&res)window.__asrNotice="ما فيش نت · النموذج المحمّل هيعمل أوف لاين ودقته أقل — وصل النت للحصول على نتيجة أفضل";
+        else if(window.__asrOffline&&!res)window.__asrFatal="ما فيش نت، ومفيش نموذج محمّل للمزامنة أوف لاين — وصل النت للحصول على نتيجة أفضل أو استخدم «مزامنة يدوية»";
+      }catch(e){
+        if(e&&/__cancel__/.test(e.message||""))throw e;
+        window.__asrFatal="ما فيش نت، ومفيش نموذج محمّل للمزامنة أوف لاين — وصل النت للحصول على نتيجة أفضل أو استخدم «مزامنة يدوية»";
+      }
+    }
     if(!res&&envRes){res=envRes;asr=false}
     if(!res){try{res=await alignUnits({...au,d:o.adur},units,0,o.adur)}catch{}}
-    if(onProg)onProg("جاري توزيع النص والصور على التايملاين…",78);
+    if(onProg)onProg("لحظات…",82);
     if(!res){const aw=units.map(u=>wts(u).reduce((x,y)=>x+y,0)),W=aw.reduce((x,y)=>x+y,0);let t=0;res=units.map((u,j)=>{const d=o.adur*aw[j]/W,w=equalWords(u,d).map(x=>({w:x.w,s:+(t+x.t0).toFixed(2),e:+(t+x.t1).toFixed(2)})),r={s:+t.toFixed(2),e:+(t+d).toFixed(2),words:w};t+=d;return r})}
   }
+  const tight=!!asr;
   const ar=res.slice(preU.length);
   const n=o.imgs.length,per=T/n,strong=ar.slice(1).map(r=>r.s),weak=ar.flatMap(r=>r.words.slice(1).map(w=>w.s)),bnd=[0];
   for(let i=1;i<n;i++){const tg=i*per,prev=bnd[i-1],pick=(arr,tol)=>{let b=null,bd=tol;for(const x of arr){if(x<=prev+.8||x>=T-.8)continue;const q=Math.abs(x-tg);if(q<bd){bd=q;b=x}}return b};
@@ -1978,60 +2051,70 @@ async function buildClips(o,onProg){
   const preLen=preU.reduce((s,u)=>s+u.length,0),rawReps=(res&&res.repeats)||[];
   const oneReps=rawReps.map(x=>({t:x.t,words:x.words.filter(w=>w.i>=preLen).map(w=>({...w,i:w.i-preLen}))})).filter(x=>x.words.length);
   const one=o.style==="hl1"||o.style==="wordM";
-  if(one){const aw=o.ayahs.flatMap(sw),wm=o.style==="wordM";let off=0;
-    const ws=ar.flatMap(r=>{const part=rel(r.words,0).map((w,k)=>({...w,i:off+k,gs:!wm&&k===0}));off+=r.words.length;return part});
+  const wantOne=one||(wantAsr&&res&&res.repeats&&res.repeats.length&&o.ayahs.length===1);
+  if(wantOne){const aw=o.ayahs.flatMap(sw),wm=o.style==="wordM";let off=0;
+    const base=wantOne&&!one?0:0;
+    const ws=ar.flatMap(r=>{const part=rel(r.words,base).map((w,k)=>({...w,i:off+k,gs:!wm&&k===0}));off+=r.words.length;return part});
     oneReps.forEach(r=>r.words.forEach(w=>ws.push({w:w.w,t0:+(w.s-r.t).toFixed(2),t1:+(w.e-r.t).toFixed(2),i:w.i,gs:1})));
     ws.sort((p,q)=>p.t0-q.t0);
-    c.push(mk({s:0,d:+ad.toFixed(2),text:aw.join(" "),ayah:true,style:wm?"word":"hl",hcolor:o.hcolor||"",maxw:wm?0:(o.maxw||0),wpg:wm?1:(o.wpg||2),hdim:!!o.hdim,hdone:o.hdone||"",words:ws.length?ws:equalWords(aw,ad),clears:oneReps.length?oneReps.map(r=>+Math.max(0,r.t).toFixed(2)):undefined}))}
+    const s0=wantOne&&!one&&tight&&ar[0]&&ar[0].words.length?ar[0].words[0].s:0;
+    const e1=wantOne&&!one&&tight&&ar[0]&&ar[0].words.length?Math.max(...ar[0].words.map(x=>x.e)):ad;
+    c.push(mk({s:s0,d:Math.max(.3,+(e1-s0).toFixed(2)),text:aw.join(" "),ayah:true,gaps:!!(tight&&!one),style:wm?"word":"hl",hcolor:o.hcolor||"",maxw:wm?0:(o.maxw||0),wpg:wm?1:(o.wpg||2),hdim:!!o.hdim,hdone:o.hdone||"",words:ws.length?ws:equalWords(aw,ad),clears:oneReps.length?oneReps.map(r=>+Math.max(0,r.t).toFixed(2)):undefined}))}
   else ar.forEach((r,j)=>{const nx=j+1<ar.length?ar[j+1].s:ad,j0=preU.length+j,uw=units[j0]||[],base=units.slice(0,j0).reduce((s,u)=>s+u.length,0);
     const rr=rawReps.filter(x=>x.words.length&&x.words.every(w=>w.i>=base&&w.i<base+uw.length)&&x.t>=r.s-.1&&x.t<nx+.1);
     const repEnd=rr.length?Math.max(...rr.flatMap(x=>x.words.map(w=>w.e))):0;
-    const end=Math.min(nx,Math.max(r.e+.2,r.s+.3,repEnd+.2));
-    if(o.style==="word")grp(r.words.length,o.wpg||1).forEach(([a,b])=>{const e=Math.min(end,b<r.words.length?r.words[b].s:r.e+.2),ws=r.words.slice(a,b);c.push(mk({s:ws[0].s,d:Math.max(.2,+(e-ws[0].s).toFixed(2)),text:ws.map(x=>x.w).join(" ")}))});
-    else{const rws=rel(r.words,r.s),rcl=[];rws.forEach((w,k)=>w.i=base+k);
-      rr.forEach(x=>{x.words.forEach(w=>rws.push({w:w.w,t0:+(w.s-r.s).toFixed(2),t1:+(w.e-r.s).toFixed(2),i:w.i-base,gs:1}));rcl.push(+(x.t-r.s).toFixed(2))});
+    const spoken=r.words.length?r.words[0].s:r.s;
+    const end=(tight?Math.min(nx,Math.max(r.e,repEnd)):Math.min(nx,Math.max(r.e+.2,r.s+.3,repEnd+.2)));
+    if(o.style==="word")grp(r.words.length,o.wpg||1).forEach(([a,b])=>{const e=Math.min(end,b<r.words.length?r.words[b].s:r.e+.2),ws=r.words.slice(a,b);if(!ws.length)return;c.push(mk({s:ws[0].s,d:Math.max(.2,+(e-ws[0].s).toFixed(2)),text:ws.map(x=>x.w).join(" ")}))});
+    else{const rws=tight?r.words.map((w,k)=>({...w,t0:+((w.s-spoken)).toFixed(2),t1:+((w.e-spoken)).toFixed(2),i:base+k})):rel(r.words,r.s).map((w,k)=>({...w,i:base+k})),rcl=[];
+      rr.forEach(x=>{x.words.forEach(w=>rws.push({w:w.w,t0:+(w.s-(tight?spoken:r.s)).toFixed(2),t1:+(w.e-(tight?spoken:r.s)).toFixed(2),i:w.i-base,gs:1}));rcl.push(+(x.t-(tight?spoken:r.s)).toFixed(2))});
       rws.sort((p,q)=>p.t0-q.t0);
-      c.push(mk({s:r.s,d:Math.max(.3,+(end-r.s).toFixed(2)),text:units[j0].join(" "),ayah:true,style:o.style==="wordA"?"word":"hl",hcolor:o.hcolor||"",maxw:o.style==="wordA"?0:(o.maxw||0),wpg:o.style==="wordA"?1:(o.wpg||2),hdim:!!o.hdim,hdone:o.hdone||"",words:rws,clears:rcl.length?rcl:undefined}))}});
-  S.c=c;S.vdur=o.vd>0?o.vd:0;nid=id;if(onProg)onProg("اتجهز المشروع وجاهز للتعديل…",92);return asr?"asr":"env";
+      const smart=o.style==="wordA";
+      c.push(mk({s:spoken,d:Math.max(.3,+(end-spoken).toFixed(2)),text:units[j0].join(" "),ayah:true,gaps:!!tight,style:smart?"word":"hl",hcolor:o.hcolor||"",maxw:smart?0:(o.maxw||0),wpg:smart?1:(o.wpg||2),hdim:!!o.hdim,hdone:o.hdone||"",words:rws,clears:rcl.length?rcl:undefined}))}});
+  S.c=c;S.vdur=o.vd>0?o.vd:0;nid=id;if(onProg)onProg("اتجهز المشروع…",92);
+  if(window.__asrFatal)setTimeout(()=>toast(window.__asrFatal),400);
+  else if(window.__asrNotice)setTimeout(()=>toast(window.__asrNotice),400);
+  return asr?"asr":"env";
 }
 // شاشة انتظار دقيقة أثناء إنشاء المشروع: توضح الخطوة والنسبة والوقت المتبقي ثم تدخل المحرر تلقائيًا
 async function runBuild(fn){
   const ov=E(`<div id="mfbuild" style="position:fixed;inset:0;z-index:340;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="width:100%;max-width:340px;gap:12px;text-align:center">
     <div style="color:var(--au);font-weight:700;font-size:15px">${ic("spark",18)} انتظر حتى يتم عمل الفيديو الخاص بك</div>
-    <div id="mfbstep" style="font-size:13px;color:var(--tx)">جاري تجهيز المشروع…</div>
+    <div id="mfbstep" style="font-size:13px;color:var(--tx)">لحظات…</div>
     <div style="height:9px;border-radius:99px;background:var(--pn2);overflow:hidden"><div id="mfbfill" style="height:100%;width:6%;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--au));transition:width .25s"></div></div>
-    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu)"><span id="mfbpct">6%</span><span id="mfbeta">جاري حساب الوقت المتبقي…</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu)"><span id="mfbpct">6%</span><span id="mfbeta">متبقي نحو لحظات…</span></div>
     <button type="button" class="sm" id="mfbx">إلغاء</button></div></div>`);
   document.body.appendChild(ov);
   const st=ov.querySelector("#mfbstep"),fill=ov.querySelector("#mfbfill"),pctEl=ov.querySelector("#mfbpct"),eta=ov.querySelector("#mfbeta");
-  let pct=6,t0=Date.now(),lastStep="جاري تجهيز المشروع…",lastP=6,lastT=Date.now(),rate=0;
+  let pct=6,lastStep="لحظات…",lastP=6,lastT=Date.now(),rate=0;
   const isCancel=()=>ov.dataset.cancel==="1";
   const paint=()=>{const now=Date.now(),stall=(now-lastT)/1000;
     st.textContent=lastStep;fill.style.width=Math.min(98,pct)+"%";pctEl.textContent=Math.round(Math.min(98,pct))+"%";
     if(pct>lastP+.3){const inst=(pct-lastP)/Math.max(.2,(now-lastT)/1000);rate=rate?rate*.6+inst*.4:inst;lastP=pct;lastT=now}
-    eta.textContent=pct>=99?"على وشك الانتهاء…":(stall>8?"جاري التحميل والتحليل…":(rate>.05?"متبقي نحو "+Math.min(1200,Math.max(1,Math.ceil((100-pct)/rate)))+" ثانية":"جاري حساب الوقت المتبقي…"))};
+    eta.textContent=pct>=99?"على وشك الانتهاء…":(rate>.05?"متبقي نحو "+Math.min(1200,Math.max(1,Math.ceil((100-pct)/rate)))+" ثانية":"متبقي نحو لحظات…")};
   const set=(msg,p)=>{lastStep=msg;if(p!=null)pct=Math.max(pct,Math.min(99,p));paint()};
   const iv=setInterval(paint,250);paint();
   try{const res=await fn(set,isCancel);if(isCancel())throw new Error("__cancel__");set("اتعمل المشروع — جاري فتح المحرر…",100);return res}
   finally{clearInterval(iv);ov.remove()}
 }
+function oneMode(){const v=$("#wzst")&&$("#wzst").value;return v==="hl1"||v==="wordM"}
 async function buildAuto(){
   const ayahs=$$(".wzat").map(x=>x.value.trim()).filter(Boolean);
   if(!AW.imgs.length)return toast("لازم تختار صورة واحدة على الأقل");
   if(!AW.aud||!AW.adur)return toast("لازم تختار صوت، وانتظر لحظة بعد اختياره");
   if(!ayahs.length)return toast("اختار الآيات من المكتبة أو اكتبها");
   if($("#wzshuf")&&$("#wzshuf").checked)AW.imgs=AW.imgs.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
-  const o={imgs:AW.imgs,aud:AW.aud,adur:AW.adur,ayahs,style:$("#wzst").value,anim:$("#wzan2").value,hcolor:$("#wzh").checked?$("#wzc").value:"",font:$("#wzf").value,size:+$("#wzsz").value||0,color:$("#wztc").value,bold:$("#wzb").checked,pos:$("#wzp").value,vol:+$("#wzv").value,fi:+$("#wzfi").value,fo:+$("#wzfo").value,izoom:+$("#wziz").value||100,iop:+$("#wzio").value,ifade:+$("#wzif").value,ianim:$("#wzia").value,vd:+$("#wzd").value,pre:+$("#wzpre").value,asr:false,maxw:+$("#wzmw").value||0,wpg:+$("#wzwg").value||2,hdim:$("#wzdim").checked,hdone:$("#wzdnon").checked?$("#wzdn").value:""};
+  const o={imgs:AW.imgs,aud:AW.aud,adur:AW.adur,ayahs,style:$("#wzst").value,anim:$("#wzan2").value,hcolor:$("#wzh").checked?$("#wzc").value:"",font:$("#wzf").value,size:+$("#wzsz").value||0,color:$("#wztc").value,bold:$("#wzb").checked,pos:$("#wzp").value,vol:+$("#wzv").value,fi:+$("#wzfi").value,fo:+$("#wzfo").value,izoom:+$("#wziz").value||100,iop:+$("#wzio").value,ifade:+$("#wzif").value,ianim:$("#wzia").value,vd:+$("#wzd").value,pre:+$("#wzpre").value,asr:!(oneMode()),maxw:+$("#wzmw").value||0,wpg:+$("#wzwg").value||2,hdim:$("#wzdim").checked,hdone:$("#wzdnon").checked?$("#wzdn").value:""};
   const id=Date.now().toString(36),now=Date.now(),ix=LS("mf_idx:"+U)||[],aw={...o};delete aw.imgs;delete aw.aud;delete aw.adur;
   let sync;try{sync=await runBuild(async(set,isCancel)=>{
     P={id,name:AWname||"مشروع آية",created:now,opened:now,ri:NR,aw};
-    set("جاري تجهيز التايم لاين بالآيات اللي اخترتها…",18);
+    set("لحظات…",18);
     const r=await buildClips(o,set);if(isCancel())throw new Error("__cancel__");
-    set("جاري توزيع الآيات والصور على التايملاين…",72);
+    set("لحظات…",88);
     ix.push({id,name:P.name,created:now,opened:now,ri:NR});LS("mf_idx:"+U,ix);await kset("p:"+U+":"+id,{c:S.c,vd:S.vdur,aw});
-    set("اتحفظ المشروع — جاري فتح المحرر…",94);return r})}catch(e){if(e&&/__cancel__/.test(e.message||"")){toast("تم إلغاء إنشاء المشروع");return}throw e}
+    set("اتحفظ المشروع…",94);return r})}catch(e){if(e&&/__cancel__/.test(e.message||"")){toast("تم إلغاء إنشاء المشروع");return}throw e}
   if(!sync)return;
-  $("#sh3").classList.remove("on");enter();if(o.style==="hl1"||o.style==="wordM"){const tc=S.c.find(x=>x.k==='t');if(tc){S.sel=tc.id;tl();dock();frame()}toast(`تم! دوس «${ic("wave",14)} مزامنة يدوية» في إعدادات الآية وزامن الكلمات`)}else toast("تم! "+(sync==="asr"?"الآيات اتزامنت مع كلام القارئ":"اتزامنت بالتحليل المحلي")+" — تقدر تعدّل أي حاجة هنا")}
+  $("#sh3").classList.remove("on");enter();if(o.style==="hl1"||o.style==="wordM"){const tc=S.c.find(x=>x.k==='t');if(tc){S.sel=tc.id;tl();dock();frame()}toast(`تم! دوس «${ic("wave",14)} مزامنة يدوية» في إعدادات الآية وزامن الكلمات`)}else toast("تم! "+(sync==="asr"?"الآيات اتزامنت مع كلام القارئ":"اتزامنت بالتقدير المبدئي — تقدر تزامن يدويًا")+" — تقدر تعدّل أي حاجة هنا")}
 $("#rerun").onclick=async()=>{if(!subOK())return toast(`${ic("lock",14)} التعديل التلقائي بالاشتراك فقط`);
   const imgs=S.c.filter(c=>c.auto==="img").sort((a,b)=>a.s-b.s).map(c=>({src:c.src,name:c.name})),au=S.c.find(c=>c.auto==="aud"),t=S.c.find(c=>c.k==='t');
   if(!imgs.length||!au||!P.aw||!P.aw.ayahs)return toast("الصور أو الصوت الأصلي اتحذفوا");
@@ -2047,7 +2130,7 @@ const sigMsg=(n,r)=>new TextEncoder().encode("mf-sub:"+n+":"+r.toUpperCase());
 async function verSub(n,code){try{const ids=code?(LS("mf_reql:"+n)||[]):[LS("mf_scid:"+n)];code=code||LS("mf_sc:"+n);if(!code)return false;const k=await crypto.subtle.importKey("jwk",PUB,EC,false,["verify"]);
   for(const id of ids){if(id&&await crypto.subtle.verify(SG,k,unb(code.trim()),sigMsg(n,id))){LS("mf_scid:"+n,id);return true}}return false}catch{return false}}
 $("#reqw").onclick=()=>{const id=Math.random().toString(36).slice(2,8).toUpperCase(),l=LS("mf_reql:"+U)||[];l.unshift(id);LS("mf_reql:"+U,l.slice(0,5));
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("طلب اشتراك M-Fayed Studio\nالاسم: "+U+"\nالرمز: "+enc(id)),"_blank")};
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("طلب اشتراك محراب\nالاسم: "+U+"\nالرمز: "+enc(id)),"_blank")};
 $("#reqa").onclick=async()=>{const c=$("#reqi").value.trim();if(await verSub(U,c)){LS("mf_sc:"+U,c);S.sub=true;try{frame()}catch{}toast("تم تفعيل الاشتراك ✔ (اتشالت العلامة المائية)");home()}else toast("الكود غير صحيح")};
 $("#subkv").onclick=()=>{const k=LS("mf_ownk");if(!k)return toast("مفيش مفتاح محفوظ على الجهاز ده");$("#subo").textContent=k;toast("انسخ المفتاح واحفظه في مكان آمن")};$("#subks").onclick=()=>{const k=$("#subk").value.trim();if(k){LS("mf_ownk",k);$("#subk").value="";toast("تم حفظ المفتاح على الجهاز ده")}};
 $("#subg").onclick=async()=>{const n=$("#subn").value.trim().toLowerCase(),r=dec($("#subr").value),d=LS("mf_ownk");if(!d)return toast("احفظ مفتاحك السري الأول");if(!n||!r)return toast("اكتب الاسم والرمز");try{const k=await crypto.subtle.importKey("jwk",{...PUB,d,ext:true},EC,false,["sign"]);$("#subo").textContent=b64(await crypto.subtle.sign(SG,k,sigMsg(n,r)))}catch{toast("المفتاح غير صحيح")}};
@@ -2089,7 +2172,7 @@ function applyUIFont(n,save=true){if(!UIFONTS.some(x=>x[0]===n))n="Cairo";loadGF
 function renderAccountExtras(){
   if(!U||!$("#profcard"))return;
   $("#profname").textContent=PROFILE.name||U;
-  $("#profmail").textContent=(PROFILE.email?PROFILE.email+" · ":"")+"محرر فيديو · M-Fayed Studio";
+  $("#profmail").textContent=(PROFILE.email?PROFILE.email+" · ":"")+"مونتاج الآيات التلقائي · محراب";
   $("#profbadge").innerHTML=S.role==="owner"?ic("crown",14)+" حساب المالك":(subOK()?"✦ اشتراك مفعّل":"عضو · اشتراك غير مفعّل");
   $("#profavtxt").textContent=(U[0]||"M").toUpperCase();
   const av=$("#profavimg");if(PROFILE.av){av.src=PROFILE.av;av.hidden=false;$("#profavtxt").hidden=true;$("#profavrm").hidden=false}
@@ -2156,7 +2239,25 @@ document.addEventListener("click",e=>{const x=e.target.closest("[data-close]");i
    if(n!==n2)return toast("الباسوردين مش متطابقين");
    us[u]=await sha("mf-u:"+u+":"+n);LS("mf_users",us);$("#cpold").value=$("#cpnew").value=$("#cpnew2").value="";$("#mcpw").style.display="none";toast("تم تغيير الباسورد بنجاح")};
  $("#setasr").value=LS("mf_asr")||"Xenova/whisper-base";
- $("#setasr").onchange=e=>{LS("mf_asr",e.target.value);ASRM=null;toast("هيتستخدم النموذج الجديد عند التعرف القادم")};
+ $("#setasr").onchange=e=>{LS("mf_asr",e.target.value);ASRM=null;toast("هيتستخدم الإعداد الجديد عند المزامنة القادمة")};
+ async function dlOfflineModel(){
+   if(!navigator.onLine)return toast("ما فيش نت — وصل النت لتحميل نموذج المزامنة بدون إنترنت");
+   try{
+     const a=await asrLoad(p=>toast("جاري تجهيز نموذج المزامنة… "+Math.round(p)+"%"));
+     if(!a)throw new Error("fail");
+     ASRM=a;renderOfflineModel();toast("النموذج المحمّل جاهز للمزامنة بدون إنترنت (بدقّة أقل من بالنت)");
+   }catch(e){toast("تعذّر التحميل، جرّب تاني لما النت يكون ثابت")}
+ }
+ function renderOfflineModel(){
+   const ok=!!ASRM,st=ok?"تقدر تزامن أوف لاين بدقّة أقل":"اضغط للتحميل الاختياري";
+   const a=$("#setoffst"),b=$("#acoffst");
+   if(a)a.textContent=ok?"✓ محمّل":st;
+   if(b)b.textContent=ok?"✓ محمّل":"اختياري";
+ }
+ $("#setoffmodel").onclick=dlOfflineModel;
+ $("#acoffmodel").onclick=dlOfflineModel;
+ window.__mfDlOffline=dlOfflineModel;
+ renderOfflineModel();
  $("#setclrq").onclick=()=>{QI=null;TRANS.clear();kdel("quran-simple").catch(()=>{});toast("تم مسح نص المصحف المحفوظ")};
  $("#setqimp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const j=JSON.parse(await f.text());LS("mf_quran",Object.assign(LS("mf_quran")||{},j));toast("تم استيراد النص القرآني")}catch{toast("ملف JSON غير صالح")}};
  // بطاقة الحساب والمظهر والخطوط
