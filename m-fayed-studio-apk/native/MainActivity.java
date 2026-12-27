@@ -24,20 +24,6 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception ignored) {}
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        keepWebViewAlive();
-        try {
-            WebView wv = getBridge().getWebView();
-            if (wv != null) {
-                // استعادة آخر شاشة/مشروع محفوظة في التطبيق بدل فقدان موقف المستخدم
-                wv.evaluateJavascript(
-                    "try{window.dispatchEvent(new Event('pageshow'));" +
-                    "if(window.__mfRestore)window.__mfRestore();}catch(e){}", null);
-            }
-        } catch (Exception ignored) {}
-    }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
