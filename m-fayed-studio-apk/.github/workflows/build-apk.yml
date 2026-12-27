@@ -23,9 +23,7 @@ jobs:
           cp -r icons-res/* android/app/src/main/res/
           sed -i 's#<application#<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />\n    <application#' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --info 2>&1 | tee /tmp/build.log; test ${PIPESTATUS[0]} -eq 0
-      - if: failure()
-        uses: actions/upload-artifact@v4
-        with: {name: build-log, path: /tmp/build.log}
+      - name: Build APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --info > /tmp/build.log 2>&1 || { tail -n 120 /tmp/build.log; exit 1; }
       - uses: actions/upload-artifact@v4
         with: {name: m-fayed-studio-apk, path: android/app/build/outputs/apk/debug/app-debug.apk}
