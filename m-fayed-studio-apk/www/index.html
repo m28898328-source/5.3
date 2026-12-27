@@ -36,17 +36,58 @@ var _u=JSON.parse(localStorage.getItem("mf_sess")||"null"),_uf=(_u&&JSON.parse(l
 :root[data-pal=blue]{--p:#0983C2;--pd:#193266;--pl:#48A8DA;--pb:#E8F4FB;--pm:#2A7FB0;--pg:#C49A45;--pgl:#E5C982}
 :root[data-pal=amber]{--p:#E8590E;--pd:#7B2F14;--pl:#F59A50;--pb:#FFF1E6;--pm:#C2511C;--pg:#C49A45;--pgl:#E5C982}
 :root[data-pal=glass]{--p:#7DD3FC;--pd:#1E3A5F;--pl:#BAE6FD;--pb:#E0F2FE;--pm:#38BDF8;--pg:#F3D98A;--pgl:#FDE68A}
-/* تأثير زجاجي: شفافية + ضبابية مع حواف مضيئة */
-html[data-pal=glass] body{background:linear-gradient(155deg,#0f172a 0%,#1b2b4b 42%,#3b1d4f 100%) fixed}
-html[data-pal=glass][data-theme=light] body{background:linear-gradient(155deg,#e0f2fe 0%,#f5f3ff 48%,#fef3c7 100%) fixed}
-html[data-pal=glass] .card,html[data-pal=glass] .pc,html[data-pal=glass] .bnav,html[data-pal=glass] .sheet>div,html[data-pal=glass] .dock,html[data-pal=glass] .sec,html[data-pal=glass] .card.au-card{
- background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.28)!important;
- backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
- box-shadow:0 10px 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.22)!important}
-html[data-pal=glass][data-theme=light] .card,html[data-pal=glass][data-theme=light] .pc,html[data-pal=glass][data-theme=light] .bnav,html[data-pal=glass][data-theme=light] .sheet>div,html[data-pal=glass][data-theme=light] .dock,html[data-pal=glass][data-theme=light] .sec,html[data-pal=glass][data-theme=light] .card.au-card{
- background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.75)!important}
-html[data-pal=glass] .sheet{background:rgba(8,12,24,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-html[data-pal=glass] input,html[data-pal=glass] select,html[data-pal=glass] textarea{background:rgba(255,255,255,.10)!important}
+/* «زجاجي (شفاف)» على طريقة الآيفون: خلفية مضيئة + ضبابية قوية +
+   لمعان حواف زجاجي (Specular Rim) وبطاقات عائمة شبه شفافة */
+html[data-pal=glass] body{
+ background:
+  radial-gradient(70vmax 55vmax at 82% 4%,rgba(56,189,248,.52),transparent 62%),
+  radial-gradient(62vmax 48vmax at 6% 26%,rgba(168,85,247,.46),transparent 62%),
+  radial-gradient(60vmax 50vmax at 88% 78%,rgba(244,114,182,.38),transparent 64%),
+  radial-gradient(58vmax 46vmax at 18% 96%,rgba(45,212,191,.36),transparent 64%),
+  linear-gradient(155deg,#0b1224 0%,#16213e 48%,#23183c 100%) fixed;
+ background-attachment:fixed}
+html[data-pal=glass][data-theme=light] body{
+ background:
+  radial-gradient(70vmax 55vmax at 82% 4%,rgba(125,211,252,.85),transparent 62%),
+  radial-gradient(62vmax 48vmax at 6% 26%,rgba(196,181,253,.75),transparent 62%),
+  radial-gradient(60vmax 50vmax at 88% 78%,rgba(253,186,232,.72),transparent 64%),
+  radial-gradient(58vmax 46vmax at 18% 96%,rgba(153,246,228,.68),transparent 64%),
+  linear-gradient(155deg,#e8f5ff 0%,#f5f0ff 50%,#fff4e6 100%) fixed;
+ background-attachment:fixed}
+html[data-pal=glass] .app,html[data-pal=glass] .scrn,html[data-pal=glass] #au{background:transparent}
+html[data-pal=glass] .card,html[data-pal=glass] .pc,html[data-pal=glass] .bnav,html[data-pal=glass] .sheet>div,html[data-pal=glass] .dock,html[data-pal=glass] .sec,html[data-pal=glass] .prof,html[data-pal=glass] .card.au-card,html[data-pal=glass] .mfmodal .card{
+ background:linear-gradient(150deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,.15) 100%)!important;
+ border:1px solid rgba(255,255,255,.34)!important;
+ backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);
+ box-shadow:0 14px 40px rgba(2,6,23,.32),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.10)!important}
+html[data-pal=glass][data-theme=light] .card,html[data-pal=glass][data-theme=light] .pc,html[data-pal=glass][data-theme=light] .bnav,html[data-pal=glass][data-theme=light] .sheet>div,html[data-pal=glass][data-theme=light] .dock,html[data-pal=glass][data-theme=light] .sec,html[data-pal=glass][data-theme=light] .prof,html[data-pal=glass][data-theme=light] .card.au-card,html[data-pal=glass][data-theme=light] .mfmodal .card{
+ background:linear-gradient(150deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.40) 48%,rgba(255,255,255,.58) 100%)!important;
+ border:1px solid rgba(255,255,255,.90)!important;
+ box-shadow:0 14px 40px rgba(30,41,59,.14),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)!important}
+html[data-pal=glass] .top,html[data-pal=glass] .tools,html[data-pal=glass] .dktabs,html[data-pal=glass] .shhd{
+ background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.26);
+ backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.36)}
+html[data-pal=glass][data-theme=light] .top,html[data-pal=glass][data-theme=light] .tools,html[data-pal=glass][data-theme=light] .dktabs,html[data-pal=glass][data-theme=light] .shhd{
+ background:rgba(255,255,255,.48);border-color:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-pal=glass] .sheet{background:rgba(6,10,22,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-pal=glass][data-theme=light] .sheet{background:rgba(226,238,252,.32)}
+html[data-pal=glass] .sheet>div,html[data-pal=glass] .prof{border-radius:26px;margin-top:10px;border-bottom:1px solid rgba(255,255,255,.30)!important}
+html[data-pal=glass] .prof{margin-top:0;border-radius:18px;overflow:hidden}
+html[data-pal=glass] .shhd{padding:12px 16px;border-radius:26px 26px 0 0}
+html[data-pal=glass] .card,html[data-pal=glass] .card.au-card{border-radius:22px;border-top-width:1px!important}
+html[data-pal=glass] .sec,html[data-pal=glass] .pc{border-radius:16px}
+html[data-pal=glass] .bnav{border-radius:32px;backdrop-filter:blur(36px) saturate(200%);-webkit-backdrop-filter:blur(36px) saturate(200%)}
+html[data-pal=glass] button,html[data-pal=glass] input,html[data-pal=glass] select,html[data-pal=glass] textarea{
+ background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html[data-pal=glass][data-theme=light] button,html[data-pal=glass][data-theme=light] input,html[data-pal=glass][data-theme=light] select,html[data-pal=glass][data-theme=light] textarea{
+ background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.88)}
+html[data-pal=glass] button.pri,html[data-pal=glass] button.on,html[data-pal=glass] .seg button.on,html[data-pal=glass] .dktabs button.on,html[data-pal=glass] .seg3 button.on,html[data-pal=glass] .rg button.on,html[data-pal=glass] .pal button.on{
+ background:linear-gradient(145deg,rgba(125,211,252,.85),rgba(56,189,248,.72))!important;border:1px solid rgba(255,255,255,.55)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 18px rgba(14,165,233,.28);color:#082f49!important}
+html[data-pal=glass] .bni.on .ic{background:linear-gradient(145deg,rgba(186,230,253,.9),rgba(56,189,248,.8));border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 18px rgba(14,165,233,.28)}
+html[data-pal=glass] .mfmodal{background:rgba(6,10,22,.40);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 /* منع تصغّر الحروف ذات الحركات / الألف المد عند تغيير الخطوط */
 #tl [data-id],#tsw,#wzay,#shc [dir=rtl]{font-kerning:normal;font-feature-settings:"kern" 1,"liga" 1, "calt" 1;line-height:1.95}
 .pwwrap{position:relative;display:block;width:100%}.pwwrap input{padding-inline-end:40px}
