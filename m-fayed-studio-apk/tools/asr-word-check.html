@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص محرك توقيت الكلمات</title>
+<style>body{font-family:system-ui,sans-serif;margin:16px;max-width:760px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4px 8px;text-align:right}.u{background:#ffe9b3}</style>
+</head><body>
+<h3>فحص Whisper word timestamps على النموذج الفعلي</h3>
+<p>افتح الصفحة من متصفح (أو WebView) على جهاز فيه إنترنت، اختار ملف تلاوة قصير (10–30 ث) ثم اضغط «تشغيل». الصفحة مش جزء من التطبيق ومش بتترفع في APK.</p>
+<input type="file" id="f" accept="audio/*"> <button id="go">تشغيل</button>
+<p id="st"></p>
+<table id="t"><thead><tr><th>#</th><th>الكلمة</th><th>بداية</th><th>نهاية</th><th>مدة</th><th>حالة</th></tr></thead><tbody></tbody></table>
+<script type="module">
+const MODEL="onnx-community/whisper-base_timestamped";
+const st=t=>document.getElementById('st').textContent=t;
+document.getElementById('go').onclick=async()=>{
+  const f=document.getElementById('f').files[0];if(!f)return st('اختار ملف الأول');
+  st('جاري تحميل المكتبة والنموذج (أول مرة بياخد وقت)…');
+  const lib=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+  const asr=await lib.pipeline("automatic-speech-recognition",MODEL,{dtype:"q8"});
+  st('جاري التحليل…');
+  const ctx=new AudioContext({sampleRate:16000});
+  const buf=await ctx.decodeAudioData(await f.arrayBuffer());
+  const pcm=buf.getChannelData(0).slice(0,16000*29);
+  const out=await asr(pcm,{language:"arabic",task:"transcribe",return_timestamps:"word"});
+  const tb=document.querySelector('#t tbody');tb.innerHTML='';
+  (out.chunks||[]).forEach((c,i)=>{const [a,b]=c.timestamp||[null,null];const d=(b!=null&&a!=null)?(b-a):NaN;
+    const bad=!(d>=0.04&&d<=3);
+    tb.insertAdjacentHTML('beforeend',`<tr class="${bad?'u':''}"><td>${i+1}</td><td>${String(c.text).trim()}</td><td>${a}</td><td>${b}</td><td>${isFinite(d)?d.toFixed(2):'—'}</td><td>${bad?'مشكوك فيه':'ok'}</td></tr>`)});
+  st('تم: '+(out.chunks||[]).length+' كلمة. راجع الجدول: كل كلمة لها بداية ونهاية حقيقية؟');
+};
+</script></body></html>

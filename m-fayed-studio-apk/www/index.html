@@ -1181,6 +1181,7 @@ function dock(){
       +qsec("q")+`<p style="grid-column:1/-1;margin:0;font-size:12px"><a href="https://din.hk/quran" target="_blank" rel="noopener">أو انسخ آية من din.hk/quran</a> والصقها في النص.</p>`;
     if(c.ayah)h+=DET("إعدادات الآية ومزامنة القارئ",`<b>إعدادات الآية</b><label>طريقة الظهور<select id="aystyle">${(()=>{const cv=modeOf(c);return MODES.map(([v,l])=>`<option value="${v}"${v===cv?" selected":""}>${l}</option>`).join("")})()}</select></label><label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" data-k="smart" style="width:auto" ${c.smart!==false?"checked":""}> تحديد ذكي للكلمات في الشاشة عند سكتات القارئ (بدل عدد ثابت)</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hlon" style="width:auto" ${c.hcolor?"checked":""}> تفعيل الهايلايت</label><label>لون الهايلايت<input type="color" data-k="hcolor" value="${c.hcolor||c.hc||"#d4af37"}"></label><button class="sm" id="resync" style="grid-column:1/-1">إعادة ضبط التوقيت حسب صوت القارئ</button><button class="sm" id="tapsync" style="grid-column:1/-1">${ic("wave",14)} مزامنة يدوية (اضغط مع كل ظهور)</button><button class="sm" id="wb1">◀ الكلمات أبكر 0.1ث</button><button class="sm" id="wb2">الكلمات أتأخر 0.1ث ▶</button><label>عدد الكلمات في كل ظهور (للمقاطع التلقائية)<input type="number" data-k="wpg" min="1" value="${c.wpg||1}"></label><label>عدد الكلمات في الشاشة ومع كل ضغطة (1 = كلمة كلمة · 0 = الآية كلها)<input type="number" data-k="maxw" min="0" value="${c.maxw||0}"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdim" style="width:auto" ${c.hdim?"checked":""}> تعتيم الكلمات اللي لسه ما اتقالتش</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdoneon" style="width:auto" ${c.hdone?"checked":""}> تلوين الكلمات اللي اتقالت</label><label>لونها<input type="color" data-k="hdone" value="${c.hdone||c.hdc||'#f1d98a'}"></label>`);
     else h+=`<button class="sm" id="toayah" style="grid-column:1/-1">${ic("mic",14)} تفعيل وضع الآية (كلمة بكلمة، بتتبع صوت القارئ)</button>`;
+    if(c.ayah&&c.words&&c.words.length)h+=wordEditSec(c);
     h+=wmSec()}
   if(c.k!=='t')h+=PV(c);
   if(c.k==='v')h+=`<label>مدة الظهور (ثانية)<input type="number" id="dur" data-k="d" min=".5" step=".1" value="${c.d}"></label>`+N("الشفافية (٪)","op",0,100,c.op)+N("التكبير (٪)","zoom",10,500,c.zoom)+N("ظهور (ث)","fi",0,30,c.fi||0,.1)+`<label>اختفاء (ث)<input type="number" id="fof" data-k="fo" min="0" max="30" step=".1" value="${c.fo||0}"></label>`+N("التدوير (درجة)","rot",-360,360,c.rot||0)+O("الحركة","anim",[["none","بدون"],["zoomin","تقريب"],["zoomout","تبعيد"],["pan","تحريك"]],c.anim)+(c.type==='vid'?N("مستوى الصوت","vol",0,100,c.vol):"")
@@ -1190,7 +1191,7 @@ function dock(){
   if(c.k==='a')h+=N("مستوى الصوت (٪)","vol",0,100,c.vol)+N("Fade In (ثانية)","fi",0,60,c.fi||0,.1)+N("Fade Out (ثانية)","fo",0,60,c.fo||0,.1)+`<label class="w" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="fl" style="width:auto" ${c.fl?"checked":""}> ربط: الفيد إن = الفيد أوت (نفس عدد الثواني)</label><p style="grid-column:1/-1;margin:0;font-size:12px;color:var(--mu)">اسحب طرف المقطع في التايملاين لقص البداية أو النهاية، أو استخدم التحديد الدقيق تحت.</p>`+(()=>{const o=c.off||0,tot=c.dd||(o+c.d);return DET("تحديد وقص الصوت",`<p>الملف الأصلي ${tot.toFixed(1)} ث — الجزء المستخدم دلوقتي من ${o.toFixed(1)} إلى ${(o+c.d).toFixed(1)} ث. الفيديو بيخلص مع آخر الصوت (لو المدة «بطول الصوت»).</p><label>من (ثانية في الملف)<input type="number" id="trs" min="0" step=".1" value="${o.toFixed(1)}"></label><label>إلى (ثانية في الملف)<input type="number" id="tre" min="0" step=".1" value="${(o+c.d).toFixed(1)}"></label><button class="sm" id="trap" style="grid-column:1/-1">تطبيق القص</button><button class="sm" id="trh1">ابدأ الصوت من المؤشر</button><button class="sm" id="trh2">انهِ الصوت عند المؤشر</button><button class="sm" id="trall" style="grid-column:1/-1">رجّع الصوت كامل</button>`)})();
   d.innerHTML=h+"</div>";
   if(c.k==='t')qinit("q");
-  d.oninput=e=>{const t=e.target,k=t.dataset.k;if(t.dataset.w){if(t.value==="__dev"){S.fft="wm";t.value=S.wm.font;$("#ff").click();return}wmIn(t);return}if(!k)return;if(k==="font"&&t.value==="__dev"){S.fft="txt";t.value=c.font;$("#ff").click();return}if(k==="wpg"){c.wpg=Math.max(1,+t.value||1);touch();frame();return}if(k==="maxw"){c.maxw=Math.max(0,+t.value||0);touch();frame();return}if(k==="smart"){c.smart=t.checked;touch();frame();return}if(k==="hdim"){c.hdim=t.checked;touch();frame();return}if(k==="hdoneon"){c.hdone=t.checked?(c.hdc||"#f1d98a"):"";touch();frame();return}if(k==="hdone"){c.hdc=t.value;if(c.hdone)c.hdone=t.value;touch();frame();return}
+  d.oninput=e=>{const t=e.target,k=t.dataset.k;if(t.dataset.we){wordEditIn(c,t);return}if(t.dataset.w){if(t.value==="__dev"){S.fft="wm";t.value=S.wm.font;$("#ff").click();return}wmIn(t);return}if(!k)return;if(k==="font"&&t.value==="__dev"){S.fft="txt";t.value=c.font;$("#ff").click();return}if(k==="wpg"){c.wpg=Math.max(1,+t.value||1);touch();frame();return}if(k==="maxw"){c.maxw=Math.max(0,+t.value||0);touch();frame();return}if(k==="smart"){c.smart=t.checked;touch();frame();return}if(k==="hdim"){c.hdim=t.checked;touch();frame();return}if(k==="hdoneon"){c.hdone=t.checked?(c.hdc||"#f1d98a"):"";touch();frame();return}if(k==="hdone"){c.hdc=t.value;if(c.hdone)c.hdone=t.value;touch();frame();return}
     const v=t.type==="checkbox"?t.checked:(t.type==="range"||t.type==="number")?+t.value:t.value,ks=[k];
     if(k==="hlon"){c.hcolor=v?(c.hc||"#d4af37"):"";frame();return}
     if(k==="hcolor"){c.hc=v;const x=d.querySelector('[data-k=hlon]');if(x)x.checked=true}
@@ -1204,6 +1205,7 @@ function dock(){
     tl();frame()};
   d.onclick=e=>{if(tabsClick(e))return;
     const b=e.target.closest('button');if(!b)return;
+    if(c.k==='t'&&wordEditClick(c,b))return;
     if(b.dataset.g){c.src=GR[b.dataset.g];frame()}
     if(b.dataset.p!==undefined){c.size=+b.dataset.p;d.querySelectorAll('[data-k=size]').forEach(x=>x.value=c.size);d.querySelectorAll(".chips button").forEach(x=>x.classList.toggle("on",+x.dataset.p===c.size));frame()}
     if(b.dataset.ff){S.fft=b.dataset.ff;$('#ff').click()}};
@@ -1891,7 +1893,7 @@ function trimSheet(){
     const t0=Math.max(0,TR.t0),t1=Math.min(TR.orig,TR.t1);
     if(t1-t0<.5)return toast("الجزء المختار قصير جدًا (نصف ثانية على الأقل)");
     if(t0>.01||t1<TR.orig-.01){try{
-      const w=await wavOf(AW.audOrig,t0,t1);AW.aud=w.url;AW.adur=w.dur;AW.trim0=t0;AW.trim1=t1;
+      const w=await wavOf(AW.audOrig,t0,t1);AW.aud=w.url;AW.adur=w.dur;if(AW.recDet)setTimeout(recognizeAudio,0);AW.trim0=t0;AW.trim1=t1;
       $("#wzan").innerHTML="✔ صوت مقصوص ("+fm(AW.adur)+" من "+fm(AW.adurOrig||TR.orig)+")";
       toast("تم تعديل الصوت إلى "+fm(AW.adur))}
     catch(e){return toast("تعذّر قص الصوت: "+(e&&e.message||""))}}
@@ -1913,7 +1915,7 @@ function autoWizard(){
    <div class="wzgrid2"><button type="button" id="wzbd">${ic("folder",15)} الملفات</button><button type="button" id="wzba">${ic("mic",15)} المسجّل / تطبيقات الصوت</button></div></div>
   <input type="file" id="wzi" accept="image/*" multiple hidden>
   <button class="sm" id="wzfold">${ic("folder",15)} اختيار مجلد صور كامل</button><input type="file" id="wzfd" webkitdirectory multiple hidden><small id="wzn" style="color:var(--mu)">لسه ما اخترتش صور</small>
-  <input type="file" id="wza2" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav,audio/ogg,audio/opus,audio/flac,audio/amr,audio/3gpp,application/octet-stream" hidden><input type="file" id="wza" accept="audio/*" hidden><small id="wzan" style="color:var(--mu)">لسه ما اخترتش صوت</small><button type="button" class="sm pri" id="wztrimopen" hidden style="grid-column:1/-1">${ic("split",15)} تعديل الصوت (قص بالتايم)</button>
+  <input type="file" id="wza2" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav,audio/ogg,audio/opus,audio/flac,audio/amr,audio/3gpp,application/octet-stream" hidden><input type="file" id="wza" accept="audio/*" hidden><small id="wzan" style="color:var(--mu)">لسه ما اخترتش صوت</small><div id="wzrec" hidden class="wzrec" style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px"></div><button type="button" class="sm pri" id="wztrimopen" hidden style="grid-column:1/-1">${ic("split",15)} تعديل الصوت (قص بالتايم)</button>
   <div class="wzstep">الصور بتترتب بالاسم (1، 2، 3…) وبيتحدد ظهورها مع سكتات القارئ ونهاية الآيات.</div></div>
   <label>التلاوة في الصوت بتبدأ بـ<select id="wzpre"><option value="0">الآية مباشرة</option><option value="1">البسملة</option><option value="2">الاستعاذة + البسملة</option></select></label>
   <div class="sec"><b>${ic("film",15)} نسخ من المصحف</b>
@@ -1945,7 +1947,7 @@ function autoWizard(){
   $("#wza").onchange=e=>{const f=e.target.files[0];if(!f)return;rd(f).then(s=>{AW.audOrig=s;AW.adurOrig=0;AW.aud=s;AW.adur=0;AW.trim0=0;AW.trim1=null;
     $("#wzan").textContent="جاري قراءة الصوت…";
     const a=new Audio();a.preload="metadata";a.onloadedmetadata=()=>{
-      AW.adur=Math.round(a.duration*10)/10;AW.adurOrig=AW.adur;
+      AW.adur=Math.round(a.duration*10)/10;AW.adurOrig=AW.adur;setTimeout(recognizeAudio,0);
       $("#wzauch").hidden=true;$("#wzan").innerHTML="✔ <bdi class=\"bdi\">"+f.name.replace(/</g,"&lt;")+"</bdi> ("+fm(AW.adur)+")";
       if(isFinite(AW.adur)&&AW.adur>.5){const tb=$("#wztrimopen");if(tb)tb.hidden=false;
         $("#wzan").innerHTML+=' <small style="color:var(--mu)">— اضغط «تعديل الصوت» لقصه بالتايم</small>'}};
@@ -2026,6 +2028,105 @@ async function asrLoadWords(onProg){
     return ASR3;
   }catch(e){ASR3_FAIL=true;return null}
 }
+// ---- بصمة الملف الصوتي + تخزين آمن (IndexedDB) لنتائج التعرف وأجزاء التحليل ----
+const FPM=new Map();
+async function audioFp(src){if(FPM.has(src))return FPM.get(src);const v=await sha("fp1|"+src.length+"|"+src.slice(0,4000)+"|"+src.slice(-4000));FPM.set(src,v);return v}
+const kSafeGet=async k=>{try{return await kget(k)}catch{return null}};
+const kSafeSet=(k,v)=>{try{kset(k,v).catch(()=>{})}catch{}};
+// ---- التعرف التلقائي على السورة والآيات من الصوت (يستخدم المصحف الموجود داخل التطبيق) ----
+function renderRec(r,cached){
+  const box=$("#wzrec");if(!box)return;
+  AW.recDet={s:r.s,a:r.a,b:r.b,pre:r.pre||0,conf:r.conf||0};
+  AW.recUnc=!((r.conf||0)>=8);AW.recOK=!AW.recUnc;AW.recCached=!!cached;
+  box.innerHTML=`<div class="wzt">${AW.recUnc?"⚠ التعرف ضعيف — راجع السورة والآيات وصحّحها قبل الإنشاء":"✔ تم التعرف على الآيات من الصوت"}${cached?" (من الذاكرة)":""}</div>`
+    +`<div style="display:grid;grid-template-columns:1fr 78px 78px;gap:6px"><label>السورة<select id="wzrs">${SN.map((x,i)=>`<option value="${i+1}"${i+1===r.s?" selected":""}>${i+1} · ${x}</option>`).join("")}</select></label><label>من آية<input type="number" id="wzra" min="1" value="${r.a}"></label><label>إلى آية<input type="number" id="wzrb" min="1" value="${r.b}"></label></div>`
+    +`<small style="color:var(--mu)">تقدر تبدأ من منتصف السورة أو تغيّر السورة والنطاق، وبعدين اضغط «تطبيق».</small>`
+    +`<div class="wzgrid2"><button type="button" class="sm pri" id="wzrap">✔ تطبيق وتأكيد النتيجة</button><button type="button" class="sm" id="wzrre">↻ إعادة التعرف</button></div>`;
+  $("#wzrap").onclick=applyRec;
+  $("#wzrre").onclick=()=>{if(AW.recFp)kSafeSet("rec1:"+AW.recFp,null);recognizeAudio()};
+}
+async function applyRec(){
+  const sn=+$("#wzrs").value,a0=Math.max(1,+$("#wzra").value||1);
+  const ay=await getSurah(sn);if(!ay||!ay.length)return toast("تعذّر تحميل السورة من المصحف الموجود");
+  if(a0>ay.length)return toast("السورة فيها "+ay.length+" آية فقط");
+  const b0=Math.min(ay.length,Math.max(a0,+$("#wzrb").value||a0));
+  const d=AW.recDet||{};
+  // getSurah بيشيل البسملة من الآية الأولى بالفعل (المصحف المدمج)، فمفيش تكرار هنا
+  const list=ay.slice(a0-1,b0);
+  $("#wzay").innerHTML=list.map(t=>ayBox(t)).join("");
+  if(d.s)$("#wzpre").value=String(d.pre||0);
+  const corrected=!(sn===d.s&&a0===d.a&&b0===d.b);
+  AW.rec={s:sn,a:a0,b:b0,pre:d.pre||0,conf:d.conf||0,uncertain:!!AW.recUnc,corrected,fp:AW.recFp||null};
+  AW.recOK=true;
+  toast(corrected?"اتطبّقت الآيات بعد التصحيح اليدوي":"اتطبّقت الآيات المتعرف عليها");
+}
+async function recognizeAudio(){
+  const box=$("#wzrec");if(!box||!AW.aud||!AW.adur)return;
+  box.hidden=false;box.innerHTML=`<div class="wzstep">جاري التعرف على السورة والآيات من الصوت…</div>`;
+  AW.rec=null;AW.recDet=null;AW.recOK=false;
+  try{
+    const fp=await audioFp(AW.aud);AW.recFp=fp;
+    const hit=await kSafeGet("rec1:"+fp);
+    if(hit&&hit.s&&hit.a){renderRec(hit,true);return}
+    const r=await autoDetect(0);
+    kSafeSet("rec1:"+fp,{s:r.s,a:r.a,b:r.b,pre:r.pre,conf:r.conf});
+    renderRec(r,false);
+  }catch(e){
+    box.innerHTML=`<div class="wzstep">${String((e&&e.message)||"تعذّر التعرف على الصوت").replace(/</g,"&lt;")} — اكتب السورة والآيات يدويًا من «نسخ من المصحف».</div>`;
+  }
+}
+// ---- محرر توقيت الكلمات + مراجعة الكلمات المشكوك فيها (u:1) ----
+function wordEditSec(c){
+  const ws=c.words||[],fl=ws.filter(w=>w.u),nU=fl.length;
+  const rows=ws.map((w,k)=>`<div class="wrow" data-wk="${k}" style="display:${S.wonly&&!w.u?"none":"grid"};grid-template-columns:minmax(0,1fr) 70px 70px auto auto;gap:4px;align-items:center;padding:4px 6px;border-radius:8px;${w.u?"background:rgba(255,170,0,.16);":""}"><span style="font-size:15px;${w.u?"color:#b26a00;font-weight:700;":""}">${String(w.w).replace(/</g,"&lt;")}${w.u?" ⚠":""}</span><input type="number" step="0.01" min="0" value="${(+w.t0).toFixed(2)}" data-we="s" data-wi="${k}" aria-label="بداية الكلمة"><input type="number" step="0.01" min="0" value="${(+w.t1).toFixed(2)}" data-we="e" data-wi="${k}" aria-label="نهاية الكلمة"><button type="button" class="sm" data-wp="${k}" title="شغّل الصوت من الكلمة">▶</button><button type="button" class="sm" data-wc="${k}" title="تأكيد الكلمة">✓</button></div>`).join("");
+  return DET(`محرر توقيت الكلمات${nU?" · ⚠ "+nU+" مشكوك فيها":""}`,
+    `<p style="grid-column:1/-1;margin:0;font-size:12px;color:var(--mu)">التوقيت بالثانية من بداية المقطع. الكلمات المعلّمة ⚠ مش متأكد منها: راجعها أو اضغط ✓. تعديل البداية أو النهاية بيأكد الكلمة.</p>`
+    +`<div style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="sm" id="wrnext">▶ أول كلمة مشكوك فيها</button><button type="button" class="sm" id="wron">${S.wonly?"عرض كل الكلمات":"عرض المشكوك فيها فقط"}</button><button type="button" class="sm" id="wrall">✓ تأكيد الكل</button></div>`
+    +`<div style="grid-column:1/-1;display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap"><label>من (ث)<input type="number" id="wrf" step="0.1" min="0" value="${fl.length?(+fl[0].t0).toFixed(2):"0"}"></label><label>إلى (ث)<input type="number" id="wrt" step="0.1" min="0" value="${ws.length?(+ws[ws.length-1].t1).toFixed(2):"0"}"></label><button type="button" class="sm pri" id="wre">↻ إعادة تحليل الجزء من الصوت</button></div>`
+    +`<div style="grid-column:1/-1;display:flex;flex-direction:column;gap:4px;max-height:340px;overflow:auto">${rows}</div>`);
+}
+function wordEditIn(c,t){
+  const w=(c.words||[])[+t.dataset.wi];if(!w)return;const v=Math.max(0,+t.value||0);
+  if(t.dataset.we==="s"){w.t0=+v.toFixed(2);if(w.t1<w.t0+.04)w.t1=+(w.t0+.04).toFixed(2)}
+  else w.t1=+Math.max(v,w.t0+.04).toFixed(2);
+  delete w.u;touch();frame();
+}
+function playFromClip(c,t,dur){
+  const at=c.s+t,au=S.c.find(x=>x.k==='a'&&x.s<=at+.01&&x.s+x.d>at)||S.c.find(x=>x.k==='a');
+  if(!au)return toast("ما فيش صوت في الموضع ده");
+  let el=A.get(au.id);if(!el){el=new Audio(au.src);A.set(au.id,el)}
+  el.pause();el.currentTime=Math.max(0,(au.off||0)+(at-au.s));el.play().catch(()=>{});
+  clearTimeout(playFromClip.h);if(dur)playFromClip.h=setTimeout(()=>el.pause(),dur*1000+80);
+}
+// إعادة تحليل جزء محدد من التسجيل: بتتعرّف على الكلام في الجزء وبتحدّث توقيت الكلمات المطابقة فقط
+async function reanalyzeSeg(c,from,to){
+  const at=c.s+from,au=S.c.find(x=>x.k==='a'&&x.s<=at+.01&&x.s+x.d>at)||S.c.find(x=>x.k==='a');
+  if(!au)return toast("ما فيش صوت في الموضع ده");
+  if(!(to>from))return toast("نهاية الجزء لازم تكون بعد بدايته");
+  const off=au.off||0,f0=off+(c.s+from-au.s),f1=off+(c.s+to-au.s),pad=.25;
+  toast("جاري إعادة تحليل الجزء…");
+  let tr;try{tr=await transcribe(au.src,Math.max(0,f0-pad),f1+pad)}catch{return toast("تعذّر التحليل — تأكد من النت أو حمّل نموذج المزامنة")}
+  if(!tr||!tr.words||!tr.words.length)return toast("مش لاقي كلام في الجزء ده");
+  const toClip=f=>(au.s-c.s)+f-off;
+  const rec=tr.words.map(x=>({w:x.w,t0:toClip(x.t0),t1:toClip(x.t1)}));
+  const idx=[];(c.words||[]).forEach((w,k)=>{if(w.t1>=from-.05&&w.t0<=to+.05)idx.push(k)});
+  let p=0,ok=0,miss=0;
+  for(const k of idx){const w=c.words[k],cw=QN(w.w);let best=-1,bs=0;
+    for(let j=p;j<Math.min(rec.length,p+6);j++){const sc=wSim(cw,rec[j].w);if(sc>bs){bs=sc;best=j}}
+    if(best>=0&&bs>=.6){w.t0=+rec[best].t0.toFixed(2);w.t1=+Math.max(rec[best].t1,w.t0+.04).toFixed(2);delete w.u;p=best+1;ok++}
+    else{w.u=1;miss++}}
+  touch();frame();dock();
+  toast("تم تحديث "+ok+" كلمة · "+miss+" لسه مشكوك فيها");
+}
+function wordEditClick(c,b){
+  if(b.dataset.wp!==undefined){const w=c.words[+b.dataset.wp];if(w)playFromClip(c,w.t0,Math.max(.2,w.t1-w.t0));return true}
+  if(b.dataset.wc!==undefined){const w=c.words[+b.dataset.wc];if(w){delete w.u;touch();frame();dock()}return true}
+  if(b.id==="wrall"){c.words.forEach(w=>{delete w.u});touch();frame();dock();toast("اتأكدت كل الكلمات");return true}
+  if(b.id==="wron"){S.wonly=!S.wonly;dock();return true}
+  if(b.id==="wrnext"){const w=c.words.find(x=>x.u);if(!w)toast("مفيش كلمات مشكوك فيها");else playFromClip(c,w.t0,.6);return true}
+  if(b.id==="wre"){reanalyzeSeg(c,+$("#wrf").value||0,+$("#wrt").value||c.d);return true}
+  return false;
+}
 async function asrLoad(onProg){
   if(ASRM){if(onProg)onProg("لحظات…",22);return ASRM}
   if(!navigator.onLine)return null;
@@ -2064,51 +2165,55 @@ async function pcm16(src,a,b){
   return out;
 }
 async function transcribe(src,a,b,onProg){
-  const key="w3:"+src.length+":"+src.slice(-40)+":"+Math.round(a)+":"+Math.round(b);
+  const fp=await audioFp(src);
+  const key="w3:"+fp+":"+a.toFixed(2)+":"+b.toFixed(2);
   if(TRANS.has(key))return TRANS.get(key);
-  const M=await asrLoad(onProg),step=29,parts=Math.max(1,Math.ceil((b-a)/step));
+  const step=29,parts=Math.max(1,Math.ceil((b-a)/step));
   let text="",words=[];
   for(let k=0;k<parts;k++){
     const s=a+k*step,e=Math.min(b,s+step);if(e-s<1)continue;
-    const ck="w3:"+src.length+":"+src.slice(-40)+":"+Math.round(s)+":"+Math.round(e);
-    let chunks=TCH.get(ck);
+    const ck=ASR3_MODEL+":"+fp+":"+s.toFixed(2)+":"+e.toFixed(2);
+    let chunks=TCH.get(ck)||await kSafeGet("tc:"+ck);
     if(!chunks){
       const b0=$("#wzast");if(b0)b0.textContent="لحظات… ("+(k+1)+"/"+parts+")";
       if(onProg)onProg("جاري الاستماع للتلاوة… ("+(k+1)+"/"+parts+")",35+36*(k+1)/parts);
       await new Promise(r=>setTimeout(r,0));
-      const pcm=await pcm16(src,s,e);let wchunks=null;
+      const pcm=await pcm16(src,s,e);
+      let wc=null;
       const M3=await asrLoadWords(onProg).catch(()=>null);
       if(M3){try{
         const o3=await M3(pcm,{language:"arabic",task:"transcribe",return_timestamps:"word"});
-        const wc=(o3&&o3.chunks||[]).filter(x=>x&&String(x.text||"").trim());
-        if(wc.length)wchunks=wc.map(x=>({w:QN(x.text).trim(),ts:[x.timestamp&&x.timestamp[0],x.timestamp&&x.timestamp[1]]})).filter(x=>x.w);
+        const arr=(o3&&o3.chunks||[]).filter(x=>x&&String(x.text||"").trim());
+        if(arr.length)wc=arr.map(x=>({w:String(x.text).trim(),ts:[+(x.timestamp&&x.timestamp[0]),+(x.timestamp&&x.timestamp[1])]}));
       }catch{ASR3_FAIL=true}}
-      if(wchunks&&wchunks.length){
-        chunks=[{text:wchunks.map(x=>x.w).join(" "),timestamp:[0,e-s],_words:wchunks}];
-      }else{
+      if(wc)chunks=[{text:wc.map(x=>x.w).join(" "),timestamp:[0,e-s],_words:wc}];
+      else{
+        const M=await asrLoad(onProg);
         const o=await M(pcm,{language:"arabic",task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:3});
         chunks=(o&&o.chunks&&o.chunks.length)?o.chunks:[{text:o&&o.text||"",timestamp:[0,e-s]}];
       }
-      TCH.set(ck,chunks);
+      TCH.set(ck,chunks);kSafeSet("tc:"+ck,chunks);
     }
     if(chunks[0]&&chunks[0]._words){
-      // طوابع حقيقية لكل كلمة من الموديل — مفيش توزيع بالوزن. الكلمة اللي طوابعها مش منطقية بتتعلّم «غير مؤكدة»
+      // طوابع حقيقية لكل كلمة من الموديل (مفيش توزيع بالوزن). الكلمة اللي طوابعها غير منطقية أو طويلة/قصيرة جدًا بتتعلّم مشكوك فيها
       text+=(text?" ":"")+chunks[0].text;
       for(const x of chunks[0]._words){
-        const t0=Math.max(a,Math.min(b,s+(x.ts[0]||0))),t1raw=x.ts[1];
-        const bad=!(t1raw>t0)||t1raw==null;
-        const t1=bad?Math.max(t0+.12,t0):Math.max(a,Math.min(b,s+t1raw));
-        words.push({w:x.w,t0:+t0.toFixed(2),t1:+t1.toFixed(2),...(bad?{u:1}:{})});
+        const f0=s+(x.ts[0]||0),f1=s+x.ts[1],dur=f1-f0;
+        const bad=!isFinite(dur)||dur<.04||dur>3||!(x.ts[1]>x.ts[0]);
+        const t0=Math.max(a,Math.min(b,f0)),t1=Math.max(t0+.04,Math.min(b,isFinite(f1)?f1:f0+.1));
+        words.push({w:QN(x.w),t0:+t0.toFixed(2),t1:+t1.toFixed(2),...(bad?{u:1}:{})});
       }
       continue;
     }
-    for(const ch of chunks){
+    // المسار القديم (v2): توقيت الشرائح بالوزن، وكل كلمة فيه بتتعلّم مشكوك فيها
+    const ts0=chunks;
+    for(const ch of ts0){
       const t=(ch.text||"").trim();if(!t)continue;
       text+=(text?" ":"")+t;
       const ts=ch.timestamp||[0,e-s],ws=QN(t).split(" ").filter(Boolean);if(!ws.length)continue;
       const wt=wts(ws),W=wt.reduce((x,y)=>x+y,0),len=Math.max(.2,Math.min(e-s,(ts[1]-ts[0])||(e-s)));
       let c=0;ws.forEach((w,i)=>{const d=len*wt[i]/W;
-        words.push({w,t0:+Math.max(a,Math.min(b,s+ts[0]+c)).toFixed(2),t1:+Math.max(a,Math.min(b,s+ts[0]+c+d)).toFixed(2)});c+=d});
+        words.push({w,t0:+Math.max(a,Math.min(b,s+ts[0]+c)).toFixed(2),t1:+Math.max(a,Math.min(b,s+ts[0]+c+d)).toFixed(2),u:1});c+=d});
     }
   }
   const out={text:text.trim(),words};TRANS.set(key,out);return out;
@@ -2191,7 +2296,7 @@ async function asrAlign(o,units,envRes,onProg){
   }
   const out=units.map(u=>({s:0,e:0,words:new Array(u.length)}));
   pairs.forEach(([ti,rj])=>{const x=T[ti],r=norm[rj];
-    out[x.ui].words[x.wi]={w:x.w,s:+r.t0.toFixed(2),e:+Math.max(r.t0+.12,r.t1).toFixed(2)}});
+    out[x.ui].words[x.wi]={w:x.w,s:+r.t0.toFixed(2),e:+Math.max(r.t0+.12,r.t1).toFixed(2),...((r.u||wSim(x.w,r.w)<.6)?{u:1}:{})}});
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   for(let ui=0;ui<units.length;ui++){
     const uw=units[ui],z=out[ui],wt=wts(uw),ks=[];
@@ -2208,7 +2313,7 @@ async function asrAlign(o,units,envRes,onProg){
       const span=b.s-a.e,t0=a.e;let t=t0;
       for(let k=k0;k<k1;k++){
         const d=span>0?span*(wt[k]||1)/tot:0;
-        z.words[k]={w:uw[k],s:+clamp(t,0,o.adur).toFixed(2),e:+clamp(Math.max(t+.1,t+d),0,o.adur).toFixed(2)};
+        z.words[k]={w:uw[k],s:+clamp(t,0,o.adur).toFixed(2),e:+clamp(Math.max(t+.1,t+d),0,o.adur).toFixed(2),u:1};
         t+=d;
       }
     }
@@ -2438,9 +2543,10 @@ async function buildAuto(){
   if(!AW.imgs.length)return toast("لازم تختار صورة واحدة على الأقل");
   if(!AW.aud||!AW.adur)return toast("لازم تختار صوت، وانتظر لحظة بعد اختياره");
   if(!ayahs.length)return toast("اختار الآيات من المكتبة أو اكتبها");
+  if(AW.recDet&&AW.recUnc&&!AW.recOK)return toast("التعرف على الآيات ضعيف — راجع السورة والآيات واضغط «تطبيق وتأكيد النتيجة» قبل الإنشاء");
   if($("#wzshuf")&&$("#wzshuf").checked)AW.imgs=AW.imgs.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
   const o={imgs:AW.imgs,aud:AW.aud,adur:AW.adur,ayahs,style:$("#wzst").value,anim:$("#wzan2").value,hcolor:$("#wzh").checked?$("#wzc").value:"",font:$("#wzf").value,size:+$("#wzsz").value||0,color:$("#wztc").value,bold:$("#wzb").checked,pos:$("#wzp").value,vol:+$("#wzv").value,fi:+$("#wzfi").value,fo:+$("#wzfo").value,izoom:+$("#wziz").value||100,iop:+$("#wzio").value,ifade:+$("#wzif").value,ianim:$("#wzia").value,vd:+$("#wzd").value,pre:+$("#wzpre").value,asr:!(oneMode()),maxw:+$("#wzmw").value||0,wpg:+$("#wzwg").value||2,hdim:$("#wzdim").checked,hdone:$("#wzdnon").checked?$("#wzdn").value:""};
-  const id=Date.now().toString(36),now=Date.now(),ix=LS("mf_idx:"+U)||[],aw={...o};delete aw.imgs;delete aw.aud;delete aw.adur;
+  const id=Date.now().toString(36),now=Date.now(),ix=LS("mf_idx:"+U)||[],aw={...o};delete aw.imgs;delete aw.aud;delete aw.adur;if(AW.rec)aw.ana={fp:AW.rec.fp,surah:AW.rec.s,from:AW.rec.a,to:AW.rec.b,pre:AW.rec.pre,conf:AW.rec.conf,uncertain:!!AW.rec.uncertain,corrected:!!AW.rec.corrected,ver:"ana1"};
   let sync;try{sync=await runBuild(async(set,isCancel)=>{
     P={id,name:AWname||"مشروع آية",created:now,opened:now,ri:NR,aw};
     set("جاري تجهيز الصور والصوت…",18);
