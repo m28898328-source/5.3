@@ -2168,10 +2168,14 @@ async function transcribe(src,a,b,onProg){
   const fp=await audioFp(src);
   const key="w3:"+fp+":"+a.toFixed(2)+":"+b.toFixed(2);
   if(TRANS.has(key))return TRANS.get(key);
-  const step=29,parts=Math.max(1,Math.ceil((b-a)/step));
+  // تقسيم التسجيل الطويل إلى نوافذ 29 ثانية مع تداخل 2 ثانية؛ كل نافذة تملك كلماتها فقط
+  // (الكلمة تُحسب للنافذة اللي بداية الكلمة فيها داخل نطاقها)، فلا تضيع كلمة عند الحد ولا تتكرر بسبب التداخل
+  const step=27,win=29,parts=Math.max(1,Math.ceil((b-a)/step));
   let text="",words=[];
   for(let k=0;k<parts;k++){
-    const s=a+k*step,e=Math.min(b,s+step);if(e-s<1)continue;
+    const s=a+k*step,e=Math.min(b,s+win);if(e-s<1)continue;
+    const ownLo=k===0?-Infinity:s,ownHi=k===parts-1?Infinity:s+step;
+    const owned=t=>t>=ownLo&&t<ownHi;
     const ck=ASR3_MODEL+":"+fp+":"+s.toFixed(2)+":"+e.toFixed(2);
     let chunks=TCH.get(ck)||await kSafeGet("tc:"+ck);
     if(!chunks){
@@ -2196,8 +2200,9 @@ async function transcribe(src,a,b,onProg){
     }
     if(chunks[0]&&chunks[0]._words){
       // طوابع حقيقية لكل كلمة من الموديل (مفيش توزيع بالوزن). الكلمة اللي طوابعها غير منطقية أو طويلة/قصيرة جدًا بتتعلّم مشكوك فيها
-      text+=(text?" ":"")+chunks[0].text;
-      for(const x of chunks[0]._words){
+      const keptW=chunks[0]._words.filter(x=>owned(s+(x.ts[0]||0)));
+      text+=(text?" ":"")+keptW.map(x=>x.w).join(" ");
+      for(const x of keptW){
         const f0=s+(x.ts[0]||0),f1=s+x.ts[1],dur=f1-f0;
         const bad=!isFinite(dur)||dur<.04||dur>3||!(x.ts[1]>x.ts[0]);
         const t0=Math.max(a,Math.min(b,f0)),t1=Math.max(t0+.04,Math.min(b,isFinite(f1)?f1:f0+.1));
@@ -2209,6 +2214,7 @@ async function transcribe(src,a,b,onProg){
     const ts0=chunks;
     for(const ch of ts0){
       const t=(ch.text||"").trim();if(!t)continue;
+      if(!owned(s+((ch.timestamp&&ch.timestamp[0])||0)))continue;
       text+=(text?" ":"")+t;
       const ts=ch.timestamp||[0,e-s],ws=QN(t).split(" ").filter(Boolean);if(!ws.length)continue;
       const wt=wts(ws),W=wt.reduce((x,y)=>x+y,0),len=Math.max(.2,Math.min(e-s,(ts[1]-ts[0])||(e-s)));
@@ -2339,6 +2345,22 @@ async function asrAlign(o,units,envRes,onProg){
           z.s=+clamp(z.s+sh,0,o.adur).toFixed(2);z.e=+clamp(z.e+sh,0,o.adur).toFixed(2)}
       }
     }
+  }
+  // ضمان عدم التداخل: كل كلمة تبدأ بعد نهاية اللي قبلها (ترتيب الصوت الفعلي). لو اتضغطت كلمة لأقل من 40ms
+  // أو اتداخلت، بنقصّرها ونعلّمها مشكوك فيها بدل ما تظهر مع كلمة تانية في نفس اللحظة
+  {
+    let prevW=null;
+    for(const z of out)for(let k=0;k<z.words.length;k++){
+      const x=z.words[k];if(!x)continue;
+      if(prevW){
+        // الكلمة اللي بعدها ما تبدأش قبل ما اللي قبلها تخلص: بنزحّحها لقدام ونعلّمها مشكوك فيها
+        if(x.s<prevW.e-.001){x.s=+prevW.e.toFixed(2);x.u=1}
+      }
+      if(x.e-x.s<.04){x.e=+(x.s+.04).toFixed(2);x.u=1}
+      if(x.e>o.adur){x.e=+o.adur.toFixed(2);if(x.s>x.e-.04){x.s=+Math.max(0,x.e-.04).toFixed(2)}x.u=1}
+      prevW=x;
+    }
+    for(const z of out){const ws=z.words.filter(Boolean);if(ws.length){z.s=ws[0].s;z.e=Math.max(z.s+.12,ws[ws.length-1].e)}}
   }
   // كشف تكرار القارئ لآية أو كلمة: أي كلمات زيادة في الصوت مطابقة لنص اتقال قبل كده
   // بتتسجّل كظهور تاني بعد لحظة «مسح» فتختفي المرة الأولى وبعدين تتكتب تاني
