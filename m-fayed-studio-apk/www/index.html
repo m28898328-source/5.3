@@ -707,6 +707,30 @@ function smartChunks(ws,maxw){
   if(st<n)G.push([st,n]);
   return G;
 }
+// عقود الطرق الخمس للمزامنة: لكل طريقة سلوك واحد واضح ومميز في معالج الإنشاء والمحرر
+const MODES=[["hl","الآية كاملة (تحديد متحرك كلمة بكلمة)"],["wordA","كلمة كلمة ذكي (بالتوقف في الصوت)"],
+  ["hl1","الآية كاملة (الآيات كلها تايم لاين واحد وأنا أزامن)"],["word","كلمات قليلة كل مرة (ذكي)"],
+  ["wordM","كلمة كلمة يدوي (الآيات تايم لاين واحد وأنا أزامن)"]];
+const MODE_OPT=MODES.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+function modeOf(c){
+  if(!c)return"hl";
+  if(MODES.some(([v])=>v===c.mode))return c.mode;
+  if(c.tapStep||c.ayahStep)return c.maxw===1?"wordM":"hl1";
+  if(c.style==="word")return(c.maxw===1||(c.wpg===1&&c.gaps))?"wordA":"word";
+  return"hl";
+}
+function applyMode(c,v){
+  if(!MODES.some(([k])=>k===v))v="hl";
+  const manual=v==="hl1"||v==="wordM";
+  c.mode=v;c.style=(v==="wordA"||v==="word"||v==="wordM")?"word":"hl";
+  c.manual=manual;c.tapStep=false;c.ayahStep=false;c.clears=undefined;
+  if(v==="wordA"){c.maxw=1;c.wpg=1;c.smart=true}
+  else if(v==="word"){c.maxw=Math.max(2,+c.maxw||3);c.wpg=Math.max(1,+c.wpg||3);c.smart=true}
+  else if(v==="wordM"){c.maxw=1;c.wpg=1;c.smart=false;c.gaps=false}
+  else if(v==="hl1"){c.maxw=0;c.wpg=1;c.smart=false;c.gaps=false}
+  else{c.maxw=+c.maxw||0;c.wpg=Math.max(1,+c.wpg||2);c.smart=c.smart!==false}
+  return v;
+}
 // خطة المزامنة اليدوية: عدد الكلمات اللي اختارها المستخدم في كل ضغطة، مع قصّ عند سكتات القارئ الحقيقية
 async function tapPlan(words,cap,au){
   const N=words.length;if(!N)return[];
@@ -779,12 +803,15 @@ function ayahView(c,ct){
     return{toks:ow.slice(a,b),idx:ia>=0?I(act[ia],ia)-a:-1,pos:Math.max(0,pos-a),ts,te,td:Math.max(.1,te-ts)};
   }
   if(c.style==="word"){
-    const G=c.smart!==false?smartChunks(act,c.maxw||0):(act.some(w=>w.gs)?gsGroups(act):grp(act.length,c.wpg||1));
-    let g=G.find(([a,b])=>ct>=T(act[a])[0]-.06&&ct<T(act[b-1])[1]+.18);
-    if(!g&&!c.manual&&!c.gaps){let bd=1.2;for(const q of G){const d=Math.abs(ct-T(act[q[0]])[0]);if(d<bd){bd=d;g=q}}}
-    if(!g||(next!=null&&ct>=next))return blank(seg<0?0:seg,next==null?c.d:next);
-    const a0=T(act[g[0]])[0],a1=T(act[g[1]-1])[1];
-    return{toks:act.slice(g[0],g[1]).map(w=>w.w),idx:-1,pos:Math.max(0,I(act[g[0]],g[0])-g[0]),ts:a0,te:a1,td:Math.max(.1,a1-a0)};
+    const md=modeOf(c),cap=md==="wordA"?1:Math.max(2,+c.maxw||3);
+    const G=c.smart!==false?smartChunks(act,cap):(act.some(w=>w.gs)?gsGroups(act):grp(act.length,c.wpg||cap));
+    let g=G.findIndex(([a,b])=>ct>=T(act[a])[0]-.06&&ct<T(act[b-1])[1]+.18);
+    if(g<0&&!c.manual&&!c.gaps){let bd=1.2;for(let q=0;q<G.length;q++){const d=Math.abs(ct-T(act[G[q][0]])[0]);if(d<bd){bd=d;g=q}}}
+    // وقفة القارئ: فضّل الكلمة/المجموعة اللي وقف عليها لحد أول كلام التالية بدل ما الشاشة تفضى أو تتقدم بدري
+    if(g<0&&c.gaps){for(let q=G.length-1;q>=0;q--)if(ct>=T(act[G[q][0]])[0]-.06){g=q;break}}
+    if(g<0||(next!=null&&ct>=next))return blank(seg<0?0:seg,next==null?c.d:next);
+    const a0=T(act[G[g][0]])[0],a1=T(act[G[g][1]-1])[1];
+    return{toks:act.slice(G[g][0],G[g][1]).map(w=>w.w),idx:-1,pos:Math.max(0,I(act[G[g][0]],G[g][0])-G[g][0]),ts:a0,te:a1,td:Math.max(.1,a1-a0)};
   }
   let cp=-1,ia=-1;act.forEach((w,k)=>{const[t0,t1]=T(w);if(ct>=t0){cp=k;if(ct<t1)ia=k}});
   if(cp<0)return blank(seg<0?0:seg,next==null?c.d:next);
@@ -1152,7 +1179,7 @@ function dock(){
     h+=`<label class="w">النص<textarea data-k="text" rows="2" dir="${c.dir==="ltr"?"ltr":"rtl"}">${c.text}</textarea></label>`+O("الخط","font",ffOpt,proOK()?c.font:FREE_FONT)+(proOK()?"":`<button type="button" class="sm" id="fontpro" style="grid-column:1/-1;color:var(--au)">✦ خطوط إضافية بـ PRO (الشهري 49 جنيه · الدائم 199 جنيه)</button>`)+`<label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" id="aall" style="width:auto" ${S.aall?"checked":""}> ✔ طبّق إعدادات الخط دي على كل النصوص في الفيديو</label><span style="grid-column:1/-1;display:flex;gap:6px"><button class="sm" id="stsv">حفظ كستايل</button><select id="stsl"><option value="">ستايلاتي…</option>${(LS("mf_styles")||[]).map((x,i)=>`<option value="${i}">${x.n}</option>`).join("")}</select></span>`+SZ(c.size)+`<label>اللون<input type="color" data-k="color" value="${c.color}"></label>`+N("الشفافية (٪)","op",0,100,c.op)+O("الحركة","anim",[["none","بدون"],["fade","ظهور تدريجي"],["slide","انزلاق"],["zoom","تكبير"],["pop","قفزة"],["type","كتابة"]],c.anim)+O("المكان","pos",[["t","أعلى"],["c","وسط"],["b","أسفل"]],c.pos)
       +`<label>مدة العرض (ثانية)<input type="number" id="dur" data-k="d" min=".5" step=".1" value="${c.d}"></label><button class="sm" id="autod" style="grid-column:1/-1">مدة العرض تلقائي (بطول الصوت / الكلمات)</button><button class="sm" id="ctr" style="grid-column:1/-1">توسيط النص (اسحبه على المعاينة لتحريكه)</button><button class="sm" data-ff="txt" style="grid-column:1/-1">إضافة خط من الجهاز (TTF / OTF) — بيتحفظ في قائمة الخط</button><label class="w">خط من Google Fonts<span style="display:flex;gap:6px"><input type="text" id="gf" placeholder="مثال: Harmattan" dir="ltr"><button class="sm" id="gfb">إضافة</button></span></label>`
       +qsec("q")+`<p style="grid-column:1/-1;margin:0;font-size:12px"><a href="https://din.hk/quran" target="_blank" rel="noopener">أو انسخ آية من din.hk/quran</a> والصقها في النص.</p>`;
-    if(c.ayah)h+=DET("إعدادات الآية ومزامنة القارئ",`<b>إعدادات الآية</b><label>طريقة الظهور<select id="aystyle">${(()=>{const cv=(P&&P.aw&&P.aw.style&&["hl","hl1","wordA","wordM"].includes(P.aw.style))?P.aw.style:(c.style==="word"?"wordA":"hl");return[["hl","الآية كاملة (تحديد متحرك كلمة بكلمة)"],["hl1","الآية كاملة (الآيات كلها تايم لاين واحد وأنا أزامن)"],["wordA","كلمة كلمة ذكي (بالتوقف في الصوت)"],["wordM","كلمة كلمة يدوي (الآيات تايم لاين واحد وأنا أزامن)"]].map(o=>`<option value="${o[0]}"${o[0]===cv?" selected":""}>${o[1]}</option>`).join("")})()}</select></label><label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" data-k="smart" style="width:auto" ${c.smart!==false?"checked":""}> تحديد ذكي للكلمات في الشاشة عند سكتات القارئ (بدل عدد ثابت)</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hlon" style="width:auto" ${c.hcolor?"checked":""}> تفعيل الهايلايت</label><label>لون الهايلايت<input type="color" data-k="hcolor" value="${c.hcolor||c.hc||"#d4af37"}"></label><button class="sm" id="resync" style="grid-column:1/-1">إعادة ضبط التوقيت حسب صوت القارئ</button><button class="sm" id="tapsync" style="grid-column:1/-1">${ic("wave",14)} مزامنة يدوية (اضغط مع كل ظهور)</button><button class="sm" id="wb1">◀ الكلمات أبكر 0.1ث</button><button class="sm" id="wb2">الكلمات أتأخر 0.1ث ▶</button><label>عدد الكلمات في كل ظهور (للمقاطع التلقائية)<input type="number" data-k="wpg" min="1" value="${c.wpg||1}"></label><label>عدد الكلمات في الشاشة ومع كل ضغطة (1 = كلمة كلمة · 0 = الآية كلها)<input type="number" data-k="maxw" min="0" value="${c.maxw||0}"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdim" style="width:auto" ${c.hdim?"checked":""}> تعتيم الكلمات اللي لسه ما اتقالتش</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdoneon" style="width:auto" ${c.hdone?"checked":""}> تلوين الكلمات اللي اتقالت</label><label>لونها<input type="color" data-k="hdone" value="${c.hdone||c.hdc||'#f1d98a'}"></label>`);
+    if(c.ayah)h+=DET("إعدادات الآية ومزامنة القارئ",`<b>إعدادات الآية</b><label>طريقة الظهور<select id="aystyle">${(()=>{const cv=modeOf(c);return MODES.map(([v,l])=>`<option value="${v}"${v===cv?" selected":""}>${l}</option>`).join("")})()}</select></label><label style="flex-direction:row;align-items:center;gap:6px;grid-column:1/-1"><input type="checkbox" data-k="smart" style="width:auto" ${c.smart!==false?"checked":""}> تحديد ذكي للكلمات في الشاشة عند سكتات القارئ (بدل عدد ثابت)</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hlon" style="width:auto" ${c.hcolor?"checked":""}> تفعيل الهايلايت</label><label>لون الهايلايت<input type="color" data-k="hcolor" value="${c.hcolor||c.hc||"#d4af37"}"></label><button class="sm" id="resync" style="grid-column:1/-1">إعادة ضبط التوقيت حسب صوت القارئ</button><button class="sm" id="tapsync" style="grid-column:1/-1">${ic("wave",14)} مزامنة يدوية (اضغط مع كل ظهور)</button><button class="sm" id="wb1">◀ الكلمات أبكر 0.1ث</button><button class="sm" id="wb2">الكلمات أتأخر 0.1ث ▶</button><label>عدد الكلمات في كل ظهور (للمقاطع التلقائية)<input type="number" data-k="wpg" min="1" value="${c.wpg||1}"></label><label>عدد الكلمات في الشاشة ومع كل ضغطة (1 = كلمة كلمة · 0 = الآية كلها)<input type="number" data-k="maxw" min="0" value="${c.maxw||0}"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdim" style="width:auto" ${c.hdim?"checked":""}> تعتيم الكلمات اللي لسه ما اتقالتش</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="hdoneon" style="width:auto" ${c.hdone?"checked":""}> تلوين الكلمات اللي اتقالت</label><label>لونها<input type="color" data-k="hdone" value="${c.hdone||c.hdc||'#f1d98a'}"></label>`);
     else h+=`<button class="sm" id="toayah" style="grid-column:1/-1">${ic("mic",14)} تفعيل وضع الآية (كلمة بكلمة، بتتبع صوت القارئ)</button>`;
     h+=wmSec()}
   if(c.k!=='t')h+=PV(c);
@@ -1226,7 +1253,7 @@ function dock(){
     if(c.k==='a'){const a=new Audio();a.onloadedmetadata=()=>{const d=Math.round(a.duration*10)/10;A.delete(c.id);c.src=src;c.name=file.name;c.dd=d;c.off=0;c.d=d;tl();frame();dock();toast("تم تبديل الصوت")};a.onerror=()=>toast("تعذّر قراءة الصوت");a.src=src}
     else{const vid=file.type.startsWith("video"),fin=d=>{c.src=src;c.name=file.name;c.type=vid?'vid':'img';c.dd=vid?d:0;c.off=0;if(vid)c.d=Math.min(c.d,d);tl();frame();dock();toast("تم التبديل")};
       if(vid){const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>fin(Math.round(v.duration*10)/10);v.src=src}else fin(0)}};f.click()});
-  {const as=$("#aystyle");if(as)as.onchange=()=>{const v=as.value,c=cur();if(!c)return;if(P&&P.aw)P.aw.style=v;if(v==="wordA"||v==="wordM"){c.style="word";c.wpg=1;c.maxw=0}else c.style="hl";touch();frame();dock();toast(P&&P.aw&&P.aw.ayahs?"اتغيّرت الطريقة — دوس «↻ إعادة التعديل التلقائي» فوق عشان يتقسّم التايم لاين عليها":"اتغيّرت الطريقة")}}
+  {const as=$("#aystyle");if(as)as.onchange=()=>{const v=as.value,c=cur();if(!c)return;if(P&&P.aw)P.aw.style=v;applyMode(c,v);touch();tl();frame();dock();toast(P&&P.aw&&P.aw.ayahs?"اتغيّرت الطريقة — دوس «↻ إعادة التعديل التلقائي» فوق عشان يتقسّم التايم لاين عليها":"اتغيّرت الطريقة")}}
   on("unl",async()=>{if(await sha("mf-wm:"+$("#pin").value)===PINH){S.unl=true;dock()}else toast("الرقم السري غير صحيح")});
 }
 // مزامنة يدوية بتدعم تكرار القارئ: كل ضغطة بتسجّل ظهور الكلمات، و«كرّر» بتحط لحظة اختفاء
@@ -1238,12 +1265,12 @@ async function tapSync(c){
   // مصدر الكلمات هو نص الآية الأصلي بس (ما ناخدش من c.words القديم عشان ما تتكررش ولا تطلع كلمات مش موجودة)
   const words=sw(c.text||""),N=words.length;
   if(!N)return toast("اكتب النص الأول");
-  const cap=c.maxw===undefined?(c.style==="word"?Math.max(1,+c.wpg||1):0):Math.max(0,+c.maxw||0),stepLbl=cap?`${cap} كلمة`:"آية كاملة";
+  const md=modeOf(c),cap=md==="wordM"?1:md==="hl1"?0:(c.maxw===undefined?(c.style==="word"?Math.max(1,+c.wpg||1):0):Math.max(0,+c.maxw||0)),stepLbl=cap?`${cap} كلمة`:"آية كاملة";
   const basePlan=await tapPlan(words,cap,au);
   // إعادة التلاوة/الرجوع لازم تحدث الخطة فورًا (من غير انتظار تحليل) عشان الضغطة اللي بعدها تتحسب صح
   const mkPlan=j=>basePlan.filter(([a,b])=>b>j).map(([a,b])=>[Math.max(a,j),b]);
   let taps=[],clears=[],plan=mkPlan(0),idx=0,mx=0,H=[],paused=false;
-  const prev={words:c.words,clears:c.clears,d:c.d,manual:c.manual,text:c.text,ayahStep:c.ayahStep,tapStep:c.tapStep};
+  const prev={words:c.words,clears:c.clears,d:c.d,manual:c.manual,text:c.text,ayahStep:c.ayahStep,tapStep:c.tapStep,mode:c.mode};
   const clipStart=Math.max(0,(au.off||0)+(c.s-au.s));
   const st=(au.syncEnd!=null&&au.syncEnd>clipStart+.05&&c.s>=au.syncEnd-.15)?+au.syncEnd.toFixed(2):clipStart;
   const a=new Audio(au.src);try{a.currentTime=st}catch{}
@@ -1264,7 +1291,7 @@ async function tapSync(c){
     const rs=[];taps.forEach((r,k)=>{if(k+1<n)rs.push((T[k+1]-T[k])/wts(words.slice(r.a,r.b)).reduce((x,y)=>x+y,0))});rs.sort((x,y)=>x-y);const rt=rs.length?rs[rs.length>>1]:.15;
     taps.forEach((r,k)=>{const ws=words.slice(r.a,r.b),wt=wts(ws),W=wt.reduce((x,y)=>x+y,0),last=k+1>=n,e=last?Math.min(T[k]+Math.max(.3,rt*W),Math.max(T[k]+.3,au.s+au.d-st-T[k])):T[k+1];let t=T[k];
       ws.forEach((w,j)=>{const x=(e-T[k])*wt[j]/W,o={w,t0:+t.toFixed(2),t1:+(t+x).toFixed(2),i:r.a+j,g0:r.a,g1:r.b};if(j===0&&c.style==="word")o.gs=1;L.push(o);t+=x});if(last&&L.length)L[L.length-1].t1=+e.toFixed(2)});
-    c.words=L;c.clears=clears.slice().sort((x,y)=>x-y).map(x=>+Math.max(0,x).toFixed(2));c.manual=true;c.tapStep=true;c.ayahStep=false;c.maxw=cap;c.text=words.join(" ");
+    c.words=L;c.clears=clears.slice().sort((x,y)=>x-y).map(x=>+Math.max(0,x).toFixed(2));c.manual=true;c.tapStep=true;c.ayahStep=false;c.mode=md;c.style=md==="wordM"?"word":"hl";c.smart=false;c.maxw=cap;c.text=words.join(" ");
     // آخر ضغطة هي نهاية هذا المقطع، والصوت يفضل كامل عشان المقطع اللي بعده يكمّل منه
     const lastEnd=L.length?L[L.length-1].t1:0;
     c.d=+Math.max(.3,lastEnd).toFixed(2);
@@ -1984,6 +2011,21 @@ function wordAlign(W,S,relaxed){
   pairs.reverse();return{score:best,pairs};
 }
 let ASR_LIB=null;
+// محرك الكلمات الزمنية: Whisper بطوابع لكل كلمة (return_timestamps:"word") عبر @huggingface/transformers v3.
+// لو فشل التحميل أو الكلمات مش متاحة بيرجع تلقائي للمسار القديم (asrLoad) بدون ما يكسر المزامنة.
+let ASR3=null,ASR3_FAIL=false;
+const ASR3_MODEL="onnx-community/whisper-base_timestamped";
+async function asrLoadWords(onProg){
+  if(ASR3)return ASR3;if(ASR3_FAIL||!navigator.onLine)return null;
+  try{
+    if(onProg)onProg("جاري تجهيز مزامنة الكلمات…",9);
+    const lib=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+    lib.env.allowLocalModels=false;lib.env.useBrowserCache=true;
+    ASR3=await lib.pipeline("automatic-speech-recognition",ASR3_MODEL,{dtype:"q8",progress_callback:p=>{
+      if(p.status==="progress"&&onProg)onProg("جاري تجهيز مزامنة الكلمات… "+Math.round(p.progress||0)+"%",10+(p.progress||0)*.22)}});
+    return ASR3;
+  }catch(e){ASR3_FAIL=true;return null}
+}
 async function asrLoad(onProg){
   if(ASRM){if(onProg)onProg("لحظات…",22);return ASRM}
   if(!navigator.onLine)return null;
@@ -2022,21 +2064,43 @@ async function pcm16(src,a,b){
   return out;
 }
 async function transcribe(src,a,b,onProg){
-  const key=src.length+":"+src.slice(-40)+":"+Math.round(a)+":"+Math.round(b);
+  const key="w3:"+src.length+":"+src.slice(-40)+":"+Math.round(a)+":"+Math.round(b);
   if(TRANS.has(key))return TRANS.get(key);
-  const M=await asrLoad(onProg),step=30,parts=Math.max(1,Math.ceil((b-a)/step));
+  const M=await asrLoad(onProg),step=29,parts=Math.max(1,Math.ceil((b-a)/step));
   let text="",words=[];
   for(let k=0;k<parts;k++){
     const s=a+k*step,e=Math.min(b,s+step);if(e-s<1)continue;
-    const ck=src.length+":"+src.slice(-40)+":"+Math.round(s)+":"+Math.round(e);
+    const ck="w3:"+src.length+":"+src.slice(-40)+":"+Math.round(s)+":"+Math.round(e);
     let chunks=TCH.get(ck);
     if(!chunks){
       const b0=$("#wzast");if(b0)b0.textContent="لحظات… ("+(k+1)+"/"+parts+")";
       if(onProg)onProg("جاري الاستماع للتلاوة… ("+(k+1)+"/"+parts+")",35+36*(k+1)/parts);
       await new Promise(r=>setTimeout(r,0));
-      const o=await M(await pcm16(src,s,e),{language:"arabic",task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:3});
-      chunks=(o&&o.chunks&&o.chunks.length)?o.chunks:[{text:o&&o.text||"",timestamp:[0,e-s]}];
+      const pcm=await pcm16(src,s,e);let wchunks=null;
+      const M3=await asrLoadWords(onProg).catch(()=>null);
+      if(M3){try{
+        const o3=await M3(pcm,{language:"arabic",task:"transcribe",return_timestamps:"word"});
+        const wc=(o3&&o3.chunks||[]).filter(x=>x&&String(x.text||"").trim());
+        if(wc.length)wchunks=wc.map(x=>({w:QN(x.text).trim(),ts:[x.timestamp&&x.timestamp[0],x.timestamp&&x.timestamp[1]]})).filter(x=>x.w);
+      }catch{ASR3_FAIL=true}}
+      if(wchunks&&wchunks.length){
+        chunks=[{text:wchunks.map(x=>x.w).join(" "),timestamp:[0,e-s],_words:wchunks}];
+      }else{
+        const o=await M(pcm,{language:"arabic",task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:3});
+        chunks=(o&&o.chunks&&o.chunks.length)?o.chunks:[{text:o&&o.text||"",timestamp:[0,e-s]}];
+      }
       TCH.set(ck,chunks);
+    }
+    if(chunks[0]&&chunks[0]._words){
+      // طوابع حقيقية لكل كلمة من الموديل — مفيش توزيع بالوزن. الكلمة اللي طوابعها مش منطقية بتتعلّم «غير مؤكدة»
+      text+=(text?" ":"")+chunks[0].text;
+      for(const x of chunks[0]._words){
+        const t0=Math.max(a,Math.min(b,s+(x.ts[0]||0))),t1raw=x.ts[1];
+        const bad=!(t1raw>t0)||t1raw==null;
+        const t1=bad?Math.max(t0+.12,t0):Math.max(a,Math.min(b,s+t1raw));
+        words.push({w:x.w,t0:+t0.toFixed(2),t1:+t1.toFixed(2),...(bad?{u:1}:{})});
+      }
+      continue;
     }
     for(const ch of chunks){
       const t=(ch.text||"").trim();if(!t)continue;
