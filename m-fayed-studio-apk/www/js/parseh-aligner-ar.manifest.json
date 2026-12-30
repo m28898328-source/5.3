@@ -1,0 +1,13 @@
+{
+  "id": "parseh-aligner-ar",
+  "version": "088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+  "source": "https://huggingface.co/parseh/aligner-ar (revision 088bb8a; base jonatasgrosman/wav2vec2-large-xlsr-53-arabic @ af46c2d8, Apache-2.0)",
+  "license": "Apache-2.0 (keep LICENSE and NOTICE with the files)",
+  "urlBase": "https://huggingface.co/parseh/aligner-ar/resolve/088bb8afed49b11e2a29a7a9b947b479e9ef3eaa/",
+  "files": [
+    { "name": "model.int8.onnx", "size": 356303343, "sha256": "b9829586625dca46c28eaf6654c7e4d6956738eb3b128c77fcb3ef9df31e5b75", "required": true },
+    { "name": "vocab.json", "size": 507, "sha256": "96a92ff9bd106f825c878f502fe341f9f0488ace92d3c76dc40a6b30296efedd", "required": true },
+    { "name": "preprocessor_config.json", "size": 158, "sha256": "c403ce09975b90dff0dd8302c42d422e9de1f166cd7772df23490069893cb0cf", "required": true }
+  ],
+  "contract": { "input": "input_values [1,N] float32 16kHz zero-mean unit-var", "output": "logits [1,T,51]", "frameSamples": 320, "minSamples": 400, "blankId": 0, "wordDelimiter": "|" }
+}

@@ -72,7 +72,7 @@
   async function ensureFile(f, store, opt) {
     var meta = (await store.get(metaKey(f.name))) || null;
     if (meta && meta.verified && meta.size === f.size && meta.sha256 === f.sha256) return { skipped: true };
-    if (!meta || meta.sha256 !== f.sha256 || meta.size !== f.size || meta.url !== f.url) {
+    if (!meta || meta.sha256 !== f.sha256 || meta.size !== f.size) {
       // different file/version: discard previous chunks
       await clearChunks(f.name, store, meta ? meta.nChunks : 0);
       meta = { name: f.name, size: f.size, sha256: f.sha256, url: f.url, chunkSize: CHUNK, done: 0, nChunks: Math.ceil(f.size / CHUNK), verified: false };
@@ -104,6 +104,10 @@
         await (opt.sleep || sleep)(Math.min(8000, 500 * Math.pow(2, retries)));
       }
     }
+    return verifyChunks(f, store, meta);
+  }
+
+  async function verifyChunks(f, store, meta) {
     // full-file hash, streamed chunk by chunk
     var h = new Sha256();
     for (var i = 0; i < meta.nChunks; i++) {
@@ -119,6 +123,22 @@
     }
     meta.verified = true; await store.put(metaKey(f.name), meta);
     return { skipped: false };
+  }
+
+  // Imports a file the user already has (Blob/File). Same chunking and SHA-256 check as a download.
+  // Nothing is uploaded; the chunks are written to local storage and verified before use.
+  async function importBlob(blob, f, store, onProgress) {
+    if (blob.size !== f.size) { var e = new Error('حجم الملف المختار ' + blob.size + ' لا يطابق المتوقع ' + f.size); e.fatal = true; throw e; }
+    await clearChunks(f.name, store, Math.ceil(f.size / CHUNK) + 1);
+    var meta = { name: f.name, size: f.size, sha256: f.sha256, url: 'import', chunkSize: CHUNK, done: 0, nChunks: Math.ceil(f.size / CHUNK), verified: false };
+    await store.put(metaKey(f.name), meta);
+    for (var i = 0; i < meta.nChunks; i++) {
+      var a = i * CHUNK, b = Math.min(f.size, a + CHUNK);
+      await store.put(chunkKey(f.name, i), new Uint8Array(await blob.slice(a, b).arrayBuffer()));
+      meta.done = i + 1; await store.put(metaKey(f.name), meta);
+      if (onProgress) onProgress({ file: f.name, doneBytes: b, fileSize: f.size });
+    }
+    return verifyChunks(f, store, meta);
   }
 
   async function clearChunks(name, store, n) {
@@ -193,7 +213,7 @@
     };
   }
 
-  var api = { Sha256: Sha256, ensureModel: ensureModel, openFile: openFile, createIdbStorage: createIdbStorage, createMemoryStorage: createMemoryStorage, CHUNK: CHUNK };
+  var api = { Sha256: Sha256, ensureModel: ensureModel, importBlob: importBlob, openFile: openFile, createIdbStorage: createIdbStorage, createMemoryStorage: createMemoryStorage, CHUNK: CHUNK };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ModelStore = api;
 })(typeof self !== 'undefined' ? self : this);

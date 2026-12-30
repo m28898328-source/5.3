@@ -70,6 +70,7 @@
     var i = 0;
     while (i < wordIds.length) {
       var w = wordIds[i], j = i, st = null, en = null, minC = 1, miss = false;
+      if (w < 0) { i++; continue; } // word-delimiter / unknown-only tokens belong to no word
       while (j < wordIds.length && wordIds[j] === w) {
         var tk = res.tokens[j];
         if (tk.missing) miss = true;
