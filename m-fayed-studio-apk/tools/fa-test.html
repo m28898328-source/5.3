@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار المحاذاة الحقيقي — parseh/aligner-ar</title>
+<style>
+body{font-family:system-ui,Tahoma,Arial,sans-serif;max-width:1000px;margin:18px auto;padding:0 14px;color:#1d1d1f;line-height:1.6}
+h1{font-size:21px;margin:4px 0}
+h2{font-size:16px;margin:24px 0 6px;border-bottom:1px solid #ddd;padding-bottom:4px}
+.card{border:1px solid #ddd;border-radius:10px;padding:10px 14px;margin:8px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dotted #eee}
+.row:last-child{border-bottom:0}
+.lbl{min-width:190px;font-weight:600;direction:ltr;text-align:right}
+.ok{color:#0a7d33;font-weight:700}
+.bad{color:#b00020;font-weight:700}
+.mut{color:#666;font-size:13px}
+.warn{background:#fff6e0;border:1px solid #f0c35a;padding:8px 10px;border-radius:8px;font-size:14px}
+button{padding:8px 14px;font-size:15px;border-radius:8px;border:1px solid #888;background:#f3f3f3;cursor:pointer;margin:4px 4px 4px 0}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:#1f5fbf;color:#fff;border-color:#1f5fbf}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+td,th{border:1px solid #ddd;padding:4px 6px;text-align:center}
+#log{font-family:Consolas,monospace;font-size:12px;background:#111;color:#ddd;padding:8px;border-radius:8px;height:200px;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap}
+.small{font-size:12px;color:#666}
+</style>
+</head>
+<body>
+<h1>اختبار المحاذاة الحقيقي (parseh/aligner-ar)</h1>
+<div class="warn">
+الصفحة تشغّل النموذج الحقيقي فقط بعد التحقق من حجم وSHA-256 لكل ملف مطابق للـ manifest. لا توجد نتائج مُخترعة: كل رقم يظهر هنا هو قياس من هذا التشغيل. دقة الكلمات لا تُعرف إلا بعد المراجعة البشرية (الخطوة 5).
+</div>
+
+
+<h2>الخطوة 1: ملفات النموذج الثلاثة</h2>
+<div class="card" id="models"><div class="small">اختر الملفات الثلاثة من مجلد الإصدار المحمّل (model.int8.onnx و vocab.json و preprocessor_config.json). يبدأ التشغيل فقط بعد أن تصبح الثلاثة ✓.</div></div>
+
+<h2>الخطوة 2: نص المصحف</h2>
+<div class="card">
+<div class="row"><span class="lbl">quran-uthmani.json</span><input type="file" id="qf" accept=".json,application/json"><span id="qs" class="mut">لم يُختر بعد</span></div>
+<div class="small">الملف من مجلد <b>www/quran</b> في المشروع (نفس نص التطبيق، لا قاعدة بيانات ثانية).</div>
+</div>
+
+<h2>الخطوة 3: التسجيلات</h2>
+<div class="card" id="audio"><div class="small">اختر التسجيلات المتاحة. يمكن تشغيل واحد أو أكثر. ملفات mp3 أو wav أو m4a تُقرأ مباشرة.</div></div>
+
+<h2>الخطوة 4: التشغيل</h2>
+<div class="card">
+<button class="primary" id="run" disabled>تشغيل النموذج الحقيقي</button>
+<button id="dlall" disabled>تنزيل نتائج JSON</button>
+<div id="log">جاهز.</div>
+</div>
+
+<h2>النتائج (قياسات هذا التشغيل)</h2>
+<div id="results" class="card"><span class="mut">لا توجد نتائج بعد.</span></div>
+
+<h2>الخطوة 5: المراجعة البشرية وحساب الخطأ</h2>
+<div class="card">
+<div class="small">حمّل ملف CSV الذي نزّلته من الخطوة 4، واملأ أعمدة human_start_sec و human_end_sec و human_ok (1 = صحيح، 0 = خطأ) بعد الاستماع. استخدم النقطة للفاصلة العشرية. ثم ارفع الملف هنا.</div>
+<div class="row"><span class="lbl">ملف المراجعة</span><input type="file" id="rf" accept=".csv,text/csv"></div>
+<div id="rs" class="card"><span class="mut">لم يُحسب بعد.</span></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.js"></script>
+<script src="../www/js/ctc-align.js"></script>
+<script src="../www/js/ctc-runner.js"></script>
+<script>
+(function () {
+'use strict';
+var MANIFEST = {"id": "parseh-aligner-ar", "version": "088bb8afed49b11e2a29a7a9b947b479e9ef3eaa", "source": "https://huggingface.co/parseh/aligner-ar (revision 088bb8a; base jonatasgrosman/wav2vec2-large-xlsr-53-arabic @ af46c2d8, Apache-2.0)", "license": "Apache-2.0 (keep LICENSE and NOTICE with the files)", "urlBase": "https://huggingface.co/parseh/aligner-ar/resolve/088bb8afed49b11e2a29a7a9b947b479e9ef3eaa/", "files": [{"name": "model.int8.onnx", "size": 356303343, "sha256": "b9829586625dca46c28eaf6654c7e4d6956738eb3b128c77fcb3ef9df31e5b75", "required": true}, {"name": "vocab.json", "size": 507, "sha256": "96a92ff9bd106f825c878f502fe341f9f0488ace92d3c76dc40a6b30296efedd", "required": true}, {"name": "preprocessor_config.json", "size": 158, "sha256": "c403ce09975b90dff0dd8302c42d422e9de1f166cd7772df23490069893cb0cf", "required": true}], "contract": {"input": "input_values [1,N] float32 16kHz zero-mean unit-var", "output": "logits [1,T,51]", "frameSamples": 320, "minSamples": 400, "blankId": 0, "wordDelimiter": "|"}};
+var MFILES = MANIFEST.files;
+var SLOTS = [{ id: '112', surah: '112' }, { id: '103', surah: '103' }, { id: '001', surah: '1' }];
+var st = { model: {}, quran: null, audio: {}, results: [], vocab: null, running: false };
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function log(m) { var el = $('log'); el.textContent += new Date().toLocaleTimeString() + '  ' + m + '\n'; el.scrollTop = el.scrollHeight; }
+function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+function sha256(buf) {
+  if (!window.crypto || !crypto.subtle) return Promise.reject(new Error('المتصفح لا يدعم التحقق من SHA-256 في هذا السياق'));
+  return crypto.subtle.digest('SHA-256', buf).then(hex);
+}
+function fmt(n) { return (+n).toLocaleString('en'); }
+
+// ---------- Step 1: model files ----------
+MFILES.forEach(function (f, i) {
+  var row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = '<span class="lbl">' + esc(f.name) + '</span><span class="mut">' + fmt(f.size) + ' بايت</span>' +
+    '<input type="file" id="mf' + i + '"><span id="ms' + i + '" class="mut">لم يُختر</span>';
+  $('models').appendChild(row);
+  $('mf' + i).onchange = function (e) { checkModel(i, e.target.files[0]); };
+});
+
+function checkModel(i, file) {
+  var f = MFILES[i], s = $('ms' + i);
+  delete st.model[f.name]; st.vocab = f.name === 'vocab.json' ? null : st.vocab; updateRun();
+  if (!file) { s.textContent = 'لم يُختر'; return; }
+  if (file.size !== f.size) { s.innerHTML = '<span class="bad">✗ الحجم ' + fmt(file.size) + ' بدل ' + fmt(f.size) + '</span>'; return; }
+  s.textContent = 'جارٍ التحقق من SHA-256 ...';
+  file.arrayBuffer().then(function (buf) {
+    return sha256(buf).then(function (h) { return { buf: buf, h: h }; });
+  }).then(function (r) {
+    if (r.h !== f.sha256) { s.innerHTML = '<span class="bad">✗ SHA-256 غير مطابق للـ manifest</span>'; return; }
+    st.model[f.name] = r.buf;
+    s.innerHTML = '<span class="ok">✓ مطابق</span> <span class="mut">' + esc(file.name) + '</span>';
+    updateRun();
+  }).catch(function (e) { s.innerHTML = '<span class="bad">✗ ' + esc(e.message) + '</span>'; });
+}
+
+// ---------- Step 2: Quran text ----------
+$('qf').onchange = function (e) {
+  var file = e.target.files[0];
+  st.quran = null; updateRun();
+  if (!file) { $('qs').textContent = 'لم يُختر'; return; }
+  file.text().then(function (t) {
+    var q = JSON.parse(t);
+    var miss = ['1', '103', '112'].filter(function (k) { return !q[k] || !Array.isArray(q[k].ayat); });
+    if (miss.length) { $('qs').innerHTML = '<span class="bad">✗ سور ناقصة: ' + miss.join(', ') + '</span>'; return; }
+    st.quran = q;
+    $('qs').innerHTML = '<span class="ok">✓ تم التحميل</span>';
+    updateRun();
+  }).catch(function () { $('qs').innerHTML = '<span class="bad">✗ ملف JSON غير صالح</span>'; });
+};
+
+// ---------- Step 3: audio (decoded to 16 kHz mono) ----------
+SLOTS.forEach(function (s) {
+  var row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = '<span class="lbl">التسجيل ' + s.id + ' (سورة ' + s.surah + ')</span><input type="file" id="af' + s.id + '" accept="audio/*"><span id="as' + s.id + '" class="mut">لم يُختر</span>';
+  $('audio').appendChild(row);
+  $('af' + s.id).onchange = function (e) { loadAudio(s, e.target.files[0]); };
+});
+
+function loadAudio(s, file) {
+  var out = $('as' + s.id);
+  delete st.audio[s.id]; updateRun();
+  if (!file) { out.textContent = 'لم يُختر'; return; }
+  out.textContent = 'جارٍ فك الترميز ...';
+  file.arrayBuffer().then(function (buf) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ac = new AC();
+    return ac.decodeAudioData(buf).then(function (dec) {
+      ac.close();
+      var len = Math.ceil(dec.duration * 16000);
+      var off = new OfflineAudioContext(1, len, 16000);
+      var src = off.createBufferSource();
+      src.buffer = dec; src.connect(off.destination); src.start(0);
+      return off.startRendering();
+    });
+  }).then(function (rend) {
+    var samples = rend.getChannelData(0).slice();
+    st.audio[s.id] = { samples: samples, sec: samples.length / 16000, name: file.name };
+    out.innerHTML = '<span class="ok">✓</span> ' + (samples.length / 16000).toFixed(2) + ' ث <span class="mut">' + esc(file.name) + '</span>';
+    updateRun();
+  }).catch(function (e) { out.innerHTML = '<span class="bad">✗ ' + esc(e.message) + '</span>'; });
+}
+
+function modelsOk() { return MFILES.every(function (f) { return !!st.model[f.name]; }); }
+function updateRun() {
+  var audioOk = Object.keys(st.audio).length > 0;
+  $('run').disabled = st.running || !(modelsOk() && st.quran && audioOk);
+  $('dlall').disabled = st.results.length === 0 || st.running;
+}
+
+// ---------- Step 4: run ----------
+function heapMB() {
+  var m = performance && performance.memory;
+  return m ? { js_heap_used_mb: Math.round(m.usedJSHeapSize / 1048576), js_heap_limit_mb: Math.round(m.jsHeapSizeLimit / 1048576), note: 'ذاكرة JavaScript فقط (تقريبية، Chrome)' } : { note: 'غير متاح في هذا المتصفح' };
+}
+
+function buildResult(s, a, r, vocab, loadMs, alignMs) {
+  var ayat = st.quran[s.surah].ayat;
+  var counts = ayat.map(function (x) { return x.split(/\s+/).filter(Boolean).length; });
+  var map = [];
+  counts.forEach(function (n, ai) { for (var k = 0; k < n; k++) map.push({ ayah: ai + 1, k: k + 1 }); });
+  var enc = CTCRunner.encodeText(ayat.join(' '), vocab);
+  var byIdx = {};
+  r.words.forEach(function (w) { byIdx[w.idx] = w; });
+  var rows = [], reasonsCount = {};
+  enc.words.forEach(function (w, i) {
+    var m = map[i] || { ayah: 0, k: 0 }, span = byIdx[i], reasons = [];
+    var row = { ayah: m.ayah, wordInAyah: m.k, text: w.text, start: null, end: null, uncertain: true, reasons: reasons };
+    if (!span) reasons.push('missing');
+    else {
+      row.start = span.start; row.end = span.end; row.uncertain = !!span.uncertain;
+      if (span.uncertain) reasons.push('low_conf_or_partial');
+      if (span.start !== null && span.end !== null) {
+        if (span.end - span.start < 0.08) reasons.push('zero_or_under_80ms');
+        if (span.end > a.sec + 0.01) reasons.push('outside_audio');
+      }
+    }
+    reasons.forEach(function (x) { reasonsCount[x] = (reasonsCount[x] || 0) + 1; });
+    rows.push(row);
+  });
+  // overlap and monotonic checks on words that have times, in reading order
+  var timed = rows.filter(function (x) { return x.start !== null && x.end !== null; });
+  var mono = true, overlaps = 0, widthSum = 0;
+  timed.forEach(function (x, i) {
+    widthSum += x.end - x.start;
+    if (i) {
+      if (x.start < timed[i - 1].start) mono = false;
+      if (x.start < timed[i - 1].end - 1e-6) { overlaps++; x.reasons.push('overlap_with_previous'); reasonsCount.overlap_with_previous = (reasonsCount.overlap_with_previous || 0) + 1; }
+    }
+  });
+  var missing = rows.filter(function (x) { return x.reasons.indexOf('missing') >= 0; }).map(function (x) { return { ayah: x.ayah, wordInAyah: x.wordInAyah, text: x.text }; });
+  return {
+    recording: s.id,
+    surah: +s.surah,
+    audio: { file: a.name, seconds: +a.sec.toFixed(3), samples_16k: a.samples.length },
+    model: { id: MANIFEST.id, version: MANIFEST.version, files_verified_sha256: MFILES.map(function (f) { return { name: f.name, sha256: f.sha256 }; }) },
+    runtime: 'onnxruntime-web 1.31.1 (wasm, 1 thread), Chrome ' + (navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1],
+    text_words: enc.words.length,
+    emitted_words: timed.length,
+    missing_words: missing,
+    flagged_words: rows.filter(function (x) { return x.reasons.length; }).length,
+    reason_counts: reasonsCount,
+    checks: { monotonic_starts: mono, overlaps: overlaps, frames: r.frames, skipped_chars: r.skipped || [] },
+    mean_word_width_sec: timed.length ? +(widthSum / timed.length).toFixed(3) : null,
+    timing_ms: { model_load: loadMs, alignment: alignMs, realtime_factor: +(alignMs / 1000 / a.sec).toFixed(2) },
+    memory: heapMB(),
+    words: rows,
+    disclaimer: 'قياسات تشغيل حقيقي. دقة التوقيت الفعلية لا تُعرف إلا بعد المراجعة البشرية (CSV).'
+  };
+}
+
+function csvOf(res) {
+  var head = 'ayah,word_in_ayah,word,start_sec,end_sec,uncertain,reasons,human_start_sec,human_end_sec,human_ok';
+  var lines = res.words.map(function (w) {
+    return [w.ayah, w.wordInAyah, w.text, w.start == null ? '' : w.start, w.end == null ? '' : w.end, w.uncertain ? 1 : 0, w.reasons.join(';'), '', '', ''].join(',');
+  });
+  return '\ufeff' + head + '\n' + lines.join('\n') + '\n';
+}
+
+function download(name, text, type) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: type }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function renderResults() {
+  var box = $('results');
+  if (!st.results.length) { box.innerHTML = '<span class="mut">لا توجد نتائج بعد.</span>'; return; }
+  var html = '<table><tr><th>التسجيل</th><th>المدة (ث)</th><th>كلمات النص</th><th>بتوقيت</th><th>مفقودة</th><th>مشكوك فيها</th><th>تداخل</th><th>بداية غير مرتبة</th><th>تحميل (ms)</th><th>محاذاة (ms)</th><th>CSV</th></tr>';
+  st.results.forEach(function (r) {
+    if (r.error) { html += '<tr><td>' + r.recording + '</td><td colspan="10" class="bad">✗ ' + esc(r.error) + '</td></tr>'; return; }
+    html += '<tr><td>' + r.recording + '</td><td>' + r.audio.seconds + '</td><td>' + r.text_words + '</td><td>' + r.emitted_words + '</td><td>' + r.missing_words.length + '</td><td>' + r.flagged_words + '</td><td>' + r.checks.overlaps + '</td><td>' + (r.checks.monotonic_starts ? 'لا' : '<span class="bad">نعم</span>') + '</td><td>' + r.timing_ms.model_load + '</td><td>' + r.timing_ms.alignment + '</td><td><button data-csv="' + r.recording + '">تنزيل</button></td></tr>';
+  });
+  html += '</table>';
+  var miss = [];
+  st.results.forEach(function (r) { (r.missing_words || []).forEach(function (w) { miss.push(r.recording + ' آية ' + w.ayah + ' كلمة ' + w.wordInAyah + ': ' + w.text); }); });
+  if (miss.length) html += '<div class="small"><b>الكلمات المفقودة:</b><br>' + miss.map(esc).join('<br>') + '</div>';
+  html += '<div class="small">الكلمات المشكوك فيها موسومة في CSV بعمود uncertain والسبب في reasons. ملف JSON يحوي التفاصيل والتجزئات.</div>';
+  box.innerHTML = html;
+  box.querySelectorAll('button[data-csv]').forEach(function (b) {
+    b.onclick = function () {
+      var r = st.results.find(function (x) { return x.recording === b.getAttribute('data-csv'); });
+      download('fa-' + r.recording + '-review.csv', csvOf(r), 'text/csv');
+    };
+  });
+}
+
+$('run').onclick = function () {
+  st.running = true; st.results = []; updateRun(); renderResults();
+  var sess = null;
+  var loadMs = 0;
+  log('التحقق من ONNX Runtime ...');
+  if (typeof ort === 'undefined') { log('✗ مكتبة onnxruntime-web لم تُحمَّل. تحتاج اتصالًا بالإنترنت لأول مرة.'); st.running = false; updateRun(); return; }
+  if (typeof CTCRunner === 'undefined') { log('✗ ملفات ctc-runner.js غير موجودة: تأكد من بقاء مجلد www بجانب tools.'); st.running = false; updateRun(); return; }
+  ort.env.wasm.numThreads = 1;
+  var vocab = JSON.parse(new TextDecoder().decode(st.model['vocab.json']));
+  st.vocab = vocab;
+  var t0 = performance.now();
+  log('تحميل النموذج في المتصفح (حجمه 356 MB تقريبًا)...');
+  ort.InferenceSession.create(new Uint8Array(st.model['model.int8.onnx']), { executionProviders: ['wasm'] }).then(function (s) {
+    sess = s; loadMs = Math.round(performance.now() - t0);
+    log('تم تحميل النموذج في ' + loadMs + ' ms. ' + JSON.stringify(heapMB()));
+    var jobs = SLOTS.filter(function (s) { return st.audio[s.id]; });
+    return jobs.reduce(function (p, s) {
+      return p.then(function () {
+        var a = st.audio[s.id];
+        var text = st.quran[s.surah].ayat.join(' ');
+        log('محاذاة التسجيل ' + s.id + ' (' + a.sec.toFixed(2) + ' ث، ' + text.split(/\s+/).length + ' كلمة)...');
+        var t1 = performance.now();
+        return CTCRunner.alignSegment({ session: sess, ort: ort, samples: a.samples, vocab: vocab, text: text, offsetSec: 0 }).then(function (r) {
+          var alignMs = Math.round(performance.now() - t1);
+          if (!r.ok) { st.results.push({ recording: s.id, error: r.reason }); log('✗ ' + s.id + ': ' + r.reason); return; }
+          var res = buildResult(s, a, r, vocab, loadMs, alignMs);
+          st.results.push(res);
+          log('✓ ' + s.id + ': ' + res.emitted_words + '/' + res.text_words + ' كلمة بتوقيت، مفقود ' + res.missing_words.length + '، مشكوك ' + res.flagged_words + '، ' + alignMs + ' ms');
+          renderResults();
+        });
+      });
+    }, Promise.resolve());
+  }).then(function () {
+    log('انتهى التشغيل. نزّل JSON و CSV من الجدول.');
+  }).catch(function (e) {
+    log('✗ فشل: ' + (e && e.message ? e.message : e));
+  }).then(function () {
+    st.running = false; updateRun(); renderResults();
+  });
+};
+
+$('dlall').onclick = function () {
+  download('fa-results.json', JSON.stringify({ generated: new Date().toISOString(), results: st.results }, null, 2), 'application/json');
+};
+
+// ---------- Step 5: human review and error statistics ----------
+function parseCsv(text) {
+  text = text.replace(/^\ufeff/, '').trim().split(/\r?\n/);
+  var h = text[0].split(',');
+  return text.slice(1).map(function (l) {
+    var c = l.split(','), o = {};
+    h.forEach(function (k, i) { o[k] = c[i] === undefined ? '' : c[i]; });
+    return o;
+  });
+}
+$('rf').onchange = function (e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  f.text().then(function (t) {
+    var rows = parseCsv(t);
+    var reviewed = rows.filter(function (r) { return r.human_start_sec !== '' && r.human_end_sec !== '' && r.start_sec !== '' && r.end_sec !== ''; });
+    if (!reviewed.length) { $('rs').innerHTML = '<span class="bad">✗ لا توجد صفوف مُراجعة (املأ human_start_sec و human_end_sec)</span>'; return; }
+    var es = [], ee = [], ok1 = 0, ok2 = 0, ok5 = 0, bad = 0, uncRev = 0, wrongLabel = 0;
+    reviewed.forEach(function (r) {
+      var ds = Math.abs(+r.start_sec - +r.human_start_sec), de = Math.abs(+r.end_sec - +r.human_end_sec);
+      es.push(ds); ee.push(de);
+      if (ds <= 0.25 && de <= 0.25) ok2++;
+      if (ds <= 0.5 && de <= 0.5) ok5++;
+      if (ds <= 0.25) ok1++;
+      if (r.human_ok === '0') bad++;
+      if (r.uncertain === '1') uncRev++;
+    });
+    function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+    function pct(n) { return (100 * n / reviewed.length).toFixed(1) + '%'; }
+    var missingRows = rows.filter(function (r) { return r.start_sec === '' || r.end_sec === ''; }).length;
+    $('rs').innerHTML =
+      '<table><tr><th>صفوف مُراجعة</th><th>متوسط خطأ البداية (ث)</th><th>متوسط خطأ النهاية (ث)</th><th>بداية ≤ 0.25 ث</th><th>بداية ونهاية ≤ 0.25 ث</th><th>بداية ونهاية ≤ 0.5 ث</th><th>ملحوظ خطأ (human_ok=0)</th><th>مشكوك فيها ومراجعة</th><th>بلا توقيت من النموذج</th></tr>' +
+      '<tr><td>' + reviewed.length + '</td><td>' + mean(es).toFixed(3) + '</td><td>' + mean(ee).toFixed(3) + '</td><td>' + pct(ok1) + '</td><td>' + pct(ok2) + '</td><td>' + pct(ok5) + '</td><td>' + bad + '</td><td>' + uncRev + '</td><td>' + missingRows + '</td></tr></table>' +
+      '<div class="small">النسب على الصفوف المُراجعة فقط. الصفوف التي لا يوجد لها توقيت من النموذج لا تدخل في الخطأ. ' + (reviewed.length < 40 ? '<span class="bad">عينة صغيرة (أقل من 40): النتيجة مؤشر مبدئي فقط.</span>' : '') + '</div>';
+  }).catch(function (e) { $('rs').innerHTML = '<span class="bad">✗ ' + esc(e.message) + '</span>'; });
+};
+
+updateRun();
+})();
+</script>
+</body>
+</html>
