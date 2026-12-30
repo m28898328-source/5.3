@@ -1,0 +1,103 @@
+name: model-test (parseh/aligner-ar, real model)
+
+# Manual only. Does NOT build an APK, does NOT touch www/, does NOT commit the model.
+# 1) downloads the 3 model files from the GitHub Release into the runner's temp dir,
+# 2) checks size + SHA-256 against the project manifest (refuses to run otherwise),
+# 3) runs the REAL ONNX model (onnxruntime-web, wasm) on 112, 103 and 001,
+# 4) uploads only JSON / CSV / timing summary as an artifact.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: model-parseh-aligner-ar-v1
+      PROJ: m-fayed-studio-apk
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Machine info
+        run: |
+          { echo "date: $(date -u +%FT%TZ)"; echo "cpus: $(nproc)"; free -m | head -2; uname -sr; node -v; } | tee "$RUNNER_TEMP/machine.txt"
+
+      - name: Install onnxruntime-web 1.31.1 (outside the repo)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ort" && cd "$RUNNER_TEMP/ort" && npm init -y >/dev/null
+          npm install --ignore-scripts onnxruntime-web@1.31.1
+          test -f node_modules/onnxruntime-web/dist/ort.all.mjs && echo "ort ok"
+
+      - name: Download the 3 model files from the Release (runner temp, not the repo)
+        run: |
+          mkdir -p "$RUNNER_TEMP/model"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/model" \
+            --pattern model.int8.onnx --pattern vocab.json --pattern preprocessor_config.json
+          ls -l "$RUNNER_TEMP/model"
+
+      - name: Verify size and SHA-256 against the manifest
+        run: |
+          node "$PROJ/tools/verify-model-folder.cjs" "$RUNNER_TEMP/model" | tee "$RUNNER_TEMP/verify.txt"
+
+      - name: Fetch recordings 112, 103, 001 (aiman)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/rofeeq206/quran-app-audio-aiman.git "$RUNNER_TEMP/aiman"
+          cd "$RUNNER_TEMP/aiman" && git sparse-checkout set 001.mp3 103.mp3 112.mp3 && ls -l 001.mp3 103.mp3 112.mp3
+
+      - name: Convert recordings to 16 kHz mono float32
+        run: |
+          mkdir -p "$RUNNER_TEMP/audio"
+          for n in 112 103 001; do
+            ffmpeg -hide_banner -loglevel error -y -i "$RUNNER_TEMP/aiman/$n.mp3" -ac 1 -ar 16000 -f f32le "$RUNNER_TEMP/audio/$n.f32"
+          done
+          ls -l "$RUNNER_TEMP/audio"
+
+      - name: Run the real model on 112, 103, 001
+        working-directory: ${{ runner.temp }}/ort
+        run: |
+          OUT="$RUNNER_TEMP/fa-results"; mkdir -p "$OUT"
+          FAILS=0
+          for pair in "112 112" "103 103" "001 1"; do
+            set -- $pair
+            echo "== recording $1 (surah $2) =="
+            T0=$(date +%s)
+            if node "$GITHUB_WORKSPACE/$PROJ/tools/fa-run.mjs" \
+                 --audio "$RUNNER_TEMP/audio/$1.f32" --surah "$2" --name "$1" \
+                 --model-dir "$RUNNER_TEMP/model" --out "$OUT"; then
+              echo "wall_seconds_$1: $(( $(date +%s) - T0 ))" | tee -a "$OUT/wall.txt"
+            else
+              echo "FAILED: $1" | tee -a "$OUT/wall.txt"; FAILS=1
+            fi
+          done
+          exit $FAILS
+
+      - name: Summary
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/fa-results"; mkdir -p "$OUT"
+          {
+            cat "$RUNNER_TEMP/machine.txt"; echo
+            cat "$RUNNER_TEMP/verify.txt" 2>/dev/null; echo
+            cat "$OUT/wall.txt" 2>/dev/null; echo
+            for f in "$OUT"/*.json; do
+              [ -f "$f" ] || continue
+              node -e 'const r=require(process.argv[1]);const o={recording:process.argv[2],text_words:r.text_words,emitted_words:r.emitted_words,missing:(r.missing_words||[]).length,uncertain:r.checks&&r.checks.uncertain_flagged,mean_word_width_sec:r.mean_word_width_sec,timing_ms:r.timing_ms,memory_bytes:r.memory_bytes};console.log(JSON.stringify(o,null,1))' "$f" "$(basename "$f" .json)" || echo "could not summarise $f"
+            done
+          } | tee "$OUT/SUMMARY.txt"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fa-results-${{ github.run_id }}
+          path: ${{ runner.temp }}/fa-results
+          if-no-files-found: warn
+          retention-days: 30
