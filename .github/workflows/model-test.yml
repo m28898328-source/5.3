@@ -8,6 +8,11 @@ name: model-test (parseh/aligner-ar, real model)
 
 on:
   workflow_dispatch:
+  # Runs only on this working branch, and only when this workflow file itself changes
+  # (GitHub registers manual runs only from the default branch, so this is how it starts here).
+  push:
+    branches: [arena/46729823-5-3]
+    paths: ['.github/workflows/model-test.yml']
 
 permissions:
   contents: read
