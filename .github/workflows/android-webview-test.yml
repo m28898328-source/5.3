@@ -80,24 +80,42 @@ jobs:
           ls -l /dev/kvm || true
           echo "::notice title=KVM::$(ls -l /dev/kvm 2>&1 | tr '\n' ' ') cpu_virt=$(grep -Ec 'vmx|svm' /proc/cpuinfo)"
 
-      - name: Run the harness on an Android emulator (API 34, x86_64, WebView)
+      - name: Install Android emulator and system image (API 34, google_apis, x86_64)
+        timeout-minutes: 30
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "SDK=$SDK"; ls "$SDK" | tr '\n' ' '; echo
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" > "$RUNNER_TEMP/sdk-install.txt" 2>&1 || { tail -c 1500 "$RUNNER_TEMP/sdk-install.txt"; exit 1; }
+          echo "emulator: $("$SDK/emulator/emulator" -version | head -1)"
+          echo "$SDK/emulator" >> "$GITHUB_PATH"; echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          echo "AVDMGR=$SDK/cmdline-tools/latest/bin/avdmanager" >> "$GITHUB_ENV"
+
+      - name: Start the emulator (bounded boot wait, diagnostics on failure)
+        timeout-minutes: 30
+        run: |
+          echo "no" | "$AVDMGR" create avd -n mhrtest -k "system-images;android-34;google_apis;x86_64" --device "pixel_5" --force >/dev/null 2>&1 || true
+          nohup "$ANDROID_HOME/emulator/emulator" -avd mhrtest -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot -no-snapshot-save -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          for i in $(seq 1 120); do
+            if [ "$(timeout 10 "$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+              echo "::notice title=emulator::booted after about $((i * 10)) s"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error title=emulator boot::not booted after 20 minutes"
+          echo "::error title=emulator log::$(tail -c 1200 "$RUNNER_TEMP/emulator.log" | tr '\r\n' '  ' | sed 's/%/%25/g')"
+          exit 1
+
+      - name: Run the harness on the emulator (WebView)
         timeout-minutes: 75
-        uses: reactivecircus/android-emulator-runner@v2
         env:
           APK: ${{ runner.temp }}/apk/mhr-webview-test.apk
           MODEL_DIR: ${{ runner.temp }}/model
           AUDIO_DIR: ${{ runner.temp }}/audio
           OUT: ${{ runner.temp }}/webview
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          cores: 4
-          ram-size: 6144M
-          heap-size: 2048M
-          disk-size: 10G
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash ${{ env.PROJ }}/tools/webview-test/run-emulator.sh
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          bash "$PROJ/tools/webview-test/run-emulator.sh"
 
       - name: Parse device results and print notices
         if: always()
