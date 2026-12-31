@@ -109,6 +109,21 @@ jobs:
           done
           exit $FAILS
 
+      - name: Variant run - harakat removed before alignment (experiment, same model and recordings)
+        working-directory: ${{ runner.temp }}/ort
+        run: |
+          OUT="$RUNNER_TEMP/fa-results"; mkdir -p "$OUT"
+          FAILS=0
+          for pair in "112 112" "103 103" "001 1"; do
+            set -- $pair
+            if ! node "$GITHUB_WORKSPACE/$PROJ/tools/fa-run.mjs" \
+                 --audio "$RUNNER_TEMP/audio/$1.f32" --surah "$2" --name "$1-base" --strip-marks 1 \
+                 --model-dir "$RUNNER_TEMP/model" --out "$OUT"; then
+              echo "FAILED variant: $1"; FAILS=1
+            fi
+          done
+          exit $FAILS
+
       - name: Results summary (notices, summary only; no JSON/CSV printed)
         if: always()
         run: |
@@ -221,6 +236,12 @@ jobs:
               echo "::error title=boundary check $n::$(tail -c 800 "$RUNNER_TEMP/bc-$n.txt" | tr '\r\n' '  ' | sed 's/%/%25/g')"
             fi
           done
+
+      - name: Compare as-written vs harakat-removed runs (numbers from the result files)
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/fa-results"
+          node "$GITHUB_WORKSPACE/$PROJ/tools/variant-compare.mjs" "$OUT"
 
       - uses: actions/upload-artifact@v4
         if: always()

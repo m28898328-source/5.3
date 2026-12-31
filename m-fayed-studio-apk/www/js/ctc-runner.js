@@ -21,7 +21,8 @@
 
   // Encodes one ayah (or any Arabic text) to CTC labels with word ids.
   // Returns { labels:[ids], wordIds:[word index or -1], words:[word strings], skipped:[chars not in vocab] }
-  function encodeText(text, vocab) {
+  function encodeText(text, vocab, opts) {
+    var stripMarks = !!(opts && opts.stripMarks);
     var words = String(text).normalize('NFC').split(/\s+/).filter(Boolean);
     var labels = [], wordIds = [], skipped = [], outWords = [];
     words.forEach(function (w, wi) {
@@ -29,6 +30,7 @@
       var kept = '';
       for (var ch of w) {
         if (isSkippable(ch)) continue;
+        if (stripMarks && /\p{Mn}/u.test(ch)) continue; // experiment: align base letters only (no harakat)
         var c = Object.prototype.hasOwnProperty.call(MAP, ch) ? MAP[ch] : ch;
         if (!c) continue;
         for (var cc of c) {
@@ -73,7 +75,7 @@
   async function alignSegment(opts) {
     var s = opts.samples, vocab = opts.vocab, offset = opts.offsetSec || 0;
     if (!s || s.length < WIN) throw new Error('المقطع أقصر من الحد الأدنى للنموذج (400 عينة)');
-    var enc = encodeText(opts.text, vocab);
+    var enc = encodeText(opts.text, vocab, { stripMarks: !!opts.stripMarks });
     if (!enc.labels.length) throw new Error('لا توجد حروف قابلة للمحاذاة في النص');
     var x = normalizeAudio(s);
     var feeds = { input_values: new opts.ort.Tensor('float32', x, [1, x.length]) };

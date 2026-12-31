@@ -64,12 +64,13 @@ async function main() {
   const text = ayat.join(' ');
 
   const t1 = Date.now();
-  const res = await R.alignSegment({ session: sess, ort, samples: pcm, vocab, text, offsetSec: 0 });
+  const STRIP = !!args['strip-marks'];
+  const res = await R.alignSegment({ session: sess, ort, samples: pcm, vocab, text, offsetSec: 0, stripMarks: STRIP });
   const alignMs = Date.now() - t1;
   const peakRss = process.memoryUsage().rss;
 
   if (!res.ok) throw new Error('alignment failed: ' + res.reason);
-  const enc = R.encodeText(text, vocab);
+  const enc = R.encodeText(text, vocab, { stripMarks: STRIP });
   const emitted = new Set(res.words.map(w => w.idx));
   const missing = enc.words.map((w, i) => ({ i, text: w.text })).filter(w => !emitted.has(w.i));
 
@@ -90,7 +91,7 @@ async function main() {
     engine: 'parseh/aligner-ar (ONNX int8, onnxruntime-web ' + (ort.env && ort.env.versions ? ort.env.versions.web : '1.31.1') + ', wasm, 1 thread)',
     model: { version: man.version, files: man.files.map(f => ({ name: f.name, size: f.size, sha256: f.sha256 })) },
     audio: { file: path.basename(AUDIO), seconds: +durSec.toFixed(2), samples: pcm.length },
-    surah: +SURAH, text_words: enc.words.length, emitted_words: rows.length,
+    surah: +SURAH, variant: STRIP ? 'base letters (harakat removed before alignment)' : 'as written (with harakat)', text_words: enc.words.length, emitted_words: rows.length,
     missing_words: missing,
     frames: res.frames,
     frame_time_check: { expected_seconds_from_frames: +(res.frames * 0.02).toFixed(2), audio_seconds: +durSec.toFixed(2) },
