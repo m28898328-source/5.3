@@ -56,7 +56,7 @@ jobs:
       - name: Fetch recordings 112, 103, 001 (aiman)
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/rofeeq206/quran-app-audio-aiman.git "$RUNNER_TEMP/aiman"
-          cd "$RUNNER_TEMP/aiman" && git sparse-checkout set 001.mp3 103.mp3 112.mp3 && ls -l 001.mp3 103.mp3 112.mp3
+          cd "$RUNNER_TEMP/aiman" && git sparse-checkout set --no-cone /001.mp3 /103.mp3 /112.mp3 && ls -l 001.mp3 103.mp3 112.mp3
 
       - name: Convert recordings to 16 kHz mono float32
         run: |
