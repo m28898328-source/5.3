@@ -109,19 +109,77 @@ jobs:
           done
           exit $FAILS
 
-      - name: Summary
+      - name: Results summary (notices, summary only; no JSON/CSV printed)
         if: always()
         run: |
           OUT="$RUNNER_TEMP/fa-results"; mkdir -p "$OUT"
-          {
-            cat "$RUNNER_TEMP/machine.txt"; echo
-            cat "$RUNNER_TEMP/verify.txt" 2>/dev/null; echo
-            cat "$OUT/wall.txt" 2>/dev/null; echo
-            for f in "$OUT"/*.json; do
-              [ -f "$f" ] || continue
-              node -e 'const r=require(process.argv[1]);const o={recording:process.argv[2],text_words:r.text_words,emitted_words:r.emitted_words,missing:(r.missing_words||[]).length,uncertain:r.checks&&r.checks.uncertain_flagged,mean_word_width_sec:r.mean_word_width_sec,timing_ms:r.timing_ms,memory_bytes:r.memory_bytes};console.log(JSON.stringify(o,null,1))' "$f" "$(basename "$f" .json)" || echo "could not summarise $f"
-            done
-          } | tee "$OUT/SUMMARY.txt"
+          cat > "$RUNNER_TEMP/summary.js" <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const OUT = process.argv[2], TMP = process.argv[3];
+          const rd = p => { try { return fs.readFileSync(p, 'utf8'); } catch (e) { return ''; } };
+          const MB = b => (typeof b === 'number' ? Math.round(b / 1048576) + ' MB' : 'n/a');
+          const enc = s => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+          const cap = (arr, n) => (arr.length > n ? arr.slice(0, n).concat([`... and ${arr.length - n} more`]) : arr);
+          const general = [];
+          const blocks = [];
+          const issues = [];
+          general.push('Model: parseh/aligner-ar (int8 ONNX), onnxruntime-web 1.31.1, wasm, 1 thread');
+          general.push(rd(path.join(TMP, 'machine.txt')).trim().split('\n').join(' | '));
+          const ver = rd(path.join(TMP, 'verify.txt'));
+          const verOK = ver.includes('ALL FILES VERIFIED');
+          general.push('SHA-256 check of the 3 model files: ' + (verOK ? 'ALL FILES VERIFIED' : 'NOT VERIFIED'));
+          if (!verOK) issues.push(['error', 'model files were not verified']);
+          general.push('ffmpeg: ' + rd(path.join(TMP, 'ffmpeg-version.txt')).split('\n')[0]);
+          const wall = rd(path.join(OUT, 'wall.txt')).trim();
+          if (wall.includes('FAILED')) issues.push(['error', 'fa-run failed: ' + wall.split('\n').filter(l => l.includes('FAILED')).join('; ')]);
+          for (const [n, surah] of [['112', 112], ['103', 103], ['001', 1]]) {
+            const b = [`Recording ${n} (surah ${surah})`];
+            const f = path.join(OUT, n + '.json');
+            if (!fs.existsSync(f)) {
+              b.push('NO RESULT: no JSON was written for this recording');
+              issues.push(['error', `recording ${n}: no result`]);
+              blocks.push(b);
+              continue;
+            }
+            const r = JSON.parse(fs.readFileSync(f, 'utf8'));
+            const words = r.words || [];
+            const timed = words.filter(x => x.start !== null && x.end !== null);
+            const unc = words.filter(x => x.uncertain);
+            const noTime = words.filter(x => x.start === null || x.end === null);
+            const missing = r.missing_words || [];
+            const ck = r.checks || {}, tm = r.timing_ms || {}, mem = r.memory_bytes || {};
+            const w = wall.split('\n').find(l => l.startsWith(`wall_seconds_${n}:`));
+            b.push(`audio: ${r.audio.seconds} s`);
+            b.push(`words in Quran text: ${r.text_words}`);
+            b.push(`words aligned with start and end: ${timed.length} of ${r.text_words}`);
+            b.push(`words not placed in audio (missing): ${missing.length}`);
+            b.push(`words with no time: ${noTime.length}; uncertain (low confidence): ${unc.length}`);
+            b.push(`model load: ${tm.model_load} ms; alignment: ${tm.alignment} ms; realtime factor: ${tm.realtime_factor}`);
+            b.push(`memory (Node RSS): after load ${MB(mem.rss_after_load)}; peak after alignment ${MB(mem.rss_peak_after_align)}`);
+            b.push(`monotonic starts: ${ck.monotonic_starts}; overlaps: ${ck.overlaps}; words under 80 ms: ${ck.zero_or_compressed_under_80ms}`);
+            if (w) b.push('wall time: ' + w.split(':')[1].trim() + ' s');
+            if (missing.length) b.push('missing word indexes: ' + cap(missing.map(m => `#${m.i} ${m.text}`), 30).join(', '));
+            if (noTime.length) b.push('no time: ' + cap(noTime.map(x => `${x.ayah}:${x.wordInAyah} ${x.text}`), 30).join(', '));
+            if (unc.length) b.push('uncertain: ' + cap(unc.map(x => `${x.ayah}:${x.wordInAyah} ${x.text}`), 30).join(', '));
+            if (ck.monotonic_starts === false) issues.push(['error', `recording ${n}: word starts are not monotonic`]);
+            if (ck.overlaps > 0) issues.push(['warning', `recording ${n}: ${ck.overlaps} overlapping words`]);
+            if (ck.zero_or_compressed_under_80ms > 0) issues.push(['warning', `recording ${n}: ${ck.zero_or_compressed_under_80ms} words under 80 ms`]);
+            if (unc.length) issues.push(['warning', `recording ${n}: ${unc.length} uncertain words (flagged, not confirmed)`]);
+            if (missing.length || noTime.length) issues.push(['warning', `recording ${n}: ${missing.length + noTime.length} words missing or without time`]);
+            blocks.push(b);
+          }
+          const issueLines = issues.length ? issues.map(([l, t]) => `${l.toUpperCase()}: ${t}`) : ['No warnings or errors in the results.'];
+          const text = [...general, '', ...blocks.map(b => b.join('\n')), '', ...issueLines].join('\n');
+          fs.writeFileSync(path.join(OUT, 'SUMMARY.txt'), text + '\n');
+          console.log(text);
+          const emit = (level, title, msg) => console.log(`::${level} title=${enc(title)}::${enc(msg)}`);
+          emit('notice', 'General', general.join('\n'));
+          blocks.forEach((b, i) => emit('notice', `Result ${['112', '103', '001'][i]}`, b.join('\n')));
+          issues.forEach(([l, t]) => emit(l, 'Check', t));
+          if (!issues.length) emit('notice', 'Check', 'No warnings or errors in the results.');
+          EOF
+          node "$RUNNER_TEMP/summary.js" "$OUT" "$RUNNER_TEMP"
 
       - uses: actions/upload-artifact@v4
         if: always()
