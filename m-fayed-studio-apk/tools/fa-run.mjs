@@ -75,7 +75,7 @@ async function main() {
 
   // ayah + word-in-ayah for each global word index
   const map = []; ayahWordCounts.forEach((n, ai) => { for (let k = 0; k < n; k++) map.push({ ayah: ai + 1, k: k + 1 }); });
-  const rows = res.words.map(w => ({ ayah: map[w.idx].ayah, wordInAyah: map[w.idx].k, text: w.text, start: w.start, end: w.end, uncertain: w.uncertain }));
+  const rows = res.words.map(w => ({ ayah: map[w.idx].ayah, wordInAyah: map[w.idx].k, text: w.text, start: w.start, end: w.end, conf: w.conf, uncertain: w.uncertain }));
 
   const timed = rows.filter(r => r.start !== null);
   let mono = true, overlaps = 0, zero = 0, widthSum = 0;

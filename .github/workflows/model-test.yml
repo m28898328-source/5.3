@@ -181,6 +181,47 @@ jobs:
           EOF
           node "$RUNNER_TEMP/summary.js" "$OUT" "$RUNNER_TEMP"
 
+      - name: Per-word notices (start, end, confidence, uncertain)
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/fa-results"; mkdir -p "$OUT"
+          cat > "$RUNNER_TEMP/words.js" <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const OUT = process.argv[2];
+          const enc = s => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+          const f2 = x => (x === null || x === undefined ? 'none' : (+x).toFixed(3));
+          for (const [n, surah] of [['112', 112], ['103', 103], ['001', 1]]) {
+            const p = path.join(OUT, n + '.json');
+            if (!fs.existsSync(p)) { console.log(`::error title=${enc('words ' + n)}::${enc('no result file')}`); continue; }
+            const r = JSON.parse(fs.readFileSync(p, 'utf8'));
+            const rows = r.words || [];
+            const lines = rows.map(w => `${w.ayah}:${w.wordInAyah} ${w.text} | ${f2(w.start)} - ${f2(w.end)} s | conf ${f2(w.conf)}${w.uncertain ? ' | UNCERTAIN' : ''}`);
+            console.log(`Recording ${n} (surah ${surah}): ${rows.length} words, ${rows.filter(w => w.uncertain).length} uncertain`);
+            for (let i = 0; i < lines.length; i += 8) {
+              const chunk = lines.slice(i, i + 8).join('\n');
+              console.log(`::notice title=${enc('words ' + n + ' ' + (i + 1) + '-' + Math.min(i + 8, lines.length))}::${enc(chunk)}`);
+            }
+          }
+          EOF
+          node "$RUNNER_TEMP/words.js" "$OUT"
+
+      - name: Independent acoustic boundary check (auxiliary indicators, not proof)
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/fa-results"; mkdir -p "$OUT"
+          for n in 112 103 001; do
+            if [ ! -f "$OUT/$n.json" ] || [ ! -f "$RUNNER_TEMP/audio/$n.f32" ]; then
+              echo "::error title=boundary check $n::missing input (result or audio)"; continue
+            fi
+            if node "$GITHUB_WORKSPACE/$PROJ/tools/boundary-check.mjs" --audio "$RUNNER_TEMP/audio/$n.f32" --json "$OUT/$n.json" --name "$n" --out "$OUT" > "$RUNNER_TEMP/bc-$n.txt" 2>&1; then
+              echo "::notice title=boundary check $n::$(head -c 3000 "$RUNNER_TEMP/bc-$n.txt" | tr '\r\n' '  ' | sed 's/%/%25/g')"
+              node -e "const r=require('$OUT/$n-boundary.json');const f=r.flagged||[];for(let i=0;i<f.length;i+=8){console.log('::notice title=flagged '+process.argv[1]+' '+(i+1)+'-'+Math.min(i+8,f.length)+'::'+f.slice(i,i+8).join(' ; ').replace(/%/g,'%25').replace(/\n/g,' '))}" "$n"
+            else
+              echo "::error title=boundary check $n::$(tail -c 800 "$RUNNER_TEMP/bc-$n.txt" | tr '\r\n' '  ' | sed 's/%/%25/g')"
+            fi
+          done
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:

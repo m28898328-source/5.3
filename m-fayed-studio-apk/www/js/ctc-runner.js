@@ -88,7 +88,7 @@
     var ws = CA.wordSpans(res, enc.wordIds, opts.confMin == null ? 0.3 : opts.confMin);
     var words = ws.map(function (w) {
       var src = enc.words[w.word] || { text: '' };
-      return { idx: w.word, text: src.text, start: w.start == null ? null : +(w.start + offset).toFixed(3), end: w.end == null ? null : +(w.end + offset).toFixed(3), uncertain: !!w.uncertain };
+      return { idx: w.word, text: src.text, start: w.start == null ? null : +(w.start + offset).toFixed(3), end: w.end == null ? null : +(w.end + offset).toFixed(3), conf: w.conf, uncertain: !!w.uncertain };
     });
     return { ok: true, words: words, frames: T, skipped: enc.skipped, score: res.score };
   }

@@ -81,7 +81,7 @@
         }
         j++;
       }
-      out.push({ word: w, start: st, end: en, uncertain: miss || minC < confMin || st === null || en === null || en <= st });
+      out.push({ word: w, start: st, end: en, conf: miss ? 0 : minC, uncertain: miss || minC < confMin || st === null || en === null || en <= st });
       i = j;
     }
     return out;
