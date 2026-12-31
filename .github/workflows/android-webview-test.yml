@@ -102,17 +102,22 @@ jobs:
           echo "::notice title=avd create::rc=$RC $(tail -c 700 "$RUNNER_TEMP/avd.txt" | tr '\r\n' '  ' | sed 's/%/%25/g')"
           echo "::notice title=avd list::$("$AVDMGR" list avd 2>&1 | tr '\r\n' '  ' | head -c 800 | sed 's/%/%25/g') dir=$(ls "$ANDROID_AVD_HOME" | tr '\n' ' ')"
           if [ "$RC" -ne 0 ]; then exit 1; fi
+          EMU_PID=""
           nohup "$ANDROID_HOME/emulator/emulator" -avd mhrtest -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot -no-snapshot-save -feature -Vulkan -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          EMU_PID=$!
           for i in $(seq 1 120); do
             if [ "$(timeout 10 "$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
               echo "::notice title=emulator::booted after about $((i * 10)) s"; exit 0
             fi
-            if ! pgrep -f "emulator -avd mhrtest" >/dev/null; then
-              echo "::error title=emulator process::exited before boot"; break
+            if ! kill -0 "$EMU_PID" 2>/dev/null; then
+              echo "::error title=emulator process::launcher pid $EMU_PID exited before boot"
+              echo "::error title=adb devices::$("$ANDROID_HOME/platform-tools/adb" devices 2>&1 | tr '\r\n' '  ' | sed 's/%/%25/g')"
+              exit 1
             fi
             sleep 10
           done
-          echo "::error title=emulator boot::not booted after 20 minutes"
+          echo "::error title=emulator boot::not booted after 20 minutes; adb: $("$ANDROID_HOME/platform-tools/adb" devices 2>&1 | tr '\r\n' '  ' | sed 's/%/%25/g')"
+          exit 1
           echo "::error title=emulator log::$(grep -vi 'queryConfigs' "$RUNNER_TEMP/emulator.log" | tail -c 1400 | tr '\r\n' '  ' | sed 's/%/%25/g')"
           exit 1
 
