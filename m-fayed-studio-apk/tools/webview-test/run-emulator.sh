@@ -7,8 +7,18 @@ TMPD=/data/local/tmp/mhr
 : "${APK:?}" "${MODEL_DIR:?}" "${AUDIO_DIR:?}" "${OUT:?}"
 mkdir -p "$OUT"
 
-adb wait-for-device
-until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; do sleep 3; done
+# bounded boot wait (20 minutes); on timeout, print diagnostics as notices and fail
+BOOTED=0
+for i in $(seq 1 120); do
+  if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then BOOTED=1; break; fi
+  sleep 10
+done
+if [ "$BOOTED" -ne 1 ]; then
+  echo "::error title=emulator boot::sys.boot_completed not 1 after 20 minutes"
+  echo "adb devices: $(adb devices 2>&1 | tr '\n' ' ')"
+  echo "kvm: $(ls -l /dev/kvm 2>&1 | tr '\n' ' ')"
+  exit 1
+fi
 echo "device booted: $(adb shell getprop ro.product.cpu.abi | tr -d '\r') Android $(adb shell getprop ro.build.version.release | tr -d '\r') API $(adb shell getprop ro.build.version.sdk | tr -d '\r')"
 adb shell 'cat /proc/meminfo | head -2' | tr -d '\r'
 

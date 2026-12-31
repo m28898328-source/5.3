@@ -78,8 +78,10 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
           ls -l /dev/kvm || true
+          echo "::notice title=KVM::$(ls -l /dev/kvm 2>&1 | tr '\n' ' ') cpu_virt=$(grep -Ec 'vmx|svm' /proc/cpuinfo)"
 
       - name: Run the harness on an Android emulator (API 34, x86_64, WebView)
+        timeout-minutes: 75
         uses: reactivecircus/android-emulator-runner@v2
         env:
           APK: ${{ runner.temp }}/apk/mhr-webview-test.apk
