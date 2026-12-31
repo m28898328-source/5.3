@@ -50,12 +50,14 @@ audio{width:100%;margin:6px 0}
 </div>
 
 <div class="card">
-  <h2>2) الصوت</h2>
-  <div class="small">يُشغَّل الصوت من الرابط المثبّت للتسجيل نفسه (لا يحتاج رفعًا). إن تعذّر التشغيل من الرابط، اختر الملف المحلي للسورة نفسها:</div>
-  <div class="row"><b style="min-width:52px">112</b><input type="file" id="aud112" accept="audio/*"></div>
-  <div class="row"><b style="min-width:52px">103</b><input type="file" id="aud103" accept="audio/*"></div>
-  <div class="row"><b style="min-width:52px">001</b><input type="file" id="aud001" accept="audio/*"></div>
-  <div class="small" id="srcinfo"></div>
+  <h2>2) التسجيلات (تُحمَّل تلقائيًا)</h2>
+  <div class="small">التسجيلات الثلاثة تُحمَّل وحدها من GitHub. لا تحتاج إلى رفع أي ملف صوت.</div>
+  <div class="row"><b style="min-width:52px">112</b><span id="aud-st-112" class="small">بانتظار التحميل…</span></div>
+  <div class="row"><b style="min-width:52px">103</b><span id="aud-st-103" class="small">بانتظار التحميل…</span></div>
+  <div class="row"><b style="min-width:52px">001</b><span id="aud-st-001" class="small">بانتظار التحميل…</span></div>
+  <div class="row"><button id="retryAud">إعادة تحميل التسجيلات</button></div>
+  <div id="srcinfo" class="small"></div>
+</div>
 </div>
 
 <div class="card">
@@ -136,7 +138,6 @@ var AUDIO = {
 };
 var RECS = ['112', '103', '001'];
 var data = {};          // rec -> { rows:[...], fileName }
-var localAudio = {};    // rec -> blob URL (optional local file)
 var cur = '112', selIdx = -1, filter = 'all', sample = {};
 var stopAt = null;
 var $ = function (id) { return document.getElementById(id); };
@@ -262,13 +263,6 @@ $('resfiles').onchange = function (e) {
     updateBanner();
   }).catch(function (err) { msg('تعذر قراءة الملف: ' + err.message); });
 };
-RECS.forEach(function (r) {
-  $('aud' + r).onchange = function (e) {
-    var f = e.target.files[0];
-    if (!f) { delete localAudio[r]; } else { localAudio[r] = URL.createObjectURL(f); }
-    if (cur === r) setSource(r);
-  };
-});
 
 // ---------- persistence (this device only; the original CSV is never changed) ----------
 function key(rec) { return 'mahrab-review-' + rec + '-' + (data[rec] ? data[rec].rows.length : 0); }
@@ -285,18 +279,54 @@ function restore(rec) {
   } catch (e) { /* ignore */ }
 }
 
-// ---------- audio ----------
+// ---------- audio (automatic, pinned GitHub links only) ----------
+var audioState = {};   // rec -> 'loading' | 'ready' | 'failed'
+var probes = {};       // rec -> Audio element kept alive so the browser keeps the file
+var AUDIO_TIMEOUT_MS = 30000;
+var AUDIO_FAIL_TEXT = '✗ تعذّر تحميل التسجيل. تأكد من اتصال الإنترنت ثم اضغط «إعادة تحميل التسجيلات».';
+
+function setAudioStatus(rec, state) {
+  audioState[rec] = state;
+  var el = $('aud-st-' + rec);
+  if (state === 'loading') { el.innerHTML = '<span>جارٍ تحميل التسجيل…</span>'; el.style.color = ''; }
+  else if (state === 'ready') { el.innerHTML = '✓ التسجيل جاهز'; el.style.color = '#0a7d33'; }
+  else { el.innerHTML = AUDIO_FAIL_TEXT; el.style.color = '#b00020'; }
+}
+function loadRecording(rec) {
+  setAudioStatus(rec, 'loading');
+  var p = probes[rec] || (probes[rec] = new Audio());
+  var done = false;
+  var finish = function (ok) {
+    if (done) return; done = true;
+    clearTimeout(timer);
+    p.removeEventListener('canplaythrough', onOk);
+    p.removeEventListener('error', onErr);
+    setAudioStatus(rec, ok ? 'ready' : 'failed');
+    if (cur === rec) msg(ok ? '' : 'تعذّر تحميل تسجيل السورة ' + rec + '. اضغط «إعادة تحميل التسجيلات».');
+  };
+  var onOk = function () { finish(true); };
+  var onErr = function () { finish(false); };
+  var timer = setTimeout(function () { finish(false); }, AUDIO_TIMEOUT_MS);
+  p.preload = 'auto';
+  p.addEventListener('canplaythrough', onOk);
+  p.addEventListener('error', onErr);
+  p.src = AUDIO[rec];
+  p.load();
+}
+function loadAllRecordings() { RECS.forEach(loadRecording); }
+$('retryAud').onclick = function () { loadAllRecordings(); };
+
 function setSource(rec) {
-  var src = localAudio[rec] || AUDIO[rec];
+  var src = AUDIO[rec];
   if (audio.getAttribute('data-rec') !== rec || audio.src !== src) {
     audio.setAttribute('data-rec', rec);
     audio.src = src;
     audio.load();
   }
-  $('srcinfo').textContent = 'المصدر الحالي للسورة ' + rec + ': ' + (localAudio[rec] ? 'ملف محلي' : 'رابط GitHub المثبّت');
+  $('srcinfo').textContent = 'التسجيل المعروض الآن: سورة ' + rec + (audioState[rec] === 'ready' ? ' (جاهز)' : '');
 }
 audio.addEventListener('error', function () {
-  if (audio.getAttribute('data-rec')) msg('تعذر تحميل الصوت من الرابط (قد لا يكون الهاتف متصلًا). اختر ملف الصوت المحلي للسورة في القسم 2 — وهو الملف نفسه بالتسجيل الأصلي.');
+  if (audio.getAttribute('data-rec')) msg('تعذّر تشغيل تسجيل السورة ' + audio.getAttribute('data-rec') + '. اضغط «إعادة تحميل التسجيلات» في القسم 2.');
 });
 audio.addEventListener('timeupdate', function () {
   if (stopAt !== null && audio.currentTime >= stopAt) { audio.pause(); stopAt = null; }
@@ -308,7 +338,7 @@ function playRange(s, e, withContext) {
   stopAt = b;
   var go = function () {
     audio.currentTime = a;
-    audio.play().catch(function (err) { msg('تعذر التشغيل: ' + err.message + ' — جرّب الضغط مرة أخرى أو اختر الملف المحلي.'); });
+    audio.play().catch(function (err) { msg('تعذّر تشغيل الصوت. اضغط «إعادة تحميل التسجيلات» في القسم 2.'); });
   };
   if (audio.readyState >= 1) go(); else audio.addEventListener('loadedmetadata', go, { once: true });
 }
@@ -480,6 +510,7 @@ RECS.forEach(function (rec) {
 });
 
 selectRec('112');
+loadAllRecordings();
 })();
 </script>
 </body>
