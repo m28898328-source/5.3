@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=3">
+<title>مراجعة توقيت الكلمات — محراب</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Tahoma,Arial,sans-serif;margin:0;padding:10px;color:#1d1d1f;background:#f6f6f7;font-size:16px;line-height:1.5}
+h1{font-size:19px;margin:4px 0 8px}
+h2{font-size:16px;margin:4px 0 8px}
+.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:10px;margin-bottom:10px}
+button{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #888;background:#f2f2f2;min-height:44px;margin:3px;cursor:pointer}
+button:disabled{opacity:.45}
+button.primary{background:#1f5fbf;color:#fff;border-color:#1f5fbf}
+button.ok{background:#e4f7e9;border-color:#2a9d4b}
+button.bad{background:#fde7ea;border-color:#c62839}
+button.on{outline:3px solid #1f5fbf}
+input[type=number]{width:100px;font-size:16px;padding:8px;min-height:44px}
+input[type=file]{font-size:14px;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.word{border:1px solid #e0e0e0;border-radius:10px;padding:8px;margin:6px 0;background:#fff}
+.word.unc{background:#fff4e5;border-color:#f0a030}
+.word.sel{outline:3px solid #1f5fbf}
+.word .txt{font-size:24px;line-height:1.9;font-family:"Amiri","Noto Naskh Arabic","Noto Sans Arabic","Droid Arabic Naskh","Traditional Arabic",serif}
+.banner{border-radius:10px;padding:8px;font-size:14px;margin-bottom:10px}
+.banner.ok{background:#e4f7e9;border:1px solid #2a9d4b}
+.banner.no{background:#fde7ea;border:1px solid #c62839}
+.badge{font-size:12px;padding:2px 7px;border-radius:8px;background:#f0a030;color:#fff;margin-inline-start:4px}
+.badge.ok{background:#2a9d4b}
+.badge.bad{background:#c62839}
+.small{font-size:13px;color:#555}
+.warn{background:#fff4e5;border:1px solid #f0a030;border-radius:10px;padding:8px;font-size:14px}
+#msg{font-size:14px;color:#1d1d1f;min-height:20px}
+audio{width:100%;margin:6px 0}
+</style>
+</head>
+<body>
+<h1>مراجعة توقيت كلمات المحاذاة</h1>
+
+<div id="banner" class="banner no">لم تُرفع نتائج بعد. هذه الصفحة لا تعرض أي نتيجة قبل رفع ملفات التشغيل الحقيقي.</div>
+<div class="card">
+  <h2>1) ارفع نتائج التشغيل الحقيقي</h2>
+  <div class="small">الخيار الأسهل: حمّل الـ artifact <b>fa-results-52896499021</b> من صفحة التشغيل في GitHub Actions (ملف zip)، ثم اختره هنا. يمكنك أيضًا اختيار ملفات CSV الثلاثة معًا (112 و103 و001).</div>
+  <div class="row"><input type="file" id="resfiles" accept=".zip,.csv,application/zip,text/csv" multiple></div>
+  <div class="row"><span class="small">112:</span><span id="st112" class="small">لم يُرفع</span></div>
+  <div class="row"><span class="small">103:</span><span id="st103" class="small">لم يُرفع</span></div>
+  <div class="row"><span class="small">001:</span><span id="st001" class="small">لم يُرفع</span></div>
+  <div class="small">التحقق: يُقارن كل ملف بعدد الكلمات وعدد المشكوك فيها في التشغيل الحقيقي (112: 15 و8 · 103: 14 و14 · 001: 29 و24). أي اختلاف يعني أن الملف ليس من التشغيل الحقيقي.</div>
+</div>
+
+<div class="card">
+  <h2>2) الصوت</h2>
+  <div class="small">يُشغَّل الصوت من الرابط المثبّت للتسجيل نفسه (لا يحتاج رفعًا). إن تعذّر التشغيل من الرابط، اختر الملف المحلي للسورة نفسها:</div>
+  <div class="row"><b style="min-width:52px">112</b><input type="file" id="aud112" accept="audio/*"></div>
+  <div class="row"><b style="min-width:52px">103</b><input type="file" id="aud103" accept="audio/*"></div>
+  <div class="row"><b style="min-width:52px">001</b><input type="file" id="aud001" accept="audio/*"></div>
+  <div class="small" id="srcinfo"></div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <button id="t112" class="tab">سورة 112</button>
+    <button id="t103" class="tab">سورة 103</button>
+    <button id="t001" class="tab">سورة 001</button>
+  </div>
+  <audio id="audio" controls preload="auto"></audio>
+  <div class="row">
+    <label>قبل الكلمة (ث) <input type="number" id="pre" value="0.5" min="0" max="5" step="0.5"></label>
+    <label>بعد الكلمة (ث) <input type="number" id="post" value="0.5" min="0" max="5" step="0.5"></label>
+  </div>
+  <div id="stats" class="warn" style="margin-top:8px">ارفع ملف سورة لبدء المراجعة.</div>
+</div>
+
+<div class="card">
+  <h2>الكلمة المختارة</h2>
+  <div id="sel" class="small">لم تُختر كلمة بعد. اضغط على كلمة في القائمة.</div>
+  <div id="editor" style="display:none">
+    <div class="row"><span>بداية: <b id="cs">—</b></span><span>نهاية: <b id="ce">—</b></span></div>
+    <div class="row">
+      <label>البداية <input type="number" id="ins" step="0.01" min="0"></label>
+      <button id="sm1">−0.1</button><button id="sp1">+0.1</button>
+      <button id="setsNow">البداية = وقت الصوت الآن</button>
+    </div>
+    <div class="row">
+      <label>النهاية <input type="number" id="ine" step="0.01" min="0"></label>
+      <button id="em1">−0.1</button><button id="ep1">+0.1</button>
+      <button id="setsNowE">النهاية = وقت الصوت الآن</button>
+    </div>
+    <div class="row">
+      <button id="saveEd" class="primary">حفظ التعديل</button>
+      <button id="revert">إلغاء التعديل</button>
+    </div>
+    <div class="row">
+      <button id="playW">▶ الكلمة</button>
+      <button id="playC">▶ مع ما قبلها وبعدها</button>
+      <button id="okBtn" class="ok">✓ التوقيت صحيح</button>
+      <button id="badBtn" class="bad">✗ التوقيت خاطئ</button>
+      <button id="clrBtn">مسح الحالة</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <button data-f="all" class="flt on">الكل</button>
+    <button data-f="unc" class="flt">المشكوك فيها</button>
+    <button data-f="unrev" class="flt">غير مُراجعة</button>
+    <button data-f="sample" class="flt">عينة عشوائية 40</button>
+  </div>
+  <div id="list"></div>
+</div>
+
+<div class="card">
+  <h2>3) التصدير</h2>
+  <div class="small">يُنتج ملفًا جديدًا لكل سورة. الأعمدة: human_start_sec و human_end_sec و human_ok، مع عمود edited (1 = عدّلت التوقيت يدويًا). القواعد:<br>
+  • ✓ صحيح: البداية والنهاية = توقيت النموذج، أو توقيتك إن عدّلته، و human_ok = 1.<br>
+  • ✗ خاطئ: human_ok = 0، والتوقيت = توقيتك إن عدّلته، وإلا يبقى فارغًا.<br>
+  • غير مُراجعة: الحقول فارغة.</div>
+  <div class="row">
+    <button id="exp112" class="primary">تصدير 112</button>
+    <button id="exp103" class="primary">تصدير 103</button>
+    <button id="exp001" class="primary">تصدير 001</button>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<script>
+(function () {
+'use strict';
+// Recording audio: the exact files used by the test, pinned to commit 4f7755020569c0d01d8dd923166b1d69db1c1aad
+var AUDIO = {
+  '112': 'https://raw.githubusercontent.com/rofeeq206/quran-app-audio-aiman/4f7755020569c0d01d8dd923166b1d69db1c1aad/112.mp3',
+  '103': 'https://raw.githubusercontent.com/rofeeq206/quran-app-audio-aiman/4f7755020569c0d01d8dd923166b1d69db1c1aad/103.mp3',
+  '001': 'https://raw.githubusercontent.com/rofeeq206/quran-app-audio-aiman/4f7755020569c0d01d8dd923166b1d69db1c1aad/001.mp3'
+};
+var RECS = ['112', '103', '001'];
+var data = {};          // rec -> { rows:[...], fileName }
+var localAudio = {};    // rec -> blob URL (optional local file)
+var cur = '112', selIdx = -1, filter = 'all', sample = {};
+var stopAt = null;
+var $ = function (id) { return document.getElementById(id); };
+var audio = $('audio');
+
+function msg(t) { $('msg').textContent = t; }
+function num(x) { return (x === null || x === undefined || x === '' || isNaN(+x)) ? '' : (+x).toFixed(3); }
+function show(x) { return (x === null || x === undefined || x === '') ? '—' : (+x).toFixed(2); }
+
+// ---------- CSV in ----------
+function parseCSV(text) {
+  text = text.replace(/^\ufeff/, '').replace(/\r/g, '');
+  var lines = text.split('\n').filter(function (l) { return l.trim() !== ''; });
+  if (!lines.length) throw new Error('الملف فارغ');
+  var h = lines[0].split(',');
+  var need = ['ayah', 'word_in_ayah', 'word', 'start_sec', 'end_sec', 'uncertain'];
+  var miss = need.filter(function (n) { return h.indexOf(n) < 0; });
+  if (miss.length) throw new Error('أعمدة ناقصة في الملف: ' + miss.join(', '));
+  var ix = function (n) { return h.indexOf(n); };
+  var hsI = ix('human_start_sec'), heI = ix('human_end_sec'), hokI = ix('human_ok');
+  return lines.slice(1).map(function (l) {
+    var c = l.split(',');
+    var g = function (i) { return (i < 0 || c[i] === undefined) ? '' : c[i]; };
+    var ms = g(ix('start_sec')) === '' ? null : +g(ix('start_sec'));
+    var me = g(ix('end_sec')) === '' ? null : +g(ix('end_sec'));
+    var r = { ayah: g(ix('ayah')), wi: g(ix('word_in_ayah')), word: g(ix('word')), ms: ms, me: me,
+              unc: g(ix('uncertain')) === '1', status: null, edited: null };
+    // resume from an earlier review file only if it already has human values
+    var hs = g(hsI), he = g(heI), hok = g(hokI);
+    if (hok === '1') r.status = 'ok'; else if (hok === '0') r.status = 'bad';
+    if (hs !== '' && he !== '' && (ms === null || Math.abs(+hs - ms) > 1e-6 || Math.abs(+he - me) > 1e-6)) {
+      r.edited = { s: +hs, e: +he };
+    }
+    return r;
+  });
+}
+
+var EXPECT = { '112': { n: 15, u: 8 }, '103': { n: 14, u: 14 }, '001': { n: 29, u: 24 } };
+var verified = {};
+
+function setStatus(rec, html) { $('st' + rec).innerHTML = html; }
+function recOf(name) { var m = name.split('/').pop().match(/(112|103|001)/); return m ? m[1] : null; }
+function updateBanner() {
+  var ok = RECS.every(function (r) { return verified[r]; });
+  var b = $('banner');
+  if (ok) { b.className = 'banner ok'; b.textContent = 'تم التحقق: الملفات الثلاثة مطابقة لنتائج التشغيل الحقيقي 52896499021.'; }
+  else { b.className = 'banner no'; b.textContent = 'لم يتم التحقق بعد من الملفات الثلاثة كنتائج التشغيل الحقيقي. لا تعتمد على الأرقام قبل ظهور \u2713 لكل السور.'; }
+}
+
+function loadText(rec, name, text, src) {
+  var rows;
+  try { rows = parseCSV(text); }
+  catch (e) { verified[rec] = false; setStatus(rec, '<span style="color:#b00020">✗ ' + esc(e.message) + '</span>'); updateBanner(); return; }
+  data[rec] = { rows: rows, fileName: name };
+  restore(rec);
+  var ex = EXPECT[rec], u = rows.filter(function (r) { return r.unc; }).length;
+  var missing = rows.filter(function (r) { return r.ms === null || r.me === null; }).length;
+  var counts = rows.length === ex.n && u === ex.u && missing === 0;
+  var prov = /52896499021/.test(src || '');
+  var match = counts && prov;
+  verified[rec] = match;
+  setStatus(rec, match
+    ? '<span style="color:#0a7d33">✓ ' + rows.length + ' كلمة، ' + u + ' مشكوك فيها — مطابق للتشغيل الحقيقي</span>'
+    : '<span style="color:#b00020">⚠ ' + rows.length + ' كلمة و' + u + ' مشكوك فيها، والمتوقع ' + ex.n + ' و' + ex.u + (counts ? ' — الأرقام مطابقة لكن المصدر ليس artifact التشغيل 52896499021 (اسم الملف: ' + esc(src || '') + ')' : ' — ليس ملف التشغيل الحقيقي على الأرجح') + '</span>');
+  updateBanner();
+  if (!data[cur] || cur === rec) selectRec(rec); else render();
+}
+
+function parseZip(buf) {
+  var dv = new DataView(buf), u8 = new Uint8Array(buf), i = -1;
+  for (var k = buf.byteLength - 22; k >= Math.max(0, buf.byteLength - 65557); k--) {
+    if (dv.getUint32(k, true) === 0x06054b50) { i = k; break; }
+  }
+  if (i < 0) throw new Error('الملف ليس zip صالحًا');
+  var count = dv.getUint16(i + 10, true), p = dv.getUint32(i + 16, true), jobs = [];
+  for (var n = 0; n < count; n++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('فهرس zip تالف');
+    var method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    var nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    var loff = dv.getUint32(p + 42, true);
+    var name = new TextDecoder('utf-8').decode(u8.subarray(p + 46, p + 46 + nlen));
+    p += 46 + nlen + elen + clen;
+    if (!/\.csv$/i.test(name)) continue;
+    var ds = loff + 30 + dv.getUint16(loff + 26, true) + dv.getUint16(loff + 28, true);
+    jobs.push(makeEntry(name, method, u8.subarray(ds, ds + csize)));
+  }
+  return Promise.all(jobs);
+}
+function makeEntry(name, method, raw) {
+  return inflate(method, raw).then(function (bytes) {
+    return { name: name, text: new TextDecoder('utf-8').decode(bytes) };
+  });
+}
+function inflate(method, raw) {
+  if (method === 0) return Promise.resolve(raw);
+  if (method === 8) {
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('المتصفح لا يدعم فك الضغط. استخرج ملفات CSV من الـ zip ثم ارفعها.'));
+    var st = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(st).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  return Promise.reject(new Error('طريقة ضغط غير مدعومة في الملف'));
+}
+
+$('resfiles').onchange = function (e) {
+  var files = Array.prototype.slice.call(e.target.files || []);
+  if (!files.length) return;
+  RECS.forEach(function (r) { verified[r] = false; setStatus(r, 'جارٍ القراءة…'); });
+  updateBanner();
+  var jobs = files.map(function (f) {
+    if (/\.zip$/i.test(f.name)) return f.arrayBuffer().then(parseZip).then(function (list) { return list.map(function (e) { return { name: e.name, text: e.text, src: f.name }; }); });
+    return f.text().then(function (t) { return [{ name: f.name, text: t, src: f.name }]; });
+  });
+  Promise.all(jobs).then(function (groups) {
+    var found = {};
+    [].concat.apply([], groups).forEach(function (en) {
+      if (!/\.csv$/i.test(en.name)) return;
+      var rec = recOf(en.name); if (rec) found[rec] = en;
+    });
+    RECS.forEach(function (r) {
+      if (found[r]) loadText(r, found[r].name, found[r].text, found[r].src);
+      else { verified[r] = false; setStatus(r, '<span style="color:#b00020">لم يوجد ملف CSV لهذه السورة في الاختيار</span>'); }
+    });
+    updateBanner();
+  }).catch(function (err) { msg('تعذر قراءة الملف: ' + err.message); });
+};
+RECS.forEach(function (r) {
+  $('aud' + r).onchange = function (e) {
+    var f = e.target.files[0];
+    if (!f) { delete localAudio[r]; } else { localAudio[r] = URL.createObjectURL(f); }
+    if (cur === r) setSource(r);
+  };
+});
+
+// ---------- persistence (this device only; the original CSV is never changed) ----------
+function key(rec) { return 'mahrab-review-' + rec + '-' + (data[rec] ? data[rec].rows.length : 0); }
+function save(rec) {
+  try {
+    localStorage.setItem(key(rec), JSON.stringify(data[rec].rows.map(function (r) { return [r.status, r.edited]; })));
+  } catch (e) { /* storage full or disabled: review still works in this session */ }
+}
+function restore(rec) {
+  try {
+    var s = JSON.parse(localStorage.getItem(key(rec)) || 'null');
+    if (!s || s.length !== data[rec].rows.length) return;
+    s.forEach(function (v, i) { data[rec].rows[i].status = v[0]; data[rec].rows[i].edited = v[1]; });
+  } catch (e) { /* ignore */ }
+}
+
+// ---------- audio ----------
+function setSource(rec) {
+  var src = localAudio[rec] || AUDIO[rec];
+  if (audio.getAttribute('data-rec') !== rec || audio.src !== src) {
+    audio.setAttribute('data-rec', rec);
+    audio.src = src;
+    audio.load();
+  }
+  $('srcinfo').textContent = 'المصدر الحالي للسورة ' + rec + ': ' + (localAudio[rec] ? 'ملف محلي' : 'رابط GitHub المثبّت');
+}
+audio.addEventListener('error', function () {
+  if (audio.getAttribute('data-rec')) msg('تعذر تحميل الصوت من الرابط (قد لا يكون الهاتف متصلًا). اختر ملف الصوت المحلي للسورة في القسم 2 — وهو الملف نفسه بالتسجيل الأصلي.');
+});
+audio.addEventListener('timeupdate', function () {
+  if (stopAt !== null && audio.currentTime >= stopAt) { audio.pause(); stopAt = null; }
+});
+function playRange(s, e, withContext) {
+  if (s === null || e === null || isNaN(s) || isNaN(e)) { msg('لا يوجد توقيت لهذه الكلمة.'); return; }
+  var pre = withContext ? Math.max(0, +$('pre').value || 0) : 0, post = withContext ? Math.max(0, +$('post').value || 0) : 0;
+  var a = Math.max(0, s - pre), b = e + post;
+  stopAt = b;
+  var go = function () {
+    audio.currentTime = a;
+    audio.play().catch(function (err) { msg('تعذر التشغيل: ' + err.message + ' — جرّب الضغط مرة أخرى أو اختر الملف المحلي.'); });
+  };
+  if (audio.readyState >= 1) go(); else audio.addEventListener('loadedmetadata', go, { once: true });
+}
+
+// ---------- effective times ----------
+function eff(r) {
+  if (r.edited) return { s: r.edited.s, e: r.edited.e };
+  return { s: r.ms, e: r.me };
+}
+
+// ---------- UI ----------
+function selectRec(rec) {
+  cur = rec; selIdx = -1; sample[rec] = null;
+  RECS.forEach(function (r) { $('t' + r).classList.toggle('on', r === rec); });
+  setSource(rec);
+  render();
+}
+RECS.forEach(function (r) { $('t' + r).onclick = function () { selectRec(r); }; });
+
+function visibleIdx() {
+  var rows = data[cur] ? data[cur].rows : [];
+  var idx = rows.map(function (_, i) { return i; });
+  if (filter === 'unc') idx = idx.filter(function (i) { return rows[i].unc; });
+  if (filter === 'unrev') idx = idx.filter(function (i) { return !rows[i].status; });
+  if (filter === 'sample') {
+    if (!sample[cur]) {
+      var pool = idx.slice(), pick = [];
+      while (pool.length && pick.length < 40) { pick.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); }
+      sample[cur] = pick.sort(function (a, b) { return a - b; });
+    }
+    idx = sample[cur];
+  }
+  return idx;
+}
+
+function render() {
+  var d = data[cur];
+  if (!d) { $('list').innerHTML = '<div class="small">لم يُرفع ملف هذه السورة بعد.</div>'; $('stats').textContent = 'ارفع ملف السورة ' + cur + ' لبدء المراجعة.'; return; }
+  var rows = d.rows, html = '';
+  visibleIdx().forEach(function (i) {
+    var r = rows[i], e = eff(r);
+    var cls = (r.unc ? ' unc' : '') + (i === selIdx ? ' sel' : '');
+    var badges = (r.unc ? '<span class="badge">مشكوك فيها</span>' : '') +
+      (r.status === 'ok' ? '<span class="badge ok">صحيح</span>' : '') +
+      (r.status === 'bad' ? '<span class="badge bad">خاطئ</span>' : '') +
+      (r.edited ? '<span class="badge" style="background:#5b5bd6">معدّل</span>' : '') +
+      (r.ms === null ? '<span class="badge bad">بلا توقيت</span>' : '');
+    html += '<div class="word' + cls + '" data-i="' + i + '">' +
+      '<div class="small">آية ' + r.ayah + ' · كلمة ' + r.wi + ' ' + badges + '</div>' +
+      '<div class="txt">' + esc(r.word) + '</div>' +
+      '<div class="small">النموذج: ' + show(r.ms) + ' → ' + show(r.me) + ' ث' +
+      (r.edited ? ' · يدوي: ' + show(r.edited.s) + ' → ' + show(r.edited.e) + ' ث' : '') + '</div>' +
+      '<div class="row"><button data-play="' + i + '">▶</button><button data-ctx="' + i + '">▶ مع السياق</button></div>' +
+      '</div>';
+  });
+  $('list').innerHTML = html || '<div class="small">لا توجد كلمات في هذا الفلتر.</div>';
+  document.querySelectorAll('#list .word').forEach(function (el) {
+    el.onclick = function (ev) {
+      var t = ev.target;
+      if (t.getAttribute && t.getAttribute('data-play')) { var j = +t.getAttribute('data-play'); var e2 = eff(rows[j]); playRange(e2.s, e2.e, false); return; }
+      if (t.getAttribute && t.getAttribute('data-ctx')) { var k = +t.getAttribute('data-ctx'); var e3 = eff(rows[k]); playRange(e3.s, e3.e, true); return; }
+      select(+el.getAttribute('data-i'));
+    };
+  });
+  updateStats();
+  if (selIdx >= 0) fillEditor();
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+function select(i) {
+  selIdx = i;
+  $('editor').style.display = 'block';
+  render();
+}
+
+function fillEditor() {
+  var r = data[cur].rows[selIdx], e = eff(r);
+  $('sel').innerHTML = '<b style="font-size:20px">' + esc(r.word) + '</b> · آية ' + r.ayah + ' · كلمة ' + r.wi + (r.unc ? ' · <span class="badge">مشكوك فيها</span>' : '');
+  $('cs').textContent = show(e.s); $('ce').textContent = show(e.e);
+  $('ins').value = e.s === null ? '' : e.s.toFixed(2);
+  $('ine').value = e.e === null ? '' : e.e.toFixed(2);
+  $('okBtn').classList.toggle('on', r.status === 'ok');
+  $('badBtn').classList.toggle('on', r.status === 'bad');
+  $('okBtn').disabled = r.ms === null && !r.edited;
+}
+
+function curRow() { return data[cur].rows[selIdx]; }
+function afterChange(rec) { save(rec); render(); }
+
+$('saveEd').onclick = function () {
+  if (selIdx < 0) return;
+  var s = parseFloat($('ins').value), e = parseFloat($('ine').value);
+  if (isNaN(s) || isNaN(e) || s < 0 || e <= s) { msg('التوقيت غير صالح: يجب أن تكون النهاية أكبر من البداية وأن لا تكون سالبة.'); return; }
+  var r = curRow();
+  r.edited = { s: s, e: e };
+  r.status = 'bad';                 // editing means the model timing was not accepted as-is
+  msg('حُفظ التعديل. اضغط "✓ التوقيت صحيح" إن أردت اعتماد توقيتك اليدوي.');
+  afterChange(cur);
+};
+$('revert').onclick = function () { if (selIdx < 0) return; curRow().edited = null; afterChange(cur); msg('أُلغي التعديل اليدوي.'); };
+$('okBtn').onclick = function () {
+  if (selIdx < 0) return; var r = curRow();
+  if (r.ms === null && !r.edited) { msg('لا يمكن اعتماد كلمة بلا توقيت دون تعديل يدوي.'); return; }
+  r.status = 'ok'; afterChange(cur);
+};
+$('badBtn').onclick = function () { if (selIdx < 0) return; curRow().status = 'bad'; afterChange(cur); };
+$('clrBtn').onclick = function () { if (selIdx < 0) return; curRow().status = null; afterChange(cur); };
+$('playW').onclick = function () { if (selIdx < 0) return; var e = eff(curRow()); playRange(e.s, e.e, false); };
+$('playC').onclick = function () { if (selIdx < 0) return; var e = eff(curRow()); playRange(e.s, e.e, true); };
+$('sm1').onclick = function () { nudge('ins', -0.1); };
+$('sp1').onclick = function () { nudge('ins', 0.1); };
+$('em1').onclick = function () { nudge('ine', -0.1); };
+$('ep1').onclick = function () { nudge('ine', 0.1); };
+function nudge(id, d) { var v = parseFloat($(id).value); if (isNaN(v)) v = 0; $(id).value = Math.max(0, v + d).toFixed(2); }
+$('setsNow').onclick = function () { $('ins').value = audio.currentTime.toFixed(2); };
+$('setsNowE').onclick = function () { $('ine').value = audio.currentTime.toFixed(2); };
+
+document.querySelectorAll('.flt').forEach(function (b) {
+  b.onclick = function () {
+    filter = b.getAttribute('data-f');
+    document.querySelectorAll('.flt').forEach(function (x) { x.classList.toggle('on', x === b); });
+    if (filter === 'sample') sample[cur] = null;
+    render();
+  };
+});
+
+function updateStats() {
+  var rows = data[cur].rows;
+  var rev = rows.filter(function (r) { return r.status; });
+  var ok = rows.filter(function (r) { return r.status === 'ok'; });
+  var bad = rows.filter(function (r) { return r.status === 'bad'; });
+  var ed = rows.filter(function (r) { return r.edited && r.ms !== null; });
+  var unc = rows.filter(function (r) { return r.unc; });
+  var t = 'السورة ' + cur + ': مُراجَع ' + rev.length + ' من ' + rows.length + ' · صحيح ' + ok.length + ' · خاطئ ' + bad.length +
+          ' · معدّل يدويًا ' + ed.length + ' · مشكوك فيها ' + unc.length;
+  if (ed.length) {
+    var ds = ed.map(function (r) { return Math.abs(r.edited.s - r.ms); });
+    var de = ed.map(function (r) { return Math.abs(r.edited.e - r.me); });
+    var mean = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; };
+    var within = function (a, th) { return 100 * a.filter(function (x) { return x <= th; }).length / a.length; };
+    t += '\nخطأ النموذج على الكلمات المعدّلة يدويًا: بداية متوسط ' + mean(ds).toFixed(3) + ' ث، نهاية متوسط ' + mean(de).toFixed(3) +
+         ' ث · نسبة الحدود (بداية ونهاية معًا) ضمن 0.25 ث: ' + within(ds.concat(de), 0.25).toFixed(0) + '% · ضمن 0.5 ث: ' + within(ds.concat(de), 0.5).toFixed(0) + '%';
+  }
+  t += '\nملاحظة: الكلمات المعتمدة كما هي لا تُقاس بخطأ (تُعدّ قبولًا وليس قياسًا). مقياس الدقة يعتمد على الكلمات التي عدّلتها يدويًا فقط، وهي عينة منحازة إلى الأخطاء إن راجعت المشكوك فيها فقط. استخدم فلتر "عينة عشوائية 40" لقياس غير منحاز.';
+  $('stats').textContent = t;
+}
+
+function download(name, text) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+RECS.forEach(function (rec) {
+  $('exp' + rec).onclick = function () {
+    if (!data[rec]) { msg('ارفع ملف السورة ' + rec + ' أولًا.'); return; }
+    var head = ['ayah', 'word_in_ayah', 'word', 'start_sec', 'end_sec', 'uncertain', 'human_start_sec', 'human_end_sec', 'human_ok', 'edited'];
+    var lines = data[rec].rows.map(function (r) {
+      var hs = '', he = '', hok = '';
+      if (r.status === 'ok') { var e = eff(r); hs = num(e.s); he = num(e.e); hok = 1; }
+      else if (r.status === 'bad') { hok = 0; if (r.edited) { hs = num(r.edited.s); he = num(r.edited.e); } }
+      else if (r.edited) { hs = num(r.edited.s); he = num(r.edited.e); }
+      return [r.ayah, r.wi, r.word, num(r.ms), num(r.me), r.unc ? 1 : 0, hs, he, hok, r.edited ? 1 : 0].join(',');
+    });
+    download('human-review-' + rec + '.csv', '\ufeff' + head.join(',') + '\n' + lines.join('\n') + '\n');
+    msg('صُدّر human-review-' + rec + '.csv. الملف الأصلي لم يتغير.' + (verified[rec] ? '' : ' تنبيه: هذا الملف لم يُتحقق منه كنتائج التشغيل الحقيقي.'));
+  };
+});
+
+selectRec('112');
+})();
+</script>
+</body>
+</html>
