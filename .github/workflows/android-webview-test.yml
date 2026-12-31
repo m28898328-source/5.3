@@ -94,11 +94,19 @@ jobs:
       - name: Start the emulator (bounded boot wait, diagnostics on failure)
         timeout-minutes: 30
         run: |
-          echo "no" | "$AVDMGR" create avd -n mhrtest -k "system-images;android-34;google_apis;x86_64" --device "pixel_5" --force >/dev/null 2>&1 || true
+          SYSIMG="$ANDROID_HOME/system-images/android-34/google_apis/x86_64"
+          echo "::notice title=system image::$(ls "$SYSIMG" 2>&1 | tr '\n' ' ')"
+          echo "no" | "$AVDMGR" create avd -n mhrtest -k "system-images;android-34;google_apis;x86_64" --device "pixel_5" --force > "$RUNNER_TEMP/avd.txt" 2>&1
+          RC=$?
+          echo "::notice title=avd create::rc=$RC $(tail -c 700 "$RUNNER_TEMP/avd.txt" | tr '\r\n' '  ' | sed 's/%/%25/g')"
+          if [ "$RC" -ne 0 ]; then exit 1; fi
           nohup "$ANDROID_HOME/emulator/emulator" -avd mhrtest -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot -no-snapshot-save -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           for i in $(seq 1 120); do
             if [ "$(timeout 10 "$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
               echo "::notice title=emulator::booted after about $((i * 10)) s"; exit 0
+            fi
+            if ! pgrep -f "emulator -avd mhrtest" >/dev/null; then
+              echo "::error title=emulator process::exited before boot"; break
             fi
             sleep 10
           done
