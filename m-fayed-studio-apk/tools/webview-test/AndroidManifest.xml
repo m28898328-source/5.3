@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test harness only: NOT the Mahrab app. Package name differs on purpose. Built in CI, never committed as an APK. Debuggable only so CI can copy the model into app-private storage with run-as. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mfayed.mhrwv.test">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <application android:label="MHR WebView test" android:allowBackup="false" android:debuggable="true">
+    <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

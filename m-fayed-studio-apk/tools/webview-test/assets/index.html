@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MHR WebView alignment test (harness)</title>
+</head>
+<body>
+<p>MHR WebView alignment test harness. Logs go to logcat tag MHR.</p>
+<script src="https://appassets.test/assets/ort/ort.wasm.min.js"></script>
+<script src="https://appassets.test/assets/js/ctc-align.js"></script>
+<script src="https://appassets.test/assets/js/ctc-runner.js"></script>
+<script>
+(function () {
+  'use strict';
+  var B = 'https://appassets.test';
+  var RECS = [['112', 112], ['103', 103], ['001', 1]];
+  function log(t) { console.log(t); }
+  function jsHeapMb() { return (performance.memory) ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null; }
+  function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function sendChunks(name, obj) {
+    var s = b64(JSON.stringify(obj)), size = 2500, total = Math.ceil(s.length / size);
+    for (var i = 0; i < total; i++) {
+      log('MHR_RES ' + name + ' ' + (i + 1) + '/' + total + ' ' + s.slice(i * size, (i + 1) * size));
+    }
+  }
+  async function fetchBin(path) {
+    var r = await fetch(B + path);
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + path);
+    return r.arrayBuffer();
+  }
+
+  async function run() {
+    log('MHR_START ua=' + navigator.userAgent.slice(0, 160) + ' heap_mb=' + jsHeapMb());
+    if (typeof ort === 'undefined' || typeof CTCRunner === 'undefined') throw new Error('engine scripts did not load');
+    ort.env.wasm.numThreads = 1;
+    ort.env.wasm.wasmPaths = B + '/assets/ort/';
+    var vocab = JSON.parse(new TextDecoder('utf-8').decode(await fetchBin('/data/model/vocab.json')));
+    var quran = JSON.parse(new TextDecoder('utf-8').decode(await fetchBin('/assets/quran/quran-uthmani.json')));
+    var t0 = performance.now();
+    var modelBytes = new Uint8Array(await fetchBin('/data/model/model.int8.onnx'));
+    log('MHR_MODEL_BYTES ' + modelBytes.length);
+    var sess = await ort.InferenceSession.create(modelBytes, { executionProviders: ['wasm'] });
+    modelBytes = null;
+    var loadMs = Math.round(performance.now() - t0);
+    log('MHR_LOAD ms=' + loadMs + ' heap_mb=' + jsHeapMb());
+
+    for (var k = 0; k < RECS.length; k++) {
+      var n = RECS[k][0], surah = RECS[k][1];
+      var pcm = new Float32Array(await fetchBin('/data/audio/' + n + '.f32'));
+      var ayat = quran[String(surah)].ayat;
+      var counts = ayat.map(function (a) { return a.split(/\s+/).filter(Boolean).length; });
+      var map = [];
+      counts.forEach(function (c, ai) { for (var q = 0; q < c; q++) map.push({ ayah: ai + 1, k: q + 1 }); });
+      var text = ayat.join(' ');
+      var ta = performance.now();
+      var res = await CTCRunner.alignSegment({ session: sess, ort: ort, samples: pcm, vocab: vocab, text: text, offsetSec: 0 });
+      var alignMs = Math.round(performance.now() - ta);
+      if (!res.ok) { log('MHR_FAIL ' + n + ' ' + res.reason); continue; }
+      var words = res.words.map(function (w) {
+        return { ayah: map[w.idx].ayah, wordInAyah: map[w.idx].k, text: w.text, start: w.start, end: w.end, conf: w.conf, uncertain: w.uncertain };
+      });
+      var out = { name: n, surah: surah, audio_seconds: +(pcm.length / 16000).toFixed(2), frames: res.frames,
+        text_words: map.length, emitted_words: words.length, load_ms: loadMs, align_ms: alignMs,
+        realtime_factor: +(alignMs / 1000 / (pcm.length / 16000)).toFixed(2), heap_mb_after_align: jsHeapMb(), words: words };
+      log('MHR_ALIGN ' + n + ' ms=' + alignMs + ' words=' + words.length + ' uncertain=' + words.filter(function (w) { return w.uncertain; }).length + ' heap_mb=' + jsHeapMb());
+      sendChunks(n, out);
+    }
+    log('MHR_DONE');
+  }
+  run().catch(function (e) { log('MHR_ERROR ' + (e && e.stack ? e.stack : e)); log('MHR_DONE'); });
+})();
+</script>
+</body>
+</html>
