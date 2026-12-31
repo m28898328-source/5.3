@@ -86,7 +86,8 @@ public class MainActivity extends Activity {
                 mime = "application/octet-stream";
                 Log.i(TAG, "SERVED " + path + " bytes=" + f.length());
             } else {
-                in = getAssets().open(path.substring(1));
+                // aapt2 puts the -A folder at the root of the assets: "/assets/x" maps to asset "x"
+                in = getAssets().open(path.replaceFirst("^/assets/", ""));
                 mime = mimeOf(path);
             }
             Map<String, String> hd = new HashMap<>();
