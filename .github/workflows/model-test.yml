@@ -58,12 +58,36 @@ jobs:
           git clone --depth 1 --filter=blob:none --sparse https://github.com/rofeeq206/quran-app-audio-aiman.git "$RUNNER_TEMP/aiman"
           cd "$RUNNER_TEMP/aiman" && git sparse-checkout set --no-cone /001.mp3 /103.mp3 /112.mp3 && ls -l 001.mp3 103.mp3 112.mp3
 
+      - name: Install ffmpeg and check it
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version > "$RUNNER_TEMP/ffmpeg-version.txt" 2>&1
+          head -1 "$RUNNER_TEMP/ffmpeg-version.txt"
+          command -v ffmpeg
+
       - name: Convert recordings to 16 kHz mono float32
         run: |
           mkdir -p "$RUNNER_TEMP/audio"
           for n in 112 103 001; do
-            ffmpeg -hide_banner -loglevel error -y -i "$RUNNER_TEMP/aiman/$n.mp3" -ac 1 -ar 16000 -f f32le "$RUNNER_TEMP/audio/$n.f32"
+            if ! ffmpeg -hide_banner -loglevel error -y -i "$RUNNER_TEMP/aiman/$n.mp3" -ac 1 -ar 16000 -f f32le "$RUNNER_TEMP/audio/$n.f32" 2> "$RUNNER_TEMP/ffmpeg-$n.err"; then
+              MSG=$(tail -c 800 "$RUNNER_TEMP/ffmpeg-$n.err" | tr '\r\n%' '   ')
+              echo "::error title=ffmpeg failed for $n::rc=1 stderr: $MSG"
+              echo "ffmpeg stderr for $n:"; cat "$RUNNER_TEMP/ffmpeg-$n.err"
+              exit 1
+            fi
+            SZ=$(stat -c %s "$RUNNER_TEMP/audio/$n.f32")
+            # 16 kHz mono float32 = 4 bytes per sample; anything else is a bad conversion
+            if [ "$SZ" -lt 1600 ] || [ $((SZ % 4)) -ne 0 ]; then
+              echo "::error title=bad audio for $n::size=$SZ bytes (expected a multiple of 4, at least 1600)"
+              exit 1
+            fi
+            echo "$n.f32 OK: $SZ bytes = $((SZ / 64000)) s approx at 16 kHz mono float32"
           done
+          COUNT=$(ls "$RUNNER_TEMP/audio"/*.f32 | wc -l)
+          if [ "$COUNT" -ne 3 ]; then echo "::error title=conversion incomplete::only $COUNT of 3 files"; exit 1; fi
           ls -l "$RUNNER_TEMP/audio"
 
       - name: Run the real model on 112, 103, 001
